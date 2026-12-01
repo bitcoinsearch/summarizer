@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>0</id>
+  <title>[BIP Proposal] Canonical Form for Output Script Descriptors</title>
+  <updated>2026-12-01T17:05:41.820103+00:00</updated>
+  <author>
+    <name>Craig Raw</name>
+  </author>
+  <timestamp>2026-12-01 08:03:00+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>0</id>
+    <title>[BIP Proposal] Canonical Form for Output Script Descriptors</title>
+    <updated>2026-12-01T17:05:41.820129+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/CAPR5oBOVkQAy5aOVM-dCtJvEcw_PSqV_De3z234Yph+n7PFGWQ@mail.gmail.com/T/#u#m1b7f762d4e99d2acfa9dc5f84a3caa0e90cdc3a2" rel="alternate"/>
+    <summary>Output script descriptors play a crucial role in ensuring reliable wallet backups for multi-signature and other non-single-signature wallets. The challenge arises from the fact that a single wallet can be represented by numerous valid descriptor strings, each differing in minor syntactic elements such as the hardened derivation marker, hexadecimal case, or the order of keys within sortedmulti(). This variability complicates manual verification and results in distinct BIP380 checksums for semantically identical wallets, making straightforward comparison difficult. Implementation approaches currently lack standardization—some tools preserve the supplied key order, while others impose sorting based on derived public keys or textual expressions, with further inconsistency regarding inclusion of key origin information. These divergent practices hinder interoperability among wallet software.
+
+A canonical form for output descriptors addresses these issues by introducing a deterministic textual encoding. Descriptors that differ only in their written representation are unified into a single string, yielding consistent checksums and facilitating accurate visual and programmatic comparisons. Canonicalization strictly applies to text encoding and does not involve key derivation. Under this system, several formatting rules are enforced: hardened derivation is denoted by 'h', hexadecimal and Bech32 strings appear in lowercase, and miniscript adopts its sugared syntax. Compressed raw public keys used in taproot contexts are rendered as x-only keys, except when participating in musig(). For certain constructs—specifically sortedmulti(), sortedmulti_a(), musig(), tr() script tree branches, and annotation pairs—the components are sorted according to ASCII order of their canonical text. Other elements, including multi(), retain their original written order. When key origin data is included, it appears first, facilitating human-readable comparisons by master fingerprint, particularly within sortedmulti().
+
+There are limitations to canonicalization. A descriptor loses canonical form if it performs hardened derivation after an xpub, unless the last step is a hardened wildcard, or if it contains subexpressions lacking specified canonical forms. Example descriptors that differ only in key order or derivation notation are transformed into an identical canonical form, simplifying verification and backup management. However, genuinely distinct descriptors representing the same wallet—for example, those derived at different depths—are not unified by canonicalization. For consistency, the recommended export format involves using the xpub at the final hardened derivation step, combining receiving and change paths into a single BIP389 multipath descriptor. The proposal also outlines provisions for future descriptor-focused BIPs to define their own canonical forms.
+
+Canonicalization does not alter how descriptors are parsed or the scripts they generate. Implementations must remain capable of accepting any valid descriptor. For systems relying on descriptor text as stored state keys, such as BIP388 wallet policy registrations, it is advised that existing state remain unchanged; the canonical form should be applied solely during descriptor export, display, or comparison operations. The canonical form is not intended as a universal wallet identifier, though it provides a strong foundation for developing interoperable identifiers, which are increasingly demanded for interwallet communication.
+
+The complete proposal, including test vectors and technical details, is available in the BIP document hosted at [https://github.com/craigraw/bips/blob/canonical-descriptor/bip-canonical-descriptor.md](https://github.com/craigraw/bips/blob/canonical-descriptor/bip-canonical-descriptor.md). Feedback and engagement from the community are encouraged to refine and advance this initiative.</summary>
+    <published>2026-12-01T08:03:00+00:00</published>
+  </entry>
+</feed>

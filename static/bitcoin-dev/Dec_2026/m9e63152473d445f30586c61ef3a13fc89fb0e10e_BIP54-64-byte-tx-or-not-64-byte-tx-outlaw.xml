@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>0</id>
+  <title>BIP54: 64 byte tx or not 64 byte tx outlaw</title>
+  <updated>2026-12-01T17:05:23.286887+00:00</updated>
+  <author>
+    <name>Antoine Riard</name>
+  </author>
+  <timestamp>2026-12-01 04:57:00+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>0</id>
+    <title>BIP54: 64 byte tx or not 64 byte tx outlaw</title>
+    <updated>2026-12-01T17:05:23.286917+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/CALZpt+EDAz86ac8iNHG3OsyU0tcpd3oHk8tqMpb354nrTcSKjQ@mail.gmail.com/T/#u#m9e63152473d445f30586c61ef3a13fc89fb0e10e" rel="alternate"/>
+    <summary>BIP54 introduces a significant modification to Bitcoin’s consensus rules by proposing that any transaction whose witness-stripped serialized size is exactly 64 bytes be considered invalid. This change aims to address a subtle but important security weakness in the construction of Bitcoin’s Merkle tree. The lack of domain separation between internal nodes and leaves in the tree makes it possible for a malicious actor to create a situation where a single transaction’s serialization could be interpreted as either a valid transaction or as two concatenated transactions, potentially leading to block malleability attacks or convincing SPV (Simple Payment Verification) verifiers of the inclusion of fake transactions.
+
+The core vulnerability arises because an inner node in the Merkle tree is the hash of two 32-byte child hashes, while a leaf is the hash of a serialized transaction. If a serialized transaction is exactly 64 bytes, its structure allows for ambiguity: it can be parsed either as a standalone transaction or as two concatenated 32-byte values (mimicking two transaction hashes). This ambiguity opens up attack vectors whereby a malicious peer could craft blocks or proofs that exploit these collisions. One avenue involves making a block seem valid by using this ambiguity to manipulate the Merkle root, misleading nodes or SPV clients about the true contents of a block.
+
+Outlawing all 64-byte witness-stripped transactions eliminates this ambiguity, removing the possibility of such collisions and simplifying the security model. Although this rule does not eliminate every potential scenario involving fake SPV proofs, it directly addresses the case where a 64-byte transaction could map onto an internal Merkle node or vice versa. Thus, any attempt to use such a transaction as part of an attack would be rendered invalid by consensus.
+
+There are trade-offs to this approach. Some argue that forbidding 64-byte transactions may hinder future protocol designs, including certain contract protocols or collaborative wallet flows like Lightning channel closures, which might otherwise benefit from constructing such transactions. More narrowly tailored proposals have suggested only restricting specific forms of 64-byte transactions or requiring additional structural checks on coinbase transactions. However, these do not fully close the door to transaction-to-node or node-to-transaction collision attacks; they only increase the computational difficulty without providing formal guarantees or rigorous analysis of the remaining risks.
+
+A blanket prohibition of 64-byte transactions offers the advantage of clarity and ease of reasoning about security, as developers and analysts no longer need to account for nuanced edge cases or partial mitigations. It streamlines the process of verifying block and transaction validity, particularly for lightweight clients such as SPV wallets, and reduces the overall attack surface related to Merkle tree ambiguities.
+
+For those interested in further technical detail, supporting materials include the discussion thread on [Google Groups](https://groups.google.com/g/bitcoindev/c/CAfm7D5ppjo/m/MsOdTqYyCwAJ), the [GitHub pull request](https://github.com/bitcoin/bitcoin/pull/35793/changes/1837129581b109a8c9f5f9a0f1ed9a882345cdb8), and the paper ["Weaknesses in Bitcoin's Merkle Root Construction"](https://gnusha.org/pi/bitcoindev/CAFp6fsGtEm9p-ZQF_XqfqyQGzZK7BS2SNp2z680QBsJiFDraEA@mail.gmail.com/2-BitcoinMerkle.pdf). These sources provide comprehensive background on why this issue matters and how the proposed changes fit into the broader effort to secure the Bitcoin protocol against malleability and collision-based attacks.
+
+Despite varying opinions on the necessity and measured benefits of this particular rule, especially in relation to other BIP54 changes, outlawing 64-byte transactions is seen by some as a prudent and straightforward step toward enhancing the integrity of Bitcoin’s consensus mechanisms. The ongoing debate highlights the complexity of balancing security, functionality, and extensibility within a decentralized protocol.</summary>
+    <published>2026-12-01T04:57:00+00:00</published>
+  </entry>
+</feed>

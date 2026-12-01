@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>PSBT/MuSig2 coordination over Nostr relays: transport invariants for nonce safety under at-least-once delivery</title>
+  <updated>2026-12-01T16:59:33.747185+00:00</updated>
+  <author>
+    <name>rafaelturon</name>
+  </author>
+  <timestamp>2026-11-30 07:07:04.446000+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>PSBT/MuSig2 coordination over Nostr relays: transport invariants for nonce safety under at-least-once delivery</title>
+    <updated>2026-12-01T16:59:33.747218+00:00</updated>
+    <link href="https://delvingbitcoin.org/t/psbt-musig2-coordination-over-nostr-relays-transport-invariants-for-nonce-safety-under-at-least-once-delivery/2852/10" rel="alternate"/>
+    <summary>In the current protocol version v0.1, the concept of `round` is strictly defined as 0 for every ceremony type, with the exception of ERROR and ABORT cases, where it serves as the counter (`ctr`) already present within authenticated header fields. This approach ensures the safety of deriving `round` values under the presently computed Additional Authenticated Data (AAD). While keeping `round` explicitly in the header may appear redundant now, its presence lays crucial groundwork for future protocol adaptations. By including an explicit `round`, the receiver’s logic can later be simplified to a stateless recomputation process, rather than requiring guesswork regarding the sender's intended round. Such design enables clear detection of any disagreement over rounds, thus enhancing protocol robustness. Introducing this change at the wire level is advisable at this stage, given the relatively low cost of modifying the wire format early in the protocol’s lifecycle.
+
+A notable ambiguity arises regarding message resending mechanisms. There are two distinct models discussed: one where a resend after a reconnect generates a new envelope using the same message ID (`mid`) but increments the counter (`ctr`), and another where the sender persists the original encrypted envelope, resulting in byte-identical retransmissions. These two approaches lead to divergent outcomes under consecutive counters. If a message originally sent with `ctr` set to 5 is lost and then resent identically, the recipient accepts it upon arrival at 5. Conversely, if the message is re-encrypted and arrives at `ctr` 6 while the stored counter is at 4, the mismatch leads to a session that cannot complete due to the counter gap. Consequently, in version v0.1, only byte-identical resends can recover from loss, whereas re-encrypted resends merely deliver duplicates. The preferable approach is to adopt the rule that only byte-identical resends are accepted, as outlined in §8.3, and to reserve the use of the `mid` path for the asynchronous profile exclusively.
+
+The issue of invariance in nonce usage also emerges at a lower cryptographic layer. When employing a deterministic nonce construction—defined by the tuple `(K_AB, dir, ctr)`—the system relies on consume-once semantics, akin to the properties of a secure nonce. The assumption that such triples never repeat is predicated on the guarantee that the counter (`ctr`) monotonically increases. However, this holds true only if there is no possibility for the stored state to be rolled back or duplicated. Version v0.1 introduces a subtle vulnerability: while §8.3 mandates which elements must persist following client rejoining, it does not specify the storage location. Appendix A.7 correctly stipulates that volatile memory should be used, ensuring erasure at session end, and this recommendation should be integrated into §8.3 to reinforce best practices.
+
+A significant risk presents itself through the handling of persistent state files, as described in Appendices A.1 and A.4. The pending-session file, which preserves chain state across sessions, is inherently susceptible to user-level backup and restoration. If a user restores from an outdated backup, this action can replay both a message key and its associated nonce on different plaintexts, and may even resurrect a one-time prekey previously deleted. This scenario, dubbed the "restore from backup" case, is especially problematic since users are instructed to retain this file. As rollback prevention cannot be fully enforced, the protocol profile must instead aim to make such rollbacks harmless rather than attempting outright prohibition. No concrete solution is proposed, but the requirement stands: protocol resilience must accommodate unavoidable state rollbacks without compromising security.
+
+For further reading or clarification, references and updates can be found in the relevant protocol sections and supporting material.</summary>
+    <published>2026-11-30T07:07:04.446000+00:00</published>
+  </entry>
+</feed>

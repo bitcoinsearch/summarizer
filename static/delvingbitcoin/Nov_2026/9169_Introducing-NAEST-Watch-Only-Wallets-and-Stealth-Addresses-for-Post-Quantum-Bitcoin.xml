@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>Introducing NAEST: Watch-Only Wallets and Stealth Addresses for Post-Quantum Bitcoin</title>
+  <updated>2026-12-01T17:01:17.878328+00:00</updated>
+  <author>
+    <name>nazirk</name>
+  </author>
+  <timestamp>2026-11-30 16:44:00.618000+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>Introducing NAEST: Watch-Only Wallets and Stealth Addresses for Post-Quantum Bitcoin</title>
+    <updated>2026-12-01T17:01:17.878364+00:00</updated>
+    <link href="https://delvingbitcoin.org/t/introducing-naest-watch-only-wallets-and-stealth-addresses-for-post-quantum-bitcoin/3139" rel="alternate"/>
+    <summary>The Bitcoin community, in anticipation of the advent of cryptographically relevant quantum computers (CRQCs), is actively seeking signature schemes that maintain a high degree of cryptographic conservatism. Existing proposals such as SHRINCS have successfully adapted robust hash-based signature schemes to accommodate the technical constraints of the Bitcoin blockchain. However, these approaches often introduce inflexibility, omitting crucial features relied upon in everyday Bitcoin usage. An alternative approach centers around FAEST, a family of quantum-secure signature schemes, and its extension, NAEST (Nested FAEST), which aims to reconcile cryptographic caution with functional versatility.
+
+FAEST operates by enabling a signer to prove knowledge of an AES key through a protocol that leverages QuickSilver and VOLE-in-the-Head techniques. The public key in this scheme consists of two components: a public input and its corresponding AES output. The proof system checks the correctness of the AES computation, binding it to the public key and the intended message via the Fiat–Shamir transform. Importantly, FAEST achieves true statelessness; signing does not deplete one-time keys nor does it require a persistent counter, distinguishing it from traditional hash-based signatures. Further technical details can be found in the [FAEST specification](https://faest.info/faest-spec-v3.0.pdf).
+
+One significant advantage of FAEST lies in its flexible proof system. While standard FAEST proofs knowledge of a secret AES key for a single computation, its structure accommodates more complex circuits without altering the underlying proof mechanics. By extending the witness and incorporating additional constraints, advanced wallet features become feasible. Each extension, however, must be integrated into the verifier beforehand, resulting in increased signature sizes proportional to the complexity of the extension.
+
+A practical extension enables watch-only wallets by nesting AES computations. In this model, a master secret key generates a confidential intermediate value, serving as a viewing key. This key can be securely shared with a watch-only device, permitting it to monitor transactions without authorizing spending. Deterministic child keys are derived using a pseudorandom function keyed by a confidential seed, ensuring both the signing and watch-only devices can independently reconstruct the necessary data for each address. The design ensures that the confidential viewing key remains hidden to preserve unlinkability between addresses, as its exposure would compromise privacy.
+
+This nested scheme can be further extended into hierarchical watch-only derivations by adding more layers of AES computations. Each layer introduces new confidential intermediate values, facilitating granular delegation of viewing rights across multiple accounts or organizational branches. However, each additional layer also inflates the signature size, rendering deep hierarchies less practical unless further optimizations are implemented.
+
+In terms of efficiency, the two-level nested AES construction preserves the compactness of the public key at 32 bytes but increases the signature size from 5,170 bytes (ordinary FAEST-128f) to approximately 7,210 bytes—a roughly 39% increase. This overhead arises solely from the need to verify an extra AES computation within the zero-knowledge proof. Potential optimizations may further reduce signature sizes in future iterations.
+
+Limitations include account isolation and spending delegation. The basic construction makes the viewing key capable of observing all addresses under its root, making separate per-account roots or deeper nesting necessary for finer access control. Additionally, spending authority remains tied to the root secret, precluding separate child signing keys.
+
+A second construction inverts the roles of certain elements, making the intermediate value a plaintext and introducing a fresh per-output secret as the AES key. This allows the same on-chain format to simultaneously support deterministic watch-only derivation and stealth address payments. In the context of stealth addresses, senders and recipients use a post-quantum key encapsulation mechanism (KEM) to establish unique per-payment secrets. The recipient’s reusable address includes both the receiving value and a public KEM key; payments embed a KEM ciphertext in the transaction, allowing recipients to identify and spend their outputs without revealing linkable information. This approach, while not offering notification-free silent payments akin to elliptic-curve-based methods ([BIP352](https://bips.dev/352/)), maintains strong privacy properties within the capabilities of symmetric cryptography. More on the limitations of generic key agreement from one-way functions is discussed in [this foundational paper](https://doi.org/10.1145/73007.73012).
+
+For regular payments, the inclusion of cover ciphertexts in transactions prevents mode identification based solely on transaction data. The spending proof, meanwhile, involves demonstrating knowledge of three AES computations—one to tie the root secret to the receiving value, and two to validate the per-output key’s relationship to the published verification key pair. Constants used throughout the scheme are treated as implicit global parameters.
+
+The security intuition rests on the difficulty of forging valid witnesses even when the adversary knows some components, such as the viewing value or the per-output key. Unlinkability is preserved by withholding critical internal values from the public proof. Multi-user</summary>
+    <published>2026-11-30T16:44:00.618000+00:00</published>
+  </entry>
+</feed>

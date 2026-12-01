@@ -1,0 +1,40 @@
+<?xml version="1.0" ?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>2</id>
+  <title>Combined summary - Introducing NAEST: Watch-Only Wallets and Stealth Addresses for Post-Quantum Bitcoin</title>
+  <updated>2026-12-01T17:02:10.519761+00:00</updated>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <thread>
+    <message id="msg_1" depth="0" position="0">
+      <author>nazirk</author>
+      <timestamp>2026-11-30 16:44:00.618000+00:00</timestamp>
+    </message>
+    <message id="msg_2" depth="0" position="1">
+      <author>conduition</author>
+      <timestamp>2026-11-30 20:33:29.132000+00:00</timestamp>
+    </message>
+    <message id="msg_3" depth="0" position="2">
+      <author>nazirk</author>
+      <timestamp>2026-11-30 20:58:35.873000+00:00</timestamp>
+    </message>
+  </thread>
+  <link href="delvingbitcoin/Nov_2026/9169_Introducing-NAEST-Watch-Only-Wallets-and-Stealth-Addresses-for-Post-Quantum-Bitcoin.xml" rel="alternate"/>
+  <link href="delvingbitcoin/Nov_2026/9171_Introducing-NAEST-Watch-Only-Wallets-and-Stealth-Addresses-for-Post-Quantum-Bitcoin.xml" rel="alternate"/>
+  <link href="delvingbitcoin/Nov_2026/9173_Introducing-NAEST-Watch-Only-Wallets-and-Stealth-Addresses-for-Post-Quantum-Bitcoin.xml" rel="alternate"/>
+  <entry>
+    <id>2</id>
+    <title>Combined summary - Introducing NAEST: Watch-Only Wallets and Stealth Addresses for Post-Quantum Bitcoin</title>
+    <updated>2026-12-01T17:02:10.519963+00:00</updated>
+    <link href="https://delvingbitcoin.org/t/introducing-naest-watch-only-wallets-and-stealth-addresses-for-post-quantum-bitcoin/3139/3" rel="alternate"/>
+    <published>2026-11-30 16:44:00.618000+00:00</published>
+    <summary>A recent exploration into post-quantum Bitcoin signature schemes highlights the development and potential of FAEST (pronounced &quot;fast&quot;), a quantum-secure digital signature based on symmetric cryptography, specifically leveraging AES. The motivation for this research is rooted in concerns surrounding cryptographic agility in the face of emerging quantum threats, with an emphasis on retaining both security and essential wallet features for users. The work builds upon prior proposals like SHRINCS that adapt hash-based signatures to the Bitcoin setting; however, these schemes struggle to accommodate practical features such as watch-only wallets and stealth addresses due to their inherent inflexibility.
+FAEST fundamentally operates by enabling a signer to prove knowledge of an AES key through zero-knowledge proofs, without relying on one-time keys or counters, thus achieving a truly stateless design. This property distinguishes it from traditional hash-based post-quantum signatures. The public key consists of a pair $(x, y)$, where $y$ is the result of encrypting $x$ using the secret AES key $\mathrm{sk}$. Verification hinges on advanced proof systems—VOLE-in-the-Head, QuickSilver for computation checks, and Fiat–Shamir for non-interactiveness—which together rest on conservative cryptographic assumptions about AES and hash functions. More details about the protocol and its security model are available in the [FAEST specification](https://faest.info/faest-spec-v3.0.pdf).
+FAEST’s flexibility is harnessed by extending the relation being proven rather than modifying the underlying proof system. This approach allows for additional wallet functionality while preserving cryptographic conservatism. Notable among these extensions is the creation of watch-only wallets via nested AES computations. Here, the master secret $\mathrm{sk}$ and a fixed public constant $x_0$ yield a confidential intermediate key $y_0$, which serves as a viewing key. Child public keys are derived using pseudorandom inputs generated from a shared confidential seed $s$. This mechanism enables both the signing and watch-only devices to deterministically derive all necessary child addresses, while ensuring spending remains exclusively possible with the master secret. To preserve privacy and unlinkability, the sharing of $y_0$ is strictly limited, since exposure would allow recognition of all related public keys.
+The design further supports hierarchical derivation, allowing multi-level nested AES layers. Each layer introduces new intermediate confidential keys, facilitating granular control over account and branch access. While this increases the signature size linearly with nesting depth, the practicality of deeper hierarchies may depend on future optimizations to reduce overhead.
+Estimated resource requirements indicate that incorporating two levels of AES computations results in a public key size of 32 bytes—unchanged from ordinary FAEST—but increases the signature size by approximately 2 KB to around 7,210 bytes. Adding more AES layers for greater derivation hierarchy further enlarges the signature. These figures are derived from witness size calculations and the FAEST signature-size formula ([see FAEST §3.1](https://faest.info/faest-spec-v3.0.pdf)). Despite the increased signature size, there is no corresponding growth in public key length, and the added viewing features do not require publishing sensitive data.
+Limitations of these constructions include the lack of strong account isolation in the basic scheme—since a viewing key grants access to all derived addresses—and the absence of separate signing keys per child. Enhanced isolation can be achieved either by spawning distinct roots for each account or by employing deeper AES nesting at the cost of larger signatures.
+An alternative construction reverses the assignment of key and plaintext in the nested AES, establishing a versatile verification key format compatible with both watch-only and stealth address modes. In this design, the reusable receiving value $y_0$ is made public, while each output uses a fresh AES key $K$. Address generation and monitoring follow deterministic pseudorandom derivation, enabling robust account separation. For stealth payments, a post-quantum key-encapsulation mechanism (KEM) facilitates secure establishment of $K$ between sender and recipient. This method necessitates including a KEM ciphertext in the transaction, aligning with approaches discussed in [BIP352](https://bips.dev/352/) but adapted for post-quantum primitives. Notably, neither the KEM operations nor key derivation procedures are embedded within the on-chain spend proof; they remain local wallet actions, keeping verification requirements minimal for consensus.
+Security considerations emphasize that the spending proof must conceal both $y_0$ and $K$, as revealing them could compromise unlinkability. The ideal-cipher model suggests that, for unknown $K$, output pairs do not leak information about $y_0$. However, advertising $y_0$ across many users introduces a multi-user security issue, which may be mitigated by strengthening one-way function parameters proportionally to the number of targets and desired security margin.
+Signature sizes under the three-AES construction reach approximately 8,570 bytes, representing an increase</summary>
+  </entry>
+</feed>
