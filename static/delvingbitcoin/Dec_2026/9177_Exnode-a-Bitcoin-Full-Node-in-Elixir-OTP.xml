@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>Exnode: a Bitcoin Full Node in Elixir/OTP</title>
+  <updated>2026-12-02T22:26:16.736059+00:00</updated>
+  <author>
+    <name>bruno</name>
+  </author>
+  <timestamp>2026-12-01 13:42:57.841000+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>Exnode: a Bitcoin Full Node in Elixir/OTP</title>
+    <updated>2026-12-02T22:26:16.736092+00:00</updated>
+    <link href="https://delvingbitcoin.org/t/exnode-a-bitcoin-full-node-in-elixir-otp/3144" rel="alternate"/>
+    <summary>Building a full-node in Elixir on the BEAM virtual machine aligns closely with the requirements for developing a concurrent, fault-tolerant, and distributed system that must manage hundreds of untrusted TCP connections, parallel block downloads, header trees, mempool verification, background indexers, RPC/REST servers, and robust crash recovery. The OTP framework’s supervision trees, isolated processes, and explicit message passing offer a natural fit for this problem space, enabling careful control over process restart boundaries and state ownership.
+
+The architecture of `exnode` is constructed as an OTP supervision tree, where each component's placement reflects its ownership of state and dependencies. Upstream components like `Headers` and `ChainState` dictate the flow, ensuring that restarts propagate coherently downstream. Relay subsystems are scoped so that failures in mempool activities cause only local restarts, maintaining live P2P connections and resynchronizing as needed. Within the P2P layer, peer management ensures that connection states remain synchronized, isolating misbehaving peers without affecting overall connectivity. Independent leaves such as indexes and API servers are segregated to prevent faults or overloads from cascading into critical validation or networking layers. Process naming strategies allow for multiple independent nodes within a single VM during tests, though native interface (NIF) boundaries are carefully managed due to shared address space risks.
+
+Block processing follows a strict multi-stage pipeline: blocks received from peers undergo framing and decoding with caps to prevent resource exhaustion, followed by header validation using Bitcoin Core’s presync logic to protect against denial-of-service attempts. Download scheduling is managed with windowing and anti-stalling mechanisms, ensuring efficient resource use and preventing redundant downloads. Context-free validation checks are run in parallel, while context-sensitive activation proceeds through sequenced turns, supported by speculative prefetching and prioritized script execution via `libbitcoinkernel`. Only contiguous valid chains are committed, with speculative work discarded upon failure. Commits are atomic, utilizing RocksDB's batch capabilities, and optional indexes asynchronously track the committed chain. When enabled, shadow cross-checking validates outputs against Bitcoin Core for correctness.
+
+Several architectural decisions distinguish `exnode` from traditional approaches. Script execution is delegated to Bitcoin Core’s `libbitcoinkernel`, while all other consensus rules, networking, storage, and policies are implemented in Elixir. This preserves fidelity with upstream logic and avoids re-implementing consensus-critical code in a new language. The storage model eschews a UTXO database in favor of an append-only archive segmented into monotonic IDs, with indices maintained in RocksDB and no separate undo files. This design facilitates reconstructing history, running indexes independently, and simplifies reorgs to mere record removals. Hot/cold splits optimize performance and cost, and witness pruning allows old data reduction while preserving essential transaction history.
+
+Durability and correctness are achieved through clearly separated milestones: blocks move from being stored unsafely, to active, to durably committed, and finally to index-ready status. On-disk data is rigorously guarded by a lock mechanism that enforces clean shutdowns and snapshot rotation, with any inconsistency leading to node refusal and operator intervention, thus preventing silent corruption. Recovery tools handle restoration from recent snapshots, reconcile derived stores, and clear fault states.
+
+Local validation errors are explicitly handled to avoid network forks caused by transient bugs or malleated blocks. Instead of marking headers invalid, blocks are quarantined, and operators can reconsider them after fixing local issues. Every validation outcome is classified, ensuring that only consensus-invalid blocks affect the global view, while local or ambiguous failures are safely isolated.
+
+The cluster mempool in `exnode` implements advanced features such as package relay, replace-by-fee (RBF), sibling eviction, and ancestor/descendant/cluster limits, matching Bitcoin Core’s behavior but with documented deviations where necessary. For example, memory estimation differs, exact bounded sets are used instead of bloom filters in some places, and only IPv4/IPv6 peers are dialed.
+
+Reliability and correctness are reinforced through a five-layer defense-in-depth strategy. An extensive deterministic test suite includes unit, property, and mutation-checked tests with mockable clocks and ported vectors from Bitcoin Core. Live interop tests spin up real `bitcoind` instances to verify protocol compatibility, consensus, and recovery behaviors. Dedicated suites target known DoS vectors with concrete attacks, ensuring real-world resilience. Static architectural ratchets enforce boundaries at build time, guaranteeing that only designated modules access critical resources and maintain strict layering. Formal verification bridges pure logic and concurrent state machines: Lean 4 proofs check table-driven invariants directly against compiled code, while TLA+ models simulate crash recovery, reorgs, races, and liveness under both correct and buggy scenarios, with CI enforcing synchronization between models and production code.
+
+Interested readers can explore further details and the implementation at [https://github.com/brunoerg/exnode](https://github.com/brunoerg/exnode</summary>
+    <published>2026-12-01T13:42:57.841000+00:00</published>
+  </entry>
+</feed>

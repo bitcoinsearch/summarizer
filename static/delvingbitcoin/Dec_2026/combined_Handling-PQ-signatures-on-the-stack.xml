@@ -1,0 +1,58 @@
+<?xml version="1.0" ?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>2</id>
+  <title>Combined summary - Handling PQ signatures on the stack</title>
+  <updated>2026-12-02T22:24:30.993083+00:00</updated>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <thread>
+    <message id="msg_1" depth="0" position="0">
+      <author>conduition</author>
+      <timestamp>2026-11-27 00:08:48.834000+00:00</timestamp>
+    </message>
+    <message id="msg_2" depth="0" position="1">
+      <author>ajtowns</author>
+      <timestamp>2026-11-27 04:35:39.917000+00:00</timestamp>
+    </message>
+    <message id="msg_3" depth="0" position="2">
+      <author>conduition</author>
+      <timestamp>2026-11-27 15:22:42.886000+00:00</timestamp>
+    </message>
+    <message id="msg_4" depth="0" position="3">
+      <author>Julian</author>
+      <timestamp>2026-11-27 15:53:15.621000+00:00</timestamp>
+    </message>
+    <message id="msg_5" depth="0" position="4">
+      <author>EthanHeilman</author>
+      <timestamp>2026-11-27 23:07:01.450000+00:00</timestamp>
+    </message>
+    <message id="msg_6" depth="0" position="5">
+      <author>conduition</author>
+      <timestamp>2026-11-28 00:02:36.060000+00:00</timestamp>
+    </message>
+    <message id="msg_7" depth="0" position="6">
+      <author>sipa</author>
+      <timestamp>2026-12-01 23:26:48.264000+00:00</timestamp>
+    </message>
+  </thread>
+  <link href="delvingbitcoin/Nov_2026/9149_Handling-PQ-signatures-on-the-stack.xml" rel="alternate"/>
+  <link href="delvingbitcoin/Nov_2026/9150_Handling-PQ-signatures-on-the-stack.xml" rel="alternate"/>
+  <link href="delvingbitcoin/Nov_2026/9151_Handling-PQ-signatures-on-the-stack.xml" rel="alternate"/>
+  <link href="delvingbitcoin/Nov_2026/9153_Handling-PQ-signatures-on-the-stack.xml" rel="alternate"/>
+  <link href="delvingbitcoin/Nov_2026/9157_Handling-PQ-signatures-on-the-stack.xml" rel="alternate"/>
+  <link href="delvingbitcoin/Nov_2026/9158_Handling-PQ-signatures-on-the-stack.xml" rel="alternate"/>
+  <link href="delvingbitcoin/Dec_2026/9186_Handling-PQ-signatures-on-the-stack.xml" rel="alternate"/>
+  <entry>
+    <id>2</id>
+    <title>Combined summary - Handling PQ signatures on the stack</title>
+    <updated>2026-12-02T22:24:30.993450+00:00</updated>
+    <link href="https://delvingbitcoin.org/t/handling-pq-signatures-on-the-stack/3128/7" rel="alternate"/>
+    <published>2026-11-27 00:08:48.834000+00:00</published>
+    <summary>Bitcoin’s transition toward post-quantum cryptographic (PQC) resilience necessitates significant updates to the script system, particularly to accommodate larger signature sizes as proposed by initiatives like SHRINCS. The existing consensus restriction on stack element size, capped at 520 bytes, is insufficient for most practical PQ signature implementations. An ongoing proposal recommends raising this limit to 6 kilobytes within a new TapScript version, as detailed in [this BIP draft](https://github.com/SHRINCS/shrincs-bip/pull/76). This increase enables broader adoption of PQ schemes but introduces heightened risks of denial-of-service (DoS) attacks because operations on large stack elements can greatly amplify resource usage during script execution. Large data duplication or hashing through opcodes such as `OP_RIPEMD160`, which lacks hardware acceleration, and byte-by-byte operations like `OP_VERIFY`, `OP_IFDUP`, or `OP_EQUAL`, could be exploited by attackers to consume excessive CPU cycles. The potential for abuse is especially concerning when scripts can repeatedly duplicate and operate on these sizable elements.
+To address these challenges, several approaches have been considered. Chunking represents a conservative solution, maintaining the 520-byte consensus limit but requiring multi-element concatenation for operations needing more space. While this minimizes changes to current protocol rules, it significantly complicates wallet and user handling of signatures, as encoding and parsing across chunks can become cumbersome and error-prone, with only marginal savings relative to total PQ signature size. A stricter alternative involves opcode blacklisting, permitting only select opcodes—such as those responsible for signature checks—to act on large stack elements, while explicitly prohibiting others like duplication (`OP_DUP`). This method substantially reduces the attack surface by disabling classes of expensive operations on large data, but it also restricts script expressiveness and the opportunity for innovative uses involving sizable non-signature data.
+Optimizing the implementation efficiency for opcodes whose computational cost scales with input size presents another strategy. Enhancements such as hash-caching, pointer-based stack representations to minimize duplication overhead, and truthiness evaluation caching can improve performance without altering consensus rules. These optimizations, however, demand rigorous development and review to avoid leaving vulnerabilities through less obvious code paths, especially since predicting all future use cases is inherently uncertain. An even more comprehensive approach, inspired by [BIP-440](https://github.com/bitcoin/bips/blob/9f3d3bc6a60db16efbdc71ac8f7ea30217fc0c39/bip-0440.mediawiki), proposes introducing a variable operation (varops) budget. Under this model, each transaction must stay within a defined computational and memory allowance, providing direct protection against DoS vectors while permitting advanced scripting capabilities. Although robust and flexible, this path entails considerable complexity and would require extensive vetting prior to deployment.
+Another notable solution is the introduction of an isolated signature stack (“sigstack”), segregating large signature data from general script logic. Only signature verification opcodes interact with this separate stack, thereby shielding large signatures from being manipulated by other script operations and reducing DoS risk. While this structure offers the prospect of enhanced witness fee discounts, as discussed in [this forum thread](https://delvingbitcoin.org/t/segwit-commitment-to-post-quantum-witness-data/2702), it diverges from traditional Bitcoin Script behavior and precludes creative manipulation of signatures within scripts unless further protocol extensions like GSR are adopted.
+Each of these strategies carries unique trade-offs between security, flexibility, implementation complexity, and compatibility with existing systems. Upgradable limits in TapScript are purposely designed to avoid arbitrary constraints, enabling future enhancements without legacy encumbrances. Thus, implementing chunking mechanisms is seen as counterproductive, introducing artificial limitations that can be better addressed through protocol upgrades. Blacklisting opcodes, while effective in mitigating certain DoS risks, can stifle opportunities for advanced script features, particularly those involving novel manipulations of signature data. Implementation optimizations, valuable in their own right, carry the risk of unforeseen gaps if not all real-world scenarios are anticipated during development, threatening both security and utility.
+A balanced, pragmatic approach for the near term focuses on minimizing disruption. For an initial “risk mitigation” phase, the priority is to make the smallest set of changes necessary to enable PQC branches in outputs, without aiming for maximal extensibility or feature richness. In this context, opcode blacklisting stands out for its simplicity and ease of analysis—it effectively restricts problematic operations while allowing wallets and users to start utilizing PQC outputs with minimal adjustment. More sophisticated solutions, such as varops budgeting and isolated sigstacks, are recognized as ideal for a future, more comprehensive migration to PQC support, potentially coupled with new fee discount structures and script innovations. Meanwhile, further optimization of core script operations should be pursued as ongoing best practice, independent of consensus-level changes.
+When considering specific opcode restrictions, limiting `</summary>
+  </entry>
+</feed>

@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>Introducing NAEST: Watch-Only Wallets and Stealth Addresses for Post-Quantum Bitcoin</title>
+  <updated>2026-12-02T22:25:12.202197+00:00</updated>
+  <author>
+    <name>jonasnick</name>
+  </author>
+  <timestamp>2026-12-02 10:31:27.893000+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>Introducing NAEST: Watch-Only Wallets and Stealth Addresses for Post-Quantum Bitcoin</title>
+    <updated>2026-12-02T22:25:12.202226+00:00</updated>
+    <link href="https://delvingbitcoin.org/t/introducing-naest-watch-only-wallets-and-stealth-addresses-for-post-quantum-bitcoin/3139/4" rel="alternate"/>
+    <summary>Nesting techniques provide a promising approach to implementing watch-only wallets and stealth addresses. This method allows for enhanced privacy features, enabling users to generate stealth addresses that are difficult to link or monitor by third parties. The exploration of such mechanisms demonstrates significant potential for future wallet designs and transaction privacy.
+
+NAEST is introduced as an alternative stateless path to the current SHRINCS system. However, direct substitution is not a strict improvement due to several technical trade-offs. The stateless signature size in BIP SHRINCS is 5,777 bytes, whereas NAEST signatures are estimated at 7,210 bytes (a 25% increase) and potentially up to 8,570 bytes (a 48% increase). Additionally, every stealth address output requires a KEM ciphertext (1,088 bytes with ML-KEM-768), further increasing overall data size. Performance metrics also show that FAEST-128f, which underpins NAEST, is slower to verify than the SHRINCS stateless path. If longer verification times were acceptable, SLH-DSA parameters could be tuned to reduce signature sizes even below 5,777 bytes.
+
+The SHRINCS stateless path leverages the SLH-DSA algorithm as specified in FIPS 205, maintaining compatibility with standardized cryptographic analysis and benefiting from existing implementations. SLH-DSA enjoys well-established security proofs and ongoing formal verification, including [draft proofs](https://github.com/SHRINCS/Security-Analysis) covering the whole SHRINCS construction. For NAEST, comprehensive security proofs are still pending. Complexity is another important aspect; FAEST appears considerably more intricate compared to SLH-DSA, both in terms of conceptual understanding and codebase size. SLH-DSA can typically be explained to cryptographically informed engineers within an hour, fostering easier adoption. An AI-based comparison suggests that FAEST’s verification logic is roughly five times larger in code than SPHINCS+.
+
+Integrating NAEST’s watch-only and stealth address capabilities with the SHRINCS stateful path presents significant challenges. Only the original signer can compute new public keys for the stateful component, making it impractical to apply these advanced privacy features without compromising their security objectives. Moreover, omitting the stateful path eliminates the possibility of utilizing the highly space-efficient 548-byte signature optimization available in SHRINCS.
+
+Directly comparing signature sizes between schemes may not yield an accurate assessment, as reductions in size often entail increased computational demands for key generation, signing, or verification. For instance, deploying different SLH-DSA parameters for the same 2^40 signature budget can result in [4 kB signatures](https://blockstreamresearch.github.io/SPHINCS-Parameters/site/stateless.htmlx=1,277.97132677592884,92.85068839729371,5.881553701063502,20&amp;w=20,0.1,0.1,0.1,0.1&amp;ow=1&amp;c=40,5,44,12,256), albeit with higher computational costs. These comparisons become increasingly complex when considering modern hardware accelerations such as SHA-NI, AES-NI, and vector instructions, as well as performance metrics like the average and worst-case block verification time. To make such evaluations more systematic, the proposal introduces the [verification density](https://github.com/SHRINCS/shrincs-bip/issues/32issuecomment-7004825021) metric.
+
+NAEST represents a separate and longer-term direction relative to BIP SHRINCS. Parallel research on SHRINCS+ seeks to replace SLH-DSA in the stateless path with newer hash-based constructions. SHRINCS+ maintains similar feature limitations as other hash-based signatures, yet achieves 3.3 kB signature sizes with about 1.3 times the signing and verification cost of the original SHRINCS stateless path. Continued pursuit of efficient, robust, and feature-rich signature schemes remains crucial, particularly for solutions defaulting to stealth addresses, with ongoing efforts aimed at minimizing the overhead associated with these advanced privacy-preserving features.</summary>
+    <published>2026-12-02T10:31:27.893000+00:00</published>
+  </entry>
+</feed>

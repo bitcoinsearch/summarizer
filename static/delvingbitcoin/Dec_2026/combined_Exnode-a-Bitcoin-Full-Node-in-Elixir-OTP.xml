@@ -1,0 +1,60 @@
+<?xml version="1.0" ?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>2</id>
+  <title>Combined summary - Exnode: a Bitcoin Full Node in Elixir/OTP</title>
+  <updated>2026-12-02T22:27:03.141764+00:00</updated>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <thread>
+    <message id="msg_1" depth="0" position="0">
+      <author>fjahr</author>
+      <timestamp>2026-12-01 13:31:45.350000+00:00</timestamp>
+    </message>
+    <message id="msg_2" depth="0" position="1">
+      <author>bruno</author>
+      <timestamp>2026-12-01 13:42:57.841000+00:00</timestamp>
+    </message>
+    <message id="msg_3" depth="0" position="2">
+      <author>bruno</author>
+      <timestamp>2026-12-01 13:43:14.795000+00:00</timestamp>
+    </message>
+    <message id="msg_4" depth="0" position="3">
+      <author>KY-U</author>
+      <timestamp>2026-12-01 23:07:42.141000+00:00</timestamp>
+    </message>
+    <message id="msg_5" depth="0" position="4">
+      <author>bkeroack</author>
+      <timestamp>2026-12-02 15:55:20.684000+00:00</timestamp>
+    </message>
+    <message id="msg_6" depth="0" position="5">
+      <author>nicholaslewis</author>
+      <timestamp>2026-12-02 18:11:22.807000+00:00</timestamp>
+    </message>
+    <message id="msg_7" depth="0" position="6">
+      <author>bruno</author>
+      <timestamp>2026-12-02 18:57:05.858000+00:00</timestamp>
+    </message>
+  </thread>
+  <link href="delvingbitcoin/Dec_2026/9178_Exnode-a-Bitcoin-Full-Node-in-Elixir-OTP.xml" rel="alternate"/>
+  <link href="delvingbitcoin/Dec_2026/9177_Exnode-a-Bitcoin-Full-Node-in-Elixir-OTP.xml" rel="alternate"/>
+  <link href="delvingbitcoin/Dec_2026/9179_Exnode-a-Bitcoin-Full-Node-in-Elixir-OTP.xml" rel="alternate"/>
+  <link href="delvingbitcoin/Dec_2026/9187_Exnode-a-Bitcoin-Full-Node-in-Elixir-OTP.xml" rel="alternate"/>
+  <link href="delvingbitcoin/Dec_2026/9194_Exnode-a-Bitcoin-Full-Node-in-Elixir-OTP.xml" rel="alternate"/>
+  <link href="delvingbitcoin/Dec_2026/9199_Exnode-a-Bitcoin-Full-Node-in-Elixir-OTP.xml" rel="alternate"/>
+  <link href="delvingbitcoin/Dec_2026/9200_Exnode-a-Bitcoin-Full-Node-in-Elixir-OTP.xml" rel="alternate"/>
+  <entry>
+    <id>2</id>
+    <title>Combined summary - Exnode: a Bitcoin Full Node in Elixir/OTP</title>
+    <updated>2026-12-02T22:27:03.142186+00:00</updated>
+    <link href="https://delvingbitcoin.org/t/exnode-a-bitcoin-full-node-in-elixir-otp/3144/7" rel="alternate"/>
+    <published>2026-12-01 13:31:45.350000+00:00</published>
+    <summary>[Exnode](https://github.com/brunoerg/exnode) is a full Bitcoin node implemented in Elixir, leveraging the BEAM virtual machine to address the challenges of concurrency, fault-tolerance, and distributed systems inherent in running a full node. The architecture takes advantage of OTP’s supervision trees, process isolation, and message passing, aligning these features with the requirements of managing hundreds of untrusted TCP connections, parallel block downloads, complex mempool validation, and resilient crash recovery.
+The process architecture organizes Exnode as an OTP supervision tree, where restart boundaries follow state ownership and data dependencies. Upstream modules like headers and chain state are placed to ensure that their failure triggers orderly restarts of dependent subsystems, while components such as mempool relay and peer management are isolated to avoid cascading restarts from local failures. Independent leaves like indexers and API servers are supervised separately, so issues in one service do not compromise core node functions. Subsystems interact through named lookups scoped per node, supporting concurrent test environments within a single BEAM VM. While BEAM provides strong isolation, native code executed via NIFs still shares the VM's address space, necessitating careful boundary design to contain memory faults.
+Block processing in Exnode follows a rigorous multi-stage pipeline. Blocks received from peers undergo framing and decoding, header validation (including proof-of-work and timestamp checks), scheduled download coordination, and context-free parallel checks before being staged for activation. Script validation is delegated to Bitcoin Core’s `libbitcoinkernel` through a C NIF interface, ensuring consensus parity without reimplementing script logic in Elixir. Committed blocks trigger asynchronous updates for indexes and optional shadow validation against a reference Bitcoin Core engine. Ordered retirement and atomic commit mechanisms ensure only fully validated contiguous blocks are archived, discarding speculative work if validation fails mid-pipeline.
+A significant architectural decision in Exnode is the use of an archive-first storage model instead of the traditional UTXO database. All historical data—blocks, outputs, inputs, and witnesses—are stored in append-only segments, indexed by RocksDB. The absence of a separate undo or UTXO set enables unified access for validation, P2P serving, and indexing, at the cost of permanent history growth and mandatory index presence. Features such as hot/cold storage splits, witness pruning, and in-memory overlays optimize performance and resource usage. On-disk consistency is maintained by physically isolating canonical, staging, and derived stores, with strict clean-shutdown enforcement via a flush lock mechanism. Crash recovery employs atomic checkpoints and restores based on the latest consistent snapshot, refusing to operate on potentially corrupted stores until manual intervention resolves discrepancies.
+Failure handling distinguishes between consensus invalidity and local errors. If validation fails due to local bugs or transient worker crashes, affected blocks are quarantined without marking their headers as invalid, preventing accidental network divergence. Operators can later reconsider quarantined blocks once local issues are resolved. This approach avoids wrongly penalizing valid data due to non-consensus faults.
+Cluster mempool management in Exnode supports advanced features such as package relay, replace-by-fee (RBF), sibling eviction, and precise ancestor/descendant limits, achieving close behavioral parity with Bitcoin Core’s mempool policy. Intentional deviations are clearly documented, including differences in script flags, linearization strategies, memory accounting, and peer address management. Only IPv4/IPv6 peers are actively connected; other address types are recognized but not dialed.
+Robustness is enforced through multiple defensive layers. Extensive deterministic unit tests, property-based mutation checks, and regression suites target both functional correctness and resistance to denial-of-service vectors. Live interoperability testing with `bitcoind` v32.1 ensures protocol compatibility and correct behavior across consensus boundaries. Static analysis scripts enforce architectural constraints, preventing erosion of critical invariants such as single-writer RocksDB access and module boundary purity. Formal verification is integrated using Lean 4 to mechanically prove properties over finite-state tables extracted directly from production code, and TLA+ specifications model concurrent state machines and crash recovery scenarios. Automated ratchets in CI synchronize formal models with implementation, ensuring ongoing alignment and catching specification drift.
+Comparisons with other node implementations, such as libbitcoin, reveal both convergent and divergent architectural choices. While both exploit parallel script verification and append-only file storage with snapshot-based recovery, Exnode leverages external script execution via `libbitcoinkernel` and introduces restart boundaries at the interface between BEAM and native code, using quarantine and flush-lock mechanisms to maintain integrity in the face of process or storage failures. Notably, the optional shadow monitor operates exclusively for post-commit conformance validation and does not shift the core validation/storage restart boundary, whereas true separation would require out-of-process script execution—a tradeoff involving performance considerations.
+In summary, Exnode exemplifies how high-level functional programming constructs can be harmonized with the demands of adversarial, low-level systems programming. By combining BEAM’s concurrency model, rigorous</summary>
+  </entry>
+</feed>

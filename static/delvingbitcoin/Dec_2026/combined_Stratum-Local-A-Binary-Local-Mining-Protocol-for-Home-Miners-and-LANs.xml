@@ -1,0 +1,33 @@
+<?xml version="1.0" ?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>2</id>
+  <title>Combined summary - Stratum Local: A Binary Local Mining Protocol for Home Miners and LANs</title>
+  <updated>2026-12-02T22:27:56.761427+00:00</updated>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <thread>
+    <message id="msg_1" depth="0" position="0">
+      <author>mutatrum</author>
+      <timestamp>2026-12-01 15:34:25.035000+00:00</timestamp>
+    </message>
+    <message id="msg_2" depth="0" position="1">
+      <author>nicholaslewis</author>
+      <timestamp>2026-12-02 16:20:10.378000+00:00</timestamp>
+    </message>
+  </thread>
+  <link href="delvingbitcoin/Dec_2026/9181_Stratum-Local-A-Binary-Local-Mining-Protocol-for-Home-Miners-and-LANs.xml" rel="alternate"/>
+  <link href="delvingbitcoin/Dec_2026/9197_Stratum-Local-A-Binary-Local-Mining-Protocol-for-Home-Miners-and-LANs.xml" rel="alternate"/>
+  <entry>
+    <id>2</id>
+    <title>Combined summary - Stratum Local: A Binary Local Mining Protocol for Home Miners and LANs</title>
+    <updated>2026-12-02T22:27:56.761567+00:00</updated>
+    <link href="https://delvingbitcoin.org/t/stratum-local-a-binary-local-mining-protocol-for-home-miners-and-lans/3146/2" rel="alternate"/>
+    <published>2026-12-01 15:34:25.035000+00:00</published>
+    <summary>Stratum Local introduces a robust protocol for mining directly against a personal Bitcoin Core node over a trusted LAN, utilizing Cap'n Proto for efficient, zero-allocation message transmission. The protocol avoids embedding a network server within bitcoind and instead routes mining operations through a companion daemon, sl-server, which communicates via TCP port 3332. This design supports open coinbase payouts and composable intermediaries, ensuring flexibility without sacrificing efficiency or security. The protocol is designed to operate with a minimal deployment footprint, requiring only the companion binary alongside the node, but it also accommodates more complex topologies by allowing optional components such as observers, routers, and micro-pools to be easily integrated.
+A key innovation lies in its budget-based template openness, where each MiningJob explicitly advertises boundaries such as unallocatedSats, graffitiBudget, versionRollingMask, coinbaseWeightBudget, and scriptSigLen. These constraints allow for granular control over what aspects of the block template are left open for miner customization—miners can insert their own payout outputs, graffiti, version bits, and extranonce values within the specified budgets. This approach enables solo miners to lock block rewards to cold storage while still permitting customizations like OP_RETURN outputs, and allows for dynamic adjustment of reserved coinbase weight based on reported needs. The protocol achieves this without exposing mempool transactions to the mining hardware or inflating legacy sigops, and all validation of novel coinbases is handled via Mining.checkBlock with proof-of-work checks disabled, supporting both pre-validation and post-submission error handling.
+The wire format leverages single-segment, unpacked Cap'n Proto structures, optimized for constrained devices such as MCUs and ASIC control boards. Messages are length-prefixed and avoid memory allocations, enabling firmware to efficiently parse headers and Merkle branches at fixed offsets. Outputs are transmitted as opaque TxOut bytes, preserving witness commitments and allowing intermediaries to prepend or subdivide outputs and session extranonces without recomputing Merkle roots or witnesses. This structure supports advanced behaviors like fee splits, non-custodial pool payouts, and OP_RETURN commitments through policy layers rather than protocol bifurcations, facilitating protocol simplicity and extensibility.
+Session and job separation ensures that miners register once per connection, and each MiningJob remains stateless, allowing routers to seamlessly switch jobs mid-session for failover, racing, or load balancing purposes without requiring reconnection. The multicast option further enhances scalability by enabling broadcast-identical jobs across multiple miners. Security considerations dictate that cleartext communication is restricted to trusted LANs, with TLS or authenticated VPN tunnels mandated for any untrusted environments, thereby prohibiting plaintext fallbacks beyond the local network.
+The current implementation, including the reference C++20 codebase, embedded clients, and experimental integrations, demonstrates operational maturity, having been tested across various hardware configurations and deployment scenarios. The system interacts directly with Bitcoin Core’s new mining IPC, which exposes clean interfaces for template creation, block checking, and solution submission, aligning with upstream developments in Bitcoin Core v31.1 and v32.x.
+Further details, including the draft BIP specification, test vectors, and source code, are available on GitHub ([BIP Specification](https://github.com/mutatrum/stratum-local/blob/43aa386dcc330324804708aca823786a4dfce061/spec/bip-stratum-local.md), [Wire Test Vectors](https://github.com/mutatrum/stratum-local/blob/43aa386dcc330324804708aca823786a4dfce061/spec/bip-stratum-local/test-vectors.md), [Reference Implementation](https://github.com/mutatrum/stratum-local)). A live demo endpoint is accessible at `stratum-local+tls://pool.mutatrum.com:4332`.
+Implementation questions have emerged around the roles of intermediaries in coinbase composition and the enforcement of constraints such as coinbaseWeightBudget, graffitiBudget, and scriptSigLen. Clarification is sought regarding which entity invokes interfaces::Mining checkBlock before attempting a solve, and whether failures are communicated to the device as distinct errors or as generic rejects. Additionally, there is interest in understanding if scriptSigLen is enforced strictly by the server prior to issuing a MiningJob, or if it is checked only after solution submission, particularly in configurations where the payout script remains open. These considerations are critical for ensuring predictable miner behavior and robust error feedback in diverse deployment topologies.</summary>
+  </entry>
+</feed>

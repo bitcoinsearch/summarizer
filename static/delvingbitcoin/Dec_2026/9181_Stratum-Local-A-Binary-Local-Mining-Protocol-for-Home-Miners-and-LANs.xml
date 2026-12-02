@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>Stratum Local: A Binary Local Mining Protocol for Home Miners and LANs</title>
+  <updated>2026-12-02T22:27:27.461880+00:00</updated>
+  <author>
+    <name>mutatrum</name>
+  </author>
+  <timestamp>2026-12-01 15:34:25.035000+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>Stratum Local: A Binary Local Mining Protocol for Home Miners and LANs</title>
+    <updated>2026-12-02T22:27:27.461917+00:00</updated>
+    <link href="https://delvingbitcoin.org/t/stratum-local-a-binary-local-mining-protocol-for-home-miners-and-lans/3146" rel="alternate"/>
+    <summary>Stratum Local introduces a modern protocol and reference implementation for Bitcoin mining that connects local hardware directly to a personal Bitcoin Core node over a trusted LAN, with optional TLS support. This system leverages Cap’n Proto for an efficient, zero-allocation binary wire format, facilitating compact communication between constrained mining devices and Bitcoin Core’s multiprocess Mining IPC interface. By avoiding network server integration within bitcoind itself, Stratum Local preserves node security while enabling open coinbase payouts and the use of composable intermediaries.
+
+Historically, Bitcoin mining protocols have addressed various boundary challenges but left the direct home-node-to-LAN-hardware workflow unsolved. Early solutions like Getwork lacked flexibility in coinbase outputs, while `getblocktemplate` (GBT) overwhelmed constrained hardware with large data payloads. Stratum V1 improved efficiency but restricted coinbase customizations and forced miners into pool-centric LAN arrangements. Later advances such as BetterHash and Stratum V2 restored some freedoms but introduced complex cryptographic handshakes and solved trust problems unnecessary for solo miners connected to their own nodes. Recent developments in Bitcoin Core shift mining capabilities to a cleanly exposed Mining IPC, laying the foundation for more robust local protocols.
+
+Stratum Local redefines the division of responsibilities and freedoms across participants. Bitcoin Core supplies the consensus-critical skeleton of block templates, including chain tip information, transaction selections (as Merkle paths), total block rewards, and reserved coinbase weight. The intermediary server—potentially with additional routing or pooling layers—explicitly defines what aspects can be customized by the miner, advertising budgets for unallocated satoshis, graffiti space, version rolling, coinbase weight, and scriptSig length with each job. Miners exercise freedoms within these constraints, specifying payout outputs, OP_RETURN data, version bits, and other parameters, then reporting their requirements back up the stack to ensure block construction remains valid and efficient.
+
+Budgets for template customization are communicated per job, allowing configurations ranging from fully locked cold-storage payouts to partially open modes supporting custom outputs and miner graffiti. Shares returned by miners inform the server of required coinbase weight, enabling dynamic sizing and pre-validation against consensus rules. Output data crosses the wire as opaque TxOut bytes, allowing intermediaries to compose fee splits, micro-pool payouts, or OP_RETURN commitments without altering core protocol logic or recomputing Merkle roots. This approach supports flexible, policy-driven composition of mining infrastructure while maintaining a consistent and efficient message format.
+
+The protocol is engineered for minimal memory allocation and single-pass streaming on constrained hardware. Messages employ single-segment Cap’n Proto structures over 4-byte length-prefixed TCP streams, obviating the need for dynamic memory management or computationally expensive parsing steps. Typical mining jobs fit comfortably within static buffers suitable for embedded devices. Search space partitioning uses prefix-free session extranonce bytes, supporting scalable miner registration without introducing per-miner state into job serialization—this enables both unicast and optional multicast deployments within local networks.
+
+Session lifecycle and job handling are kept distinct. Miners register once per connection, receiving self-contained work units (jobs) that do not require reconnection even when upstream servers switch templates for failover, reward optimization, or load balancing. Optional components—including observers, routers, and accountless micro-pools—integrate seamlessly thanks to the uniform StratumMessage schema. Legacy SV1 ASICs and alternative topologies are supported through bridging daemons and multi-stage deployment options, with all components able to run either as separate processes or within a unified process using in-memory pipes.
+
+Stratum Local deliberately avoids encoding share-accounting schemes, operating mining servers within bitcoind, or mandating WAN-level handshake mechanisms in its base framing. Cleartext operation is strictly limited to trusted LAN environments, with TLS or authenticated VPN tunnels required for any exposure beyond such boundaries.
+
+The implementation has been validated on real hardware—including Bitaxe and various ASICs—across solo and pooled scenarios, with comprehensive test coverage at unit, integration, and protocol vector levels. Compatibility extends to current Bitcoin Core releases (`v31.1`/`v32.x`) configured for mining IPC. Developers and operators are encouraged to examine the [BIP specification](https://github.com/mutatrum/stratum-local/blob/43aa386dcc330324804708aca823786a4dfce061/spec/bip-stratum-local.md), [wire test vectors](https://github.com/mutatrum/stratum-local/blob/43aa386dcc330324804708aca823786a4dfce061/spec/bip-stratum-local/test-vectors.md), and [reference implementation](https://github.com/mutatrum/stratum-local), and to experiment with the live demo ([sl-observer dashboard &amp; TLS endpoint](stratum-local+tls://pool.mutatrum.com:4332)). Feedback is welcomed, particularly regarding message layout on MCUs, dynamic reservation sizing, session extranonce partitioning, and any local mining scenario that might benefit</summary>
+    <published>2026-12-01T15:34:25.035000+00:00</published>
+  </entry>
+</feed>

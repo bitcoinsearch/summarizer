@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>Handling PQ signatures on the stack</title>
+  <updated>2026-12-02T22:24:08.903549+00:00</updated>
+  <author>
+    <name>sipa</name>
+  </author>
+  <timestamp>2026-12-01 23:26:48.264000+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>Handling PQ signatures on the stack</title>
+    <updated>2026-12-02T22:24:08.903585+00:00</updated>
+    <link href="https://delvingbitcoin.org/t/handling-pq-signatures-on-the-stack/3128/7" rel="alternate"/>
+    <summary>In planning for the transition to post-quantum cryptography (PQC) within Bitcoin, it is essential to clearly distinguish between an initial risk mitigation phase and a more comprehensive, long-term migration. For the immediate future, the priority is to introduce minimal changes to the consensus mechanisms, wallet infrastructure, and user workflows. The primary objective during this period should be to enable users and wallet developers to incorporate PQC branches into their outputs without undertaking extensive redesigns or adding unnecessary complexity.
+
+During this short-term phase, adopting opcode blacklisting emerges as a practical solution. This approach is straightforward, easy to analyze, and achieves the necessary security goals without introducing undue extensibility or new features. It does not provide an optimal long-term foundation but suffices for enabling PQC compatibility in existing frameworks. Other proposals, such as chunking, are considered unnecessary at this stage and are therefore dismissed. Optimizations that improve worst-case performance can be independently beneficial, but tying them to consensus changes lacks clear justification since most operations will only see proportional slowdowns rather than significant outliers.
+
+Resource budgeting approaches, like GSR’s varops budget, represent conceptually sound strategies for managing the variance in opcode resource costs. However, such comprehensive changes exceed the current scope, which should remain focused on facilitating PQC branching rather than reimagining the broader Script environment. Similarly, the isolated signature stack, while promising for organizational clarity and potential witness discounts, is better suited to future phases when extended discount mechanisms are under consideration.
+
+For longer-term migration, output types and script designs should indeed embrace advanced features like variable resource opcodes and isolated signatures, especially if further discounts can be implemented after the so-called Q-day. These innovations will likely require the introduction of new script leaf versions and broader consensus updates.
+
+Regarding the specifics of opcode blacklisting, it is advisable to restrict any operation that introduces values exceeding 520 bytes onto the stack, except for `OP_PUSHDATA2`, which accounts for its cost via witness data. The handling of opcodes such as `OP_DUP`, `OP_ROLL`, `OP_TOALTSTACK`, and `OP_FROMALTSTACK` can be optimized within the Bitcoin Core interpreter by employing simple move operations, thereby preventing unnecessary data copying. While there could be merit in limiting opcodes with input sizes scaling linearly, such as certain hashing functions and `IFDUP`, this is less critical given that computational costs are already offset by witness data. Notably, the stack’s use of vectors, which store data in separate memory blocks, ensures that moving these structures remains efficient, operating in constant time.
+
+A more detailed discussion on these topics can be found at [DelvingBitcoin](https://delvingbitcoin.org/t/pqc-output-type-discussion/2749/2).</summary>
+    <published>2026-12-01T23:26:48.264000+00:00</published>
+  </entry>
+</feed>
