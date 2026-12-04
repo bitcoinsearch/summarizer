@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>Stratum Local: A Binary Local Mining Protocol for Home Miners and LANs</title>
+  <updated>2026-12-04T01:46:40.913649+00:00</updated>
+  <author>
+    <name>mutatrum</name>
+  </author>
+  <timestamp>2026-12-03 00:50:32.298000+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>Stratum Local: A Binary Local Mining Protocol for Home Miners and LANs</title>
+    <updated>2026-12-04T01:46:40.913683+00:00</updated>
+    <link href="https://delvingbitcoin.org/t/stratum-local-a-binary-local-mining-protocol-for-home-miners-and-lans/3146/3" rel="alternate"/>
+    <summary>The root server is the sole component responsible for invoking the `checkBlock` function, as it is the only element that connects to the Mining IPC and possesses the complete candidate block. Intermediary servers are limited to performing basic wire validation, such as checking for budget or wire violations, without engaging in full block verification. The `checkBlock` function operates from two principal entry points: first, during the startup sequence of the root server to verify payouts defined within its configuration; second, upon receipt of each submitted share introducing a new payout structure. This structure is identified using a hash derived from all downstream scriptPubKeys, deliberately excluding nValue, internal payouts, and the witness commitment. To prevent response delays, the reference implementation executes `checkBlock` in a separate thread.
+
+If the `checkBlock` function fails to validate a given share, any further submissions with the same payout configuration will be categorically rejected with a `consensus-invalid` error. Although synchronous execution of this process is feasible, the protocol design ensures that even if a malicious miner attempts to introduce invalid scripts with each submission, they must still comply with vardiff requirements and perform legitimate computational work before their share is processed by the node. Default settings restrict transactions to standard payment types, minimizing opportunities for abuse and reducing potential strain on the node.
+
+Enforcement of `scriptSigLen` operates independently of the condition `unallocatedSats &gt; 0`. The closed mode, where `scriptSigLen` is nonzero, primarily supports scenarios requiring an upstream connection with a fixed coinbase, such as when bridging an existing SV1 pool to a Stratum Local topology via `sl-sv1-upstream`. In this context, the scriptSig length is restricted and cannot be altered. Conversely, open mode imposes a budget determined by consensus rules: the limit is calculated as 100 (the consensus maximum) minus the BIP-34 block height, subtracting allocations already made by the server and reserving 16 bytes for extranonce rolling. Each intermediary reserves at least one byte to ensure unique downstream sessions and may include additional data, known as graffiti, if configured. Current specifications and implementations retain a default value of 32 bytes for `graffitiBudget`, which is unnecessarily restrictive and should be increased to permit full utilization of the scriptSig field.
+
+Protocol budgets are rigorously enforced at each hop whenever a `MiningJob` is published and for every `SubmitShare` operation. Rejections occur immediately with explicit errors such as `"invalid-scriptsig-length"` or `"graffiti-budget-exceeded"` if constraints are violated. These checks are never deferred to the later `submitSolution` stage, ensuring robust protocol integrity and immediate feedback throughout the mining share submission process.</summary>
+    <published>2026-12-03T00:50:32.298000+00:00</published>
+  </entry>
+</feed>

@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>2</id>
+  <title>Combined summary - Node Attestation Protocol</title>
+  <updated>2026-12-04T01:44:25.592355+00:00</updated>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <thread>
+    <message id="msg_1" depth="0" position="0">
+      <author>bkeroack</author>
+      <timestamp>2026-11-21 02:11:05.655000+00:00</timestamp>
+    </message>
+    <message id="msg_2" depth="0" position="1">
+      <author>benjaminevans</author>
+      <timestamp>2026-12-03 14:49:33.927000+00:00</timestamp>
+    </message>
+    <message id="msg_3" depth="0" position="2">
+      <author>bkeroack</author>
+      <timestamp>2026-12-03 17:50:57.822000+00:00</timestamp>
+    </message>
+  </thread>
+  <link href="delvingbitcoin/Nov_2026/9095_Node-Attestation-Protocol.xml" rel="alternate"/>
+  <link href="delvingbitcoin/Dec_2026/9213_Node-Attestation-Protocol.xml" rel="alternate"/>
+  <link href="delvingbitcoin/Dec_2026/9217_Node-Attestation-Protocol.xml" rel="alternate"/>
+  <entry>
+    <id>2</id>
+    <title>Combined summary - Node Attestation Protocol</title>
+    <updated>2026-12-04T01:44:25.592595+00:00</updated>
+    <link href="https://delvingbitcoin.org/t/node-attestation-protocol/3100/3" rel="alternate"/>
+    <published>2026-11-21 02:11:05.655000+00:00</published>
+    <summary>Miner signaling has traditionally functioned as the primary means of gauging support for protocol changes within the Bitcoin network. This method benefits from mining’s inherent resistance to Sybil attacks and its significant economic footprint, but it remains limited by its reliance on a relatively centralized group that does not reflect the full spectrum of stakeholders. As the Bitcoin ecosystem grows and proposals become more contentious, there is increasing recognition of the necessity for mechanisms that can capture sentiment from a broader and more diverse range of network participants.
+The Node Attestation Protocol (NAP) has been developed to address this gap by enabling entities known as “economic nodes,” which may possess substantial value without engaging in mining, to participate in signaling. NAP allows node operators and stakeholders to publish cryptographically signed attestations—free-form key-value statements tied to the control of specific Unspent Transaction Outputs (UTXOs). These attestations can express anything from simple preferences to explicit endorsements or rejections of technical proposals, such as Bitcoin Improvement Proposals (BIPs). The protocol imposes minimal restrictions on attestation content, capping key and value sizes at 128 bytes each and limiting characters to printable ASCII.
+Distribution of attestations occurs via a backwards-compatible pair of peer-to-peer messages and a service bit, making it possible for supporting nodes to share attestations upon request. Any participant with access to the UTXO set can act as an aggregator, collecting and validating attestations, deduplicating them by coin, and weighting each according to the associated coin’s value. This system ensures robust Sybil resistance, as each coin is counted only once per attestation key, and multiple attestations from the same coin default to the most recent submission. Human-readable message formatting enhances transparency, particularly when hardware devices are used for signing. Signatures leverage either BIP 322 or legacy signmessage standards, depending on the outpoint type involved.
+Attestations remain strictly non-binding, serving only as an indicator of proposal popularity among economic nodes. They do not trigger any automatic protocol changes nor should upgrade processes rely exclusively on NAP results. Each attestation is valid for about six months, after which renewal is necessary, and eligibility for attestation requires coins to have both a minimum confirmation age of four weeks and a value of at least 10,000 satoshis. These requirements help reduce manipulation risks and ensure the integrity of the survey process.
+Participation in NAP introduces important privacy considerations. Publishing an attestation reveals control over certain coins, potentially exposing holdings. While pseudonymity offers some protection, output types that expose public keys or scripts increase risk, and users must weigh these factors carefully. Future enhancements may include privacy-preserving techniques such as zero-knowledge proofs to further mitigate exposure. Another challenge lies in custodianship: custodians who hold signing authority may act based on their own interests rather than those of beneficial owners, raising questions about the representativeness of aggregated results.
+Historical attempts at coin-weighted signaling, including Bitcoinocracy, HODL.voting, and Ethereum’s CarbonVote, often depended on trusted tallying parties or required users to lock funds for participation. In contrast, NAP eliminates central trust requirements; any node can aggregate attestations, and validation is open to anyone with a complete UTXO set. The protocol has already been implemented in [satd 0.7+](https://github.com/epochbtc/satd), a Rust-based full Bitcoin node software. Although the specification is currently in draft form, community feedback is encouraged, and users can immediately experiment by running the implementation, publishing attestations, and engaging with the reference aggregator. Broader adoption and integration into other node software are anticipated as the protocol matures.
+A practical concern arises with the aggregation mechanism: weighting by UTXO value may disproportionately amplify the voices of custodial entities, such as exchanges or pooled custodians, who can sign on behalf of large customer balances. While deduplication by coin prevents double-counting individual UTXOs, it does not address the potential concentration of many UTXOs under a single signer. Reporting measures, such as signer diversity or distinguishing self-custodied UTXOs, could help clarify the degree of centralization present. However, the protocol acknowledges the difficulty, if not impossibility, of reliably differentiating between custodial and self-custodial coins, as custodians could simply create multiple small attestations to mimic decentralization. Techniques like address clustering offer limited reliability, and ultimately, the decision to use custodians comes with the trade-off of forfeiting individual attestation power. This reality underscores the importance of self-custody and the necessity for transparency about these limitations when aggregating and interpreting NAP data.</summary>
+  </entry>
+</feed>

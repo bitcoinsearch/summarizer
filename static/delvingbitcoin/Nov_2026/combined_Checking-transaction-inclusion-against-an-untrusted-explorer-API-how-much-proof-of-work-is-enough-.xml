@@ -1,0 +1,32 @@
+<?xml version="1.0" ?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>2</id>
+  <title>Combined summary - Checking transaction inclusion against an untrusted explorer API: how much proof of work is enough?</title>
+  <updated>2026-12-04T01:45:00.792051+00:00</updated>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <thread>
+    <message id="msg_1" depth="0" position="0">
+      <author>devdavidejesus</author>
+      <timestamp>2026-11-24 02:04:40.810000+00:00</timestamp>
+    </message>
+    <message id="msg_2" depth="0" position="1">
+      <author>liamjackson</author>
+      <timestamp>2026-12-02 21:34:56.702000+00:00</timestamp>
+    </message>
+  </thread>
+  <link href="delvingbitcoin/Nov_2026/9122_Checking-transaction-inclusion-against-an-untrusted-explorer-API-how-much-proof-of-work-is-enough-.xml" rel="alternate"/>
+  <link href="delvingbitcoin/Dec_2026/9202_Checking-transaction-inclusion-against-an-untrusted-explorer-API-how-much-proof-of-work-is-enough-.xml" rel="alternate"/>
+  <entry>
+    <id>2</id>
+    <title>Combined summary - Checking transaction inclusion against an untrusted explorer API: how much proof of work is enough?</title>
+    <updated>2026-12-04T01:45:00.792243+00:00</updated>
+    <link href="https://delvingbitcoin.org/t/checking-transaction-inclusion-against-an-untrusted-explorer-api-how-much-proof-of-work-is-enough/3113/2" rel="alternate"/>
+    <published>2026-11-24 02:04:40.810000+00:00</published>
+    <summary>btc-toolkit is a Python-based command-line utility designed to interact with Bitcoin blockchain data through Esplora or Mempool APIs, without the need for a local full node or access to the entire header chain. The tool prioritizes security by employing strict verification steps: it checks that the provided raw transaction corresponds to its claimed transaction ID, specifically guarding against known vulnerabilities such as transactions whose non-witness serialization is exactly 64 bytes (addressing CVE-2017-12842). It also ensures that Merkle branches cannot be confused for such ambiguous cases, and that each block header genuinely commits to the correct Merkle root and hashes to the stated block hash. The proof-of-work encoded in each header is validated both for correctness and for compliance with current network difficulty limits.
+The toolkit intentionally ignores ancillary data like block height or timestamp from remote sources because these fields can be manipulated by adversaries if not independently verifiable. Verification focuses on assessing the cost of forging a single header that meets its own proof-of-work requirement. Mainnet headers with difficulty equal to or above 50 T (about 2^77.5 hashes) are reported as &quot;verified,&quot; which constitutes roughly 38% of the typical recent block's expected work. Headers below this threshold are labeled as &quot;consistent, weak work.&quot; However, this approach does not confirm that a block is positioned correctly within the blockchain or that it is part of the most-work chain, and the documentation clearly outlines these limitations.
+A notable challenge arises from using a fixed difficulty threshold for verification. As network difficulty increases over time, a static threshold will become less meaningful, potentially misclassifying older blocks as insecure. One proposed mitigation is to maintain a hardcoded table mapping block heights to minimum difficulties, updated with each software release. While this method introduces an element of trust in the update process, it could offer more precise validation anchored to actual historical network conditions.
+There are additional edge cases worth considering. Although btc-toolkit robustly addresses certain ambiguity exploits, further anomalies may need specialized detection and rejection mechanisms. For example, best practices for Simplified Payment Verification (SPV) clients include monitoring for abrupt changes in network difficulty or large discrepancies in timestamps. Even though btc-toolkit only has access to a single header at a time—limiting its ability to conduct comparative analysis—implementing a check that compares a block's timestamp against the verifier's local clock might provide basic protection against certain attacks. However, without context from previous headers, such checks must be interpreted cautiously.
+For those seeking technical details or code examples, comprehensive information is available at [btc_toolkit/verify.py](https://github.com/devdavidejesus/btc-toolkit). Contributions, suggestions for improvement, and references to similar prior solutions are encouraged.
+When evaluating cumulative proof-of-work across a sequence of headers, it is more reliable to set a fixed work budget—such as a floor of 2^80 hashes, possibly adjusted using a hardcoded difficulty table—rather than simply counting headers. This adaptive strategy avoids reliance on externally supplied block heights and provides a clearer statement about the cost required to forge a given chain segment. While sanity checks like rejecting far-future timestamps are low-cost and beneficial, it is important not to conflate single-header verification with comprehensive chain validation, as essential consensus checks like median time past (MTP) or retarget rules require context from multiple headers.</summary>
+  </entry>
+</feed>
