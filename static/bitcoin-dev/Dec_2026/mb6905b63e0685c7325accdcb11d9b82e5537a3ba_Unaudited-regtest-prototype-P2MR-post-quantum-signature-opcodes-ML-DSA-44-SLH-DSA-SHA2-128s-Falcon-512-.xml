@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>0</id>
+  <title>Unaudited regtest prototype: P2MR + post-quantum signature opcodes (ML-DSA-44, SLH-DSA-SHA2-128s, Falcon-512)</title>
+  <updated>2026-12-05T08:57:38.209501+00:00</updated>
+  <author>
+    <name>Darky .</name>
+  </author>
+  <timestamp>2026-12-04 11:28:00+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>0</id>
+    <title>Unaudited regtest prototype: P2MR + post-quantum signature opcodes (ML-DSA-44, SLH-DSA-SHA2-128s, Falcon-512)</title>
+    <updated>2026-12-05T08:57:38.209529+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/CAMaSzvrT6NT4Fh8dg+0BxJ_M-MTPgqkEkyHcog5S7aRmYJR7qA@mail.gmail.com/T/#u#mb6905b63e0685c7325accdcb11d9b82e5537a3ba" rel="alternate"/>
+    <summary>A regtest prototype of BIP-360 Pay-to-Merkle-Root (P2MR) with an accompanying set of post-quantum (PQ) signature opcodes has been developed as patches against Bitcoin Core v32.1. This implementation, intended strictly for reference and discussion purposes, is not ready for mainnet deployment or use with real funds. The source code, patches, draft documentation, test vectors, and a brief overview are available in the repository at [https://github.com/DarkincStudio/bitcoin-pq-softfork](https://github.com/DarkincStudio/bitcoin-pq-softfork).
+
+Bitcoin’s reliance on secp256k1 for ECDSA and Schnorr signatures exposes it to potential future risks posed by quantum computing, specifically by Shor's algorithm, which could compromise private keys once public keys are revealed. While SHA-256 and proof-of-work face weaker threats from quantum algorithms like Grover's, outputs that reveal or expose public keys remain a critical vulnerability. To address this, BIP-360 introduces Pay-to-Merkle-Root: a SegWit v2 output using a 32-byte tapscript Merkle root, eliminating key-path spending and thereby reducing exposure to long-term attacks associated with public key revelation. The prototype faithfully implements the BIP-360 specification, successfully passing all official construction test vectors except for documented error-only cases.
+
+In addition to P2MR, the prototype proposes new PQ signature opcodes inspired by earlier BIP-360 discussions. These are not part of the original BIP-360 but serve as a companion design. The current draft remains unassigned and has not been submitted as an official BIP. The implementation defines two BIP9 deployments—'p2mr' for P2MR outputs and 'pqsig' for PQ signature opcodes within P2MR leaves—both disabled by default across networks, including regtest. Opcode numbers, validation costs, and encodings are provisional and not standardized. The PQ signature verification leverages liboqs 0.16.0, linked statically and built for portability without advanced hardware optimizations. Supported signature schemes include ML-DSA-44, SLH-DSA-SHA2-128s, and Falcon-512, each with distinct weightings and performance characteristics relative to Schnorr signatures. In PQ-enabled leaves, elements larger than 520 bytes cannot be duplicated or hashed, preventing cheap re-checking of large signatures; a signature cache is provided for valid PQ signatures.
+
+Performance metrics and transaction sizes were measured on 1-in/1-out spends, with significant increases in virtual size and weight compared to P2TR key-path transactions. For example, ML-DSA-44 signatures result in approximately 9.36 times the weight of a standard P2TR transaction, while Falcon-512 is roughly 4.48 times heavier. Signature verification times for these schemes range from about 34 microseconds (Falcon-512) up to over 500 microseconds (SLH-DSA-SHA2-128s), compared to 27–34 microseconds for BIP-340 Schnorr.
+
+A number of issues and open questions remain. The use of liboqs, although pinned and statically linked, introduces risk as it is a research library not audited for Bitcoin consensus and not recommended for production without further review. The Falcon-512 implementation uses liboqs’s round-3 version rather than the forthcoming FIPS 206 FN-DSA standard, meaning future changes may require new opcodes or leaf versions to preserve consensus. The opcode range overlaps with Elements/Liquid tapscript opcodes, suggesting that a new leaf version might provide a cleaner separation. Deployment order also presents soft-fork safety considerations, as certain outputs could become anyone-can-spend if 'p2mr' activates before 'pqsig'. Additionally, testing has only been performed on x86-64 Linux systems; compatibility with other architectures and operating systems remains unverified. There is currently no support for wallets, descriptors, or PSBT; all spends are constructed via the Python test framework.
+
+This work represents an experimental step toward integrating post-quantum security into Bitcoin’s scripting system, inviting further review and feedback from the community. The repository provides additional documentation and insights for those interested in exploring or evaluating the proposal.</summary>
+    <published>2026-12-04T11:28:00+00:00</published>
+  </entry>
+</feed>

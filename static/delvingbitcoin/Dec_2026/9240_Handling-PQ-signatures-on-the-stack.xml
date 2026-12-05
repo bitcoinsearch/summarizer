@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>Handling PQ signatures on the stack</title>
+  <updated>2026-12-05T08:50:19.842457+00:00</updated>
+  <author>
+    <name>instagibbs</name>
+  </author>
+  <timestamp>2026-12-04 14:23:19.439000+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>Handling PQ signatures on the stack</title>
+    <updated>2026-12-05T08:50:19.842496+00:00</updated>
+    <link href="https://delvingbitcoin.org/t/handling-pq-signatures-on-the-stack/3128/8" rel="alternate"/>
+    <summary>Strict limitations in Bitcoin Script necessitate careful management of opcode behavior to prevent computational blowups, especially since the script’s current structure restricts flexibility. The immediate solution involves stringent whitelisting and blacklisting of opcodes, given the risks associated with unchecked operations that can lead to excessive resource consumption.
+
+A notable concern arises from the `IFDUP` opcode, as it permits repeated large reads, which can significantly increase verification time beyond the size dictated by witness bytes. This issue highlights the need for rules that govern opcode interactions with large elements, particularly those exceeding 520 bytes.
+
+To address these challenges, two primary guidelines are proposed for opcodes operating in this environment. First, stack elements larger than 520 bytes must originate solely from the witness. Second, any opcode that accesses such an element must also remove it from the stack upon reading. These constraints ensure that potentially problematic data cannot persist on the stack through copying or duplication, reducing the risk of amplifying verification costs.
+
+Specific opcodes, including `DUP`, `2DUP`, `3DUP`, `OVER`, `2OVER`, `TUCK`, and `PICK`, should fail if they attempt to copy any element over 520 bytes. The `IFDUP` opcode is explicitly disallowed in all scenarios involving oversized operands, irrespective of their truth value. All other opcodes continue to function as previously specified, with no additional restrictions imposed.</summary>
+    <published>2026-12-04T14:23:19.439000+00:00</published>
+  </entry>
+</feed>

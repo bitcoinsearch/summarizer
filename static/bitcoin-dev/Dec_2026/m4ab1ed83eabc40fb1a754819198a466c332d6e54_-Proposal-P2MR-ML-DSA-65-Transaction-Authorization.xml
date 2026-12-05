@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>0</id>
+  <title>[Proposal] P2MR ML-DSA-65 Transaction Authorization</title>
+  <updated>2026-12-05T08:57:08.041977+00:00</updated>
+  <author>
+    <name>Song Zihui</name>
+  </author>
+  <timestamp>2026-12-03 15:18:00+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>0</id>
+    <title>[Proposal] P2MR ML-DSA-65 Transaction Authorization</title>
+    <updated>2026-12-05T08:57:08.042016+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/SI2PPF4B0DC057D660CDCDEAC0320328265AF4B2@SI2PPF4B0DC057D.apcprd04.prod.outlook.com/T/#u#m4ab1ed83eabc40fb1a754819198a466c332d6e54" rel="alternate"/>
+    <summary>A proposal has been introduced for a P2MR spending leaf supporting post-quantum Bitcoin transaction authorization, utilizing the FIPS 204 ML-DSA-65 signature scheme. The formal specification is available at [this repository](https://github.com/zhiran233/bitcoin-quantum-resilience/blob/main/bip-p2mr-mldsa65.md), with accompanying code and experimental data accessible via [this link](https://github.com/zhiran233/bitcoin-quantum-resilience). This extension to BIP 360 introduces a fixed-format authorization leaf that employs a proposed leaf version of 0xc4, subject to community coordination. Within this structure, the witness stack comprises the signature, public key, leaf script, and control block. The leaf script, sized at 32 bytes, commits to the SHA256 hash of the public key.
+
+The cryptographic details involve the verification of a 3,309-byte ML-DSA-65 signature alongside a 1,952-byte public key. Provisions are made for primary and recovery keys to be accommodated in separate leaves, enhancing flexibility in key management. Authorization relies on pure ML-DSA signatures contextualized with Bitcoin-P2MR-MLDSA65 over canonical transaction transcripts. This approach binds all transaction inputs, outpoints, spent amounts and scripts, input sequences, outputs, input index, and the leaf hash. The rule set restricts spending semantics to ALL-only, explicitly precluding annexes.
+
+A significant security consideration addressed in the design pertains to preserving the classical collision resistance of ML-DSA-65, as highlighted in FIPS 204 section 5.4. Merely signing a 256-bit application-level digest does not meet the full strength target, thus the transcript is designed to provide comprehensive binding of transaction elements. The specification also delineates between collision attacks and target second preimage attacks relevant to P2MR outputs, inviting scrutiny regarding these distinctions and their implications for end-to-end security.
+
+From an integration and compatibility perspective, the proposal interacts with the BIP 360 depth-zero success rule by dispatching the new leaf prior to the standard success case and rejecting depth-zero status for this leaf type. To mitigate computational costs associated with repeated transcript hashing, the aggregate size of signed-message bytes per block is capped at 16,777,216. These choices necessitate further consensus and review from the developer community.
+
+The Python reference implementation includes two loopback validators and provides cross-verification of signatures using both dilithium-py and pqcrypto libraries. Across 356 recorded authorization checks, results were consistent with expectations. Notably, the candidate-search simulations serve as implementation experiments rather than formal cryptographic proofs or hardware attack benchmarks. Further work remains for integration with Bitcoin Core.
+
+Feedback is sought on several critical aspects: whether to implement a native P2MR leaf or a separate witness-version output for this new authorization rule; the appropriateness of the message serialization, context, and ALL-only semantics; handling of depth-zero scenarios concerning BIP 360 compatibility; rationales for verification-cost accounting and the imposed byte cap; and the robustness of the commitment security argument along with requirements for recovery paths.</summary>
+    <published>2026-12-03T15:18:00+00:00</published>
+  </entry>
+</feed>

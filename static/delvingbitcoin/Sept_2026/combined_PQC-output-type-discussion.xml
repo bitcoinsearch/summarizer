@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>2</id>
   <title>Combined summary - PQC output type discussion</title>
-  <updated>2026-10-06T16:27:59.782218+00:00</updated>
+  <updated>2026-12-05T08:47:26.155417+00:00</updated>
   <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
   <thread>
     <message id="msg_1" depth="0" position="0">
@@ -161,6 +161,10 @@
       <author>conduition</author>
       <timestamp>2026-10-02 17:01:25.874000+00:00</timestamp>
     </message>
+    <message id="msg_40" depth="0" position="39">
+      <author>Zaenus</author>
+      <timestamp>2026-12-04 14:56:50.753000+00:00</timestamp>
+    </message>
   </thread>
   <link href="delvingbitcoin/July_2026/8175_PQC-output-type-discussion.xml" rel="alternate"/>
   <link href="delvingbitcoin/July_2026/8174_PQC-output-type-discussion.xml" rel="alternate"/>
@@ -201,16 +205,21 @@
   <link href="delvingbitcoin/Sept_2026/8689_PQC-output-type-discussion.xml" rel="alternate"/>
   <link href="delvingbitcoin/Oct_2026/8695_PQC-output-type-discussion.xml" rel="alternate"/>
   <link href="delvingbitcoin/Oct_2026/8713_PQC-output-type-discussion.xml" rel="alternate"/>
+  <link href="delvingbitcoin/Dec_2026/9248_PQC-output-type-discussion.xml" rel="alternate"/>
   <entry>
     <id>2</id>
     <title>Combined summary - PQC output type discussion</title>
-    <updated>2026-10-06T16:27:59.784426+00:00</updated>
-    <link href="https://delvingbitcoin.org/t/pqc-output-type-discussion/2749/40" rel="alternate"/>
+    <updated>2026-12-05T08:47:26.158413+00:00</updated>
+    <link href="https://delvingbitcoin.org/t/pqc-output-type-discussion/2749/43" rel="alternate"/>
     <published>2026-07-27 21:23:00.389000+00:00</published>
-    <summary>The debate around the adoption of post-quantum cryptography (PQC) in Bitcoin, particularly through proposed outputs such as P2TRv2 and CISA, reveals a complex landscape of technical challenges and community perspectives. The integration of CISA with P2TRv2 is suggested to potentially drive efficiency by reducing data requirements per transaction. However, there are concerns that bundling these technologies could complicate the consensus process and delay the deployment of essential PQC measures before quantum computing becomes a more immediate threat.
-Key points of discussion include the potential for CISA to encourage migration to P2TRv2 by offering economic incentives, though it's argued this might not significantly accelerate adoption beyond existing motivations provided by P2TRv2 alone. Moreover, the complexity introduced by integrating both systems could pose additional hurdles that detract from the primary goal of enhancing Bitcoin's quantum resistance.
-Community discussions also touch on broader implications for blockchain technology, particularly concerning witness data and block size in a post-quantum scenario. There's a consensus on the need for future-proofing blockchain against quantum threats, which involves exploring new cryptographic methods and possibly reevaluating resource limits in blockchain technologies to accommodate new standards necessitated by quantum computing capabilities.
-The discourse highlights a cautious yet proactive approach to evolving blockchain architecture, considering both current technological capabilities and future needs to ensure scalability, security, and widespread adoption. As part of these considerations, there's an acknowledgment of the potential need for significant infrastructural changes, including the integration of advanced cryptographic features like those proposed in CISA and the inclusion of PQC in new output types like P2TRv2.
-Overall, while the integration of CISA within P2TRv2 offers promising efficiencies, the broader implications for its adoption reflect a complex interplay of technological readiness, economic incentives, and stakeholder willingness to embrace change. The ongoing debate and development will likely play a crucial role in shaping how blockchain technology adapts to the impending era of quantum computing.</summary>
+    <summary>Enhancing Bitcoin’s Security for the Quantum Era: Strategies, Challenges, and Evolving Standards
+Bitcoin faces a looming challenge in the form of quantum computing, which threatens to undermine its foundational cryptographic assumptions. The community has responded with a multifaceted strategy, balancing immediate defenses with long-term migration plans. Central to these efforts is the development and refinement of post-quantum cryptography (PQC) integration, mechanisms to disable traditional elliptic curve cryptography (ECC), and innovations in transaction output types such as P2TRv2 (“Pay-to-Taproot Version 2”) and P2MR (“Pay-to-Merkle Root”).
+The introduction of P2TRv2 represents a proactive approach to quantum readiness. It incorporates features like Tripwire and Miner Lockdown—mechanisms designed to disable ECC under certain conditions and restrict vulnerabilities that might arise from an emergent cryptographically relevant quantum computer (CRQC). This output type also includes PQC signature opcodes and aims for minimal disruption by preserving current fee structures and ensuring ease of adoption for both developers and users. Alongside this, the proposal for a hash-based PQC signature opcode seeks to address the “steal-or-freeze” dilemma, maintaining Bitcoin’s core value proposition even in the face of potentially compromised classical cryptography.
+A complementary, longer-term strategy involves the P2MR output type as detailed in [BIP 360](https://github.com/bitcoin/bips/blob/8c369ac8e60629ac6c032ffe21bb5ec5b35213d7/bip%200360.mediawiki). P2MR stores a Merkle root in the transaction output, revealing scripts and paths only when needed, keeping EC points off-chain until necessary. Variants such as P2QR (“Pay-to-Quantum Resistant”) further enhance security by disabling ECC from inception, offering unconditional quantum resistance at the cost of efficiency until ‘Q day’. Another notable proposal, P2TRH, leverages public key recovery without leaving EC points on-chain and maintains efficiency comparable to P2TRv2, while employing new witness styles and aggregation strategies.
+Practical implementation studies, including recent Bitcoin Core regtest network experiments, have demonstrated the efficiency and effectiveness of these new output types. For instance, P2MR can allow deeper Merkle trees within equivalent block costs compared to P2TR, suggesting improved scalability and transaction consolidation potential. Such findings are documented extensively, providing empirical support for these protocol enhancements ([see detailed results](https://delvingbitcoin.org/t/bip-360-p2mr-implemented-in-bitcoin-core-on-regtest-vector-results-measurements-spec-feedback)).
+Efficiency remains a driving force behind these innovations. The Cryptographic Integrity Security Architecture (CISA), when integrated with P2TRv2, offers remarkable data compression—potentially reducing witness data to just one byte for fully aggregated EC spends. This breakthrough could significantly lower transaction fees, incentivize migration to secure output types, and foster broader adoption—even among those less concerned with quantum threats. However, CISA’s rollout presents challenges, primarily the need for coordinated software updates across wallets, custodians, and services, as well as convincing users of tangible benefits beyond mere security improvements. Adoption may be further complicated by historically low fee environments and the technical overhead associated with integrating complex aggregation protocols.
+Resource management and scalability are crucial considerations in a post-quantum world. Proposals include reserving additional block space (“pqdata”) for larger PQ signatures and leveraging forward error correction (FEC) to enable distributed node storage, effectively reducing individual archival burdens. The [246/10 model](https://delvingbitcoin.org/t/fountain-codes-a-way-to-reduce-blockchain-storage-costs/2624) exemplifies this innovative approach, distributing data across many groups and requiring multi-peer collaboration for full chain reconstruction. Advanced cryptographic techniques, such as SNARKs, are explored for retroactive signature aggregation, which would optimize storage and validation costs without unduly increasing block sizes or bandwidth requirements.
+Addressing user behavior and wallet design emerges as a persistent challenge. Address reuse and xpub exposure remain problematic, largely due to ingrained habits rather than software deficiencies. While deterministic key derivation methods and more intuitive workflows are proposed, significant shifts in user education and wallet interface design are required to mitigate these risks. The consensus is that incremental, drop-in upgrades that minimize workflow disruption stand the best chance of gaining traction among users and developers alike.
+Migration strategies must carefully balance incentives, technical complexity, and community trust. There is debate over bundling enhancements like CISA with P2TRv2, with some advocating for phased deployments to avoid overwhelming stakeholders and muddying incentive structures. The deployment of disabling triggers (such as tripwires) is particularly sensitive; they must activate precisely in response to quantum breakthroughs—not prematurely or too late—to maintain user confidence and system integrity. Replay protection and clear flagging mechanisms are recommended to safeguard against unintended consequences during transitions</summary>
   </entry>
 </feed>

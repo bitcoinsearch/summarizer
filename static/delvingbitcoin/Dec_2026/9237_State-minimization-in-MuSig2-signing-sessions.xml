@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>State minimization in MuSig2 signing sessions</title>
+  <updated>2026-12-05T08:46:32.193345+00:00</updated>
+  <author>
+    <name>salvatoshi</name>
+  </author>
+  <timestamp>2026-12-04 14:04:41.600000+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>State minimization in MuSig2 signing sessions</title>
+    <updated>2026-12-05T08:46:32.193386+00:00</updated>
+    <link href="https://delvingbitcoin.org/t/state-minimization-in-musig2-signing-sessions/626/13" rel="alternate"/>
+    <summary>In the implementation of MuSig2, strict measures are taken to guarantee that each session’s secnonce is utilized for at most a single Round 2 instance. This design ensures robust security and prevents vulnerabilities that could arise from nonce reuse.
+
+A key safeguard involves the handling of `rand_root`, a critical value for nonce generation. Under no circumstances is `rand_root` exported from the system, making it impossible for scenarios such as restoring from backup or resetting a counter to result in unintentional reuse. For implementations employing counters instead of cryptographically secure random number generators, it is essential to ensure the counter cannot be reset, thereby maintaining the uniqueness and unpredictability of nonces.
+
+Before any MuSig2 Round 2 instance related to a session begins, the data structure containing `rand_root` is deliberately removed from persistent storage and transferred to RAM. By doing so, accidental reuse is prevented: whether the protocol run succeeds fully, partially, or fails, `rand_root` will have been deleted before any subsequent Round 2 execution. This guarantees that every new session will generate and use a fresh `rand_root`.
+
+Further details on these requirements can be found in the [footnote for NonceGen](https://github.com/bitcoin/bips/blob/1c7f8c0385d6984efd52e6e05f9cc087f9608b54/bip-0327.mediawikicite_note-secnonce_11) of the BIP, which highlights the importance of securely handling session-specific randomness to prevent cryptographic flaws in multi-party signing protocols.</summary>
+    <published>2026-12-04T14:04:41.600000+00:00</published>
+  </entry>
+</feed>
