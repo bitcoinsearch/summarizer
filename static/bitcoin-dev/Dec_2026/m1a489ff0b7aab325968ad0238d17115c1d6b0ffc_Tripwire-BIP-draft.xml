@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>Tripwire BIP draft</title>
+  <updated>2026-12-06T08:44:18.562466+00:00</updated>
+  <author>
+    <name>conduition</name>
+  </author>
+  <timestamp>2026-12-05 14:42:00+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>Tripwire BIP draft</title>
+    <updated>2026-12-06T08:44:18.562489+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/6D3D9B68-E125-48E5-8654-ABD6A77E5228@taoeffect.com/T/#m1a489ff0b7aab325968ad0238d17115c1d6b0ffc" rel="alternate"/>
+    <summary>Tripwire is a consensus deployment mechanism designed to respond to potential cryptanalytic breakthroughs that threaten the foundational security assumptions of Bitcoin’s signature schemes, specifically ECDSA and BIP-340 Schnorr signatures. It functions as a one-way trigger, enabling the enforcement of new consensus rules only when there is clear evidence or agreement that the elliptic curve discrete logarithm problem (ECDLP) underlying these schemes has been broken. The framework does not define the precise changes to be implemented upon activation; rather, it establishes the conditions under which such changes can be reliably triggered, leaving the specifics to future BIPs.
+
+The motivation for Tripwire arises from the recognition that advances in technology and cryptanalysis could eventually compromise the security of secp256k1, the curve used in Bitcoin’s digital signatures. Ensuring that nodes across the network reach consensus on whether this pivotal event has occurred enables the protocol to make timely, coordinated shifts—such as disabling compromised cryptographic primitives. This proactive approach aims to preserve Bitcoin’s utility and integrity even in the face of unprecedented cryptanalytic developments.
+
+Tripwire introduces two distinct activation methods. The first utilizes an extended BIP-9 miner signaling process with a long timeout (20 years), allowing early activation if the community becomes convinced of an impending break through signals like successful attacks on weaker, related curves. The second method, known as “Tripwire Spends,” is triggered by any valid transaction that spends funds previously sent to a specially constructed Tripwire Address. This address derives from a fixed “nothing-up-my-sleeve” (NUMS) point on secp256k1, calculated via SHA256 hashing and encoded as a segwit v1 (P2TR) script pubkey. For Bitcoin mainnet, the resulting address is bc1p2zffkaxp5py4fdutfdsrt6t6tcrc5ks09rkfd428hlhf4n5q8tqqwv7ahk, ensuring transparency and reproducibility using open-source tools such as the Rust Bitcoin library.
+
+Upon the inclusion of a Tripwire Activation Transaction in a block, all subsequent blocks must enforce any new consensus rules tied to Tripwire, while the activation block itself remains unaffected. This design choice simplifies node implementation and validation, preventing inconsistent rule application within a single block, especially given parallelized transaction processing. Only the first such transaction holds significance; additional activations have no further effect. Special consideration is necessary in cases where blockchain reorganizations remove the original activation block.
+
+Unlike alternative proposals that might use proof-of-breaks on smaller, structurally similar curves as a predictive or early-warning signal, Tripwire’s activation is strictly reserved for concrete proof of a break on secp256k1 itself. Using a fixed NUMS point ensures that any viable attack must meet the formal ECDLP challenge, removing ambiguity about the strength and relevance of the demonstrated cryptanalytic result. The document also addresses why allowing adversaries to select their own target point (as in some script challenges) would not equate to a definitive ECDLP break, reinforcing the necessity of a static, well-defined activation target.
+
+Mathematically, producing a valid Schnorr signature for the NUMS point serves as compelling evidence of ECDLP’s collapse, as the scheme’s security reduces directly to ECDLP under the random oracle model. No equivalent reduction exists for ECDSA, but because breaking ECDLP allows forging both ECDSA and Schnorr signatures, monitoring only Schnorr suffices for the purposes of Tripwire.
+
+For those seeking to delve deeper or participate in discussion, several resources are available:
+- [bitcoindev discussion 1](https://groups.google.com/g/bitcoindev/c/aWYtPLVPZ3U/)
+- [bitcoindev discussion 2](https://groups.google.com/g/bitcoindev/c/p8AVEmAtWdA)
+- [bitcoindev discussion 3](https://groups.google.com/g/bitcoindev/c/d7o74e-teNo/)
+- [DelvingBitcoin: QCAP - A Bitcoin Native Quantum Canary Alert](https://delvingbitcoin.org/t/qcap-a-bitcoin-native-quantum-canary-alert/2498)
+
+Tripwire represents a carefully engineered safeguard, ensuring that the Bitcoin ecosystem can react promptly and decisively to genuine cryptanalytic threats, upholding network consensus and resilience under evolving technological landscapes.</summary>
+    <published>2026-12-05T14:42:00+00:00</published>
+  </entry>
+</feed>

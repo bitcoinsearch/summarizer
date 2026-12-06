@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>0</id>
+  <title>Practical Quantum Safe Bitcoin</title>
+  <updated>2026-12-06T08:39:04.727328+00:00</updated>
+  <author>
+    <name>benedikt</name>
+  </author>
+  <timestamp>2026-12-05 18:29:50.133000+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>0</id>
+    <title>Practical Quantum Safe Bitcoin</title>
+    <updated>2026-12-06T08:39:04.727360+00:00</updated>
+    <link href="https://delvingbitcoin.org/t/practical-quantum-safe-bitcoin/3228" rel="alternate"/>
+    <summary>Most Bitcoin post-quantum signature proposals require changes to the protocol, such as introducing new signature opcodes through soft forks. However, existing research demonstrates that it is possible to achieve quantum-safe signatures within the current Bitcoin Script environment by leveraging hash-based schemes and novel scripting techniques, even though Bitcoin Script cannot natively access the transaction data it authorizes. Previous solutions like Binohash, QSB, and PQB established that by manipulating the way `OP_CHECKSIG` interacts with transaction digests and carefully crafting witness data, one can construct quantum-safe transactions. Nevertheless, these approaches have suffered from significant computational overhead and nonstandard scripts that are not generally relayed by the Bitcoin network.
+
+A central innovation in this work is the introduction of introspection signatures, a framework that abstracts and unifies earlier solutions while providing a path forward for practical quantum-safe spending. In this approach, the signature process is decoupled into multiple slots, each independently solved by the signer but collectively tied together in such a way that an adversary must solve all slots simultaneously to forge a signature. The mechanism relies on constructing puzzles dependent on the transaction message, which—although not directly accessible in Script—can be indirectly linked through the use of predicated hash functions and controlled nonce selection. This asymmetry grants a substantial advantage to the legitimate signer, who can iteratively solve each slot, while attackers face exponentially harder challenges.
+
+To adapt introspection signatures to Bitcoin Script, two key modifications are necessary. First, predicates are introduced with distinct probabilities for signers and forgers, leveraging the concept of a selection factor to quantify signer advantage. Second, the base signature scheme becomes malleable and multi-use, using lists of hash preimages akin to variants of HORS, though care is taken to minimize malleability by keeping permutations minimal or unique. These adjustments enable compatibility with the constraints of Bitcoin Script, despite its inability to bind script inputs directly to transaction data.
+
+The distance puzzle further streamlines the signing process by moving the search space out of elliptic-curve computations and into efficient modular integer comparisons. Key generation involves creating secret scalars and committing to their ECDSA signatures. When spending, the signer searches for a combination where the difference between two transaction digests aligns closely with one of the committed scalars—a process that can be executed efficiently via sorted lookup. Notably, the relaxed predicate used in this construction has been proven, even against quantum adversaries equipped with Shor's algorithm, to provide no advantage beyond brute-force guessing, since it is rooted in unconditional counting arguments about ECDSA verification equations.
+
+Two concrete constructions are provided: PQSB-legacy and PQSB-segwit. PQSB-legacy operates within legacy bare Script and achieves high classical security (124–140 bits) and fast signing, but requires direct miner cooperation due to nonstandard output sizes. It leverages four distance-puzzle slots and auxiliary hash chains for efficient challenge selection, achieving sub-second signing times on modern GPUs and seconds-scale performance on consumer laptops. Despite large script and transaction sizes, it fits within consensus limits for operations and bytes.
+
+In contrast, PQSB-segwit targets standard relay policy under SegWit v0, adhering to stringent limits on script size, operations, and witness items. To overcome permutation malleability inherent in using shared pools of scalar commitments, PQSB-segwit incorporates multi-position pins. These pins act as compact one-time signatures binding the order of selected secrets, ensuring uniqueness and thus optimal security. Rigorous Monte Carlo analysis confirms the effectiveness of this approach, yielding improved selection factors and efficiency over previous pinning methods. The resulting SegWit-compatible scripts are compact (2,526 bytes), fully standard, and tested across a range of parameterizations to deliver 80–96 bits of classical in-flight security, with funding and spend sizes competitive with existing P2WSH outputs.
+
+Performance metrics demonstrate that both constructions are practical for real-world usage. On high-end GPUs, signature generation completes in fractions of a second for lower security levels, scaling to minutes or hours for maximal parameters. Even on consumer hardware, timings remain reasonable. Mainnet validation has been achieved for both legacy and SegWit configurations, with code, proofs, and formalization available in the [project repository](https://github.com/EspressoSystems/Practical-Quantum-Safe-Bitcoin). Live transactions, including funding and spending, can be reviewed directly on [mempool.space](https://mempool.space).
+
+Security analyses emphasize that the forgery resistance during the brief mempool window—while a transaction is unconfirmed—is proportional to the computational resources required for double SHA-256 mining, linking the cost of forgery to actual mining economics. Before broadcast, assets are protected by strong hash preimage security. Importantly, Shor’s algorithm offers no speedup for breaking the distance puzzle, and Grover’s algorithm provides only quadratic improvements, which are believed to be insufficient for practical attacks within the relevant</summary>
+    <published>2026-12-05T18:29:50.133000+00:00</published>
+  </entry>
+</feed>
