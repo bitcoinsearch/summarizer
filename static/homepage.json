@@ -1,107 +1,112 @@
 {
-    "header_summary": "Recent cryptanalysis developments highlight concerns regarding the effective security of elliptic curve cryptography (ECC), notably the potential reduction of n-bit ECC key security from n/2 to n/3 bits, which would lower the security of Bitcoin\u2019s 256-bit curve to approximately 85 bits. In response, proposals advocate migrating to larger curves such as the newly developed secp384k1\u2014detailed in [GitHub documentation](https://github.com/Roasbeef/secp384k1)\u2014and deploying hybrid post-quantum schemes combining classical and quantum-resistant cryptography for enhanced resilience. Methods for securely mapping existing secp256k1 keys to larger curves, including zero-knowledge proofs, are under active consideration to ensure seamless user migration and minimal disruption to hardware wallets and protocols ([selection rules](https://github.com/Roasbeef/secp384k1/blob/main/docs/wiki/concepts/selection-rules.md)).\n\nA landmine defense mechanism leveraging zero-knowledge proofs and Bitcoin deposits has been proposed to enhance the economic security of vulnerable coins, allowing owners to commit to proofs of ownership without revealing specific UTXOs. This system incentivizes protective commitments and reduces the need for constant monitoring, but further refinement is needed to prevent attackers from circumventing protections and ensure the reward structure cannot be abused ([source](https://gnusha.org/pi/bitcoindev/34d119a3-3867-4ed1-af7d-1d8359a273a8n@googlegroups.com/T/#m1170a757ab7ee14eb3c468845794b2af73f01414)).\n\nA strong consensus threshold of 95% (BIP9) remains essential for Bitcoin protocol changes to avoid destabilizing chain splits and manipulation by entities simulating cryptographic crises, as lowering the threshold to 51% introduces significant risks without sufficient justification ([source](https://gnusha.org/pi/bitcoindev/CAJowKg+KTJSj4B1c23nbTJGZNGVAKVgMX0gMzi1QDWpk-Xy6Qg@mail.gmail.com/T/#m4c668623992fb22b8e5118b657b71be3811c1b2a)). In parallel, early P2PK coins from 2009, lacking seed-based key management, present verification challenges since ownership can no longer be cryptographically distinguished once private keys are exposed, as detailed in the [P2PK thread](https://delvingbitcoin.org/t/2009-a-5-year-exit-for-the-early-p2pk-coins-instead-of-a-freeze-and-p2pk-spend-stats-2018-2026/3199).\n\nAdditional protocol updates are underway to improve transaction inclusion verification by adopting a cumulative proof-of-work budget, enhancing the reliability of \"Strong\" and \"Weak\" verdicts for chain validation ([source](https://delvingbitcoin.org/t/checking-transaction-inclusion-against-an-untrusted-explorer-api-how-much-proof-of-work-is-enough/3113/3)). Finally, while Taproot outputs visibly expose output keys on-chain, current census systems do not distinguish between holders with and without complete recovery material, leaving actual fund recoverability indeterminate ([source](https://delvingbitcoin.org/t/post-quantum-recovery-framework/3099/3)).",
+    "header_summary": "The mr() multipath vector functionality now supports tuple-based positional pairing, producing deterministic expansions when tuples of equal length are used in both leaves; mismatched tuple lengths are explicitly rejected with a parser error to ensure reliable validation, as confirmed by test results and commit 4e05a6d ([source](https://gnusha.org/pi/bitcoindev/3E4E6F84-74C2-49EF-9191-37E10E8B120D@jeanpablo.jp/T/#m10c0f0a688fdf2e3e91b26922715c5613b8de0f5)). Comprehensive test coverage for both valid and invalid cases is recommended for future documentation.\n\nEfforts to advance BIP 54 continue, with consideration given to bundling it alongside potential upgrade paths to optimize protocol development and stability ([source](https://gnusha.org/pi/bitcoindev/c95c51cb-3826-40c8-9945-f6487ccfaeaf@murch.one/T/#m6c493950407ec56a57bfee3aa1837c806ae40843)). Established procedural norms remain vital for maintaining continuity and facilitating collaboration among contributors.\n\nIn the context of quantum safety and wallet formats, current proposals highlight the robust entropy of minikeys and evolving cryptographic verification methods that balance security and practicality ([Bitcoin Wiki](https://en.bitcoin.it/wiki/Mini_private_key_format), [source](https://gnusha.org/pi/bitcoindev/dFMZ5sAataY4dzeneMfriYqqh1FE8QM9vriR3znG9z9L7QKb0mNJ9tT0p-wu3y3x8nE1fVahu5coTGVBxkB-CtVl64Gu18_cRYzIqj21HDA=@proton.me/T/#me2ebef7b07e3cfcc223d8f3a83e29f1468e2e90e)). Physical bitcoins, legacy wallet structures, and the need for equitable recovery options underscore the importance of safeguarding user assets without imposing forced migrations or excessive blockchain congestion.\n\nRecent quantum-safe ownership schemes now require managing multiple secrets and single-use keys, significantly enhancing security but increasing operational complexity and costs ([source](https://delvingbitcoin.org/t/practical-quantum-safe-bitcoin/3228/2)). These changes necessitate careful evaluation of user experience and infrastructure demands.\n\nRelying solely on pure ECC signature mechanisms and centralized tripwire protocols places undue responsibility on core developers, risking negative perception and centralization ([source](https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288/3)). A more decentralized approach\u2014such as P2MR\u2014empowers users, services, and wallet developers to adapt security practices without contentious protocol changes.\n\nFinally, the similarity between Bitcoin and Bitcoin Cash address formats remains a persistent source of user error, especially when legacy derivation paths result in key sharing and accidental fund transfers ([source](https://delvingbitcoin.org/t/a-static-page-that-tells-if-an-addresss-key-is-already-public-and-at-least-129-973-btc-behind-keys-shown-only-on-bitcoin-cash/3255/4)). Clearer user guidance on wallet derivation methods and transaction histories can help mitigate these longstanding support issues.",
     "recent_posts": [
         {
-            "id": "m0f3d5e0f455c045205150a4c2bdc15261290d843",
-            "title": "Keeping the Hybrid Dream Alive w/ a Bigger Curve for Bitcoin",
-            "link": "https://gnusha.org/pi/bitcoindev/CAO3Pvs_sXvnAVzVbzUmhFggqbYe6jcc571g=YVacoKiDxAqPXQ@mail.gmail.com/T/#u#m0f3d5e0f455c045205150a4c2bdc15261290d843",
+            "id": "m10c0f0a688fdf2e3e91b26922715c5613b8de0f5",
+            "title": "[BIP Proposal] mr() Output Script Descriptors",
+            "link": "https://gnusha.org/pi/bitcoindev/3E4E6F84-74C2-49EF-9191-37E10E8B120D@jeanpablo.jp/T/#m10c0f0a688fdf2e3e91b26922715c5613b8de0f5",
             "authors": [
-                "Olaoluwa Osuntokun"
+                "*.*"
             ],
-            "published_at": "2026-12-06T01:05:00+00:00",
-            "summary": "- Elliptic curve cryptography\u2019s security may decrease, prompting recommendations for larger curves and hybrid schemes.  - Migrating to larger curves like secp384k1 maintains compatibility, enables hybrid post-quantum schemes, and eases key migration.  - Enhanced protocols and secure mapping methods support batched transitions without altering wallet seeds or private keys.",
-            "n_threads": 0,
+            "published_at": "2026-12-07T02:36:00+00:00",
+            "summary": "- The mr() multipath vector supports tuples in leaves, enabling positional pairing of elements.  - Tuples of different lengths are rejected by the parser with a specific mismatch error message.  - Including both valid and invalid tuple examples ensures comprehensive test coverage of vector handling.",
+            "n_threads": 3,
             "dev_name": "bitcoin-dev",
-            "contributors": [],
-            "file_path": "static/bitcoin-dev/Dec_2026/m0f3d5e0f455c045205150a4c2bdc15261290d843_Keeping-the-Hybrid-Dream-Alive-w-a-Bigger-Curve-for-Bitcoin.xml",
-            "combined_summ_file_path": ""
+            "contributors": [
+                "Jean Pablo",
+                "Jos\u00e9 Airosa",
+                "Matt James"
+            ],
+            "file_path": "static/bitcoin-dev/Dec_2026/m10c0f0a688fdf2e3e91b26922715c5613b8de0f5_-BIP-Proposal-mr-Output-Script-Descriptors.xml",
+            "combined_summ_file_path": "static/bitcoin-dev/Dec_2026/combined_-BIP-Proposal-mr-Output-Script-Descriptors.xml"
         },
         {
-            "id": "m1170a757ab7ee14eb3c468845794b2af73f01414",
-            "title": "PACTs as landmines: plantable today, and an alternative to a freeze?",
-            "link": "https://gnusha.org/pi/bitcoindev/34d119a3-3867-4ed1-af7d-1d8359a273a8n@googlegroups.com/T/#m1170a757ab7ee14eb3c468845794b2af73f01414",
+            "id": "m6c493950407ec56a57bfee3aa1837c806ae40843",
+            "title": "Joint statement on post-quantum signature prioritization",
+            "link": "https://gnusha.org/pi/bitcoindev/c95c51cb-3826-40c8-9945-f6487ccfaeaf@murch.one/T/#m6c493950407ec56a57bfee3aa1837c806ae40843",
             "authors": [
-                "Erik Aronesty"
+                "Antoine Riard"
             ],
-            "published_at": "2026-12-05T22:32:00+00:00",
-            "summary": "- Owners can publish commitments to prove ownership and deposit a small amount of Bitcoin.  - The mechanism uses zero-knowledge proofs and rewards protective commitments, enhancing coin security.  - Challenges include public matching vulnerabilities and ensuring fair rewards to prevent exploitative behaviors.",
+            "published_at": "2026-12-06T23:31:00+00:00",
+            "summary": "- Prioritizing BIP 54 involves either its continuation or bundling with an upgrade path for efficiency.  - Streamlined development and efficient protocol improvements are central goals of this approach.  - Adhering to established practices ensures stability, order, and productive collaboration during uncertain times.",
+            "n_threads": 3,
+            "dev_name": "bitcoin-dev",
+            "contributors": [
+                "Darky .",
+                "Murch",
+                "Phlebas"
+            ],
+            "file_path": "static/bitcoin-dev/Dec_2026/m6c493950407ec56a57bfee3aa1837c806ae40843_Joint-statement-on-post-quantum-signature-prioritization.xml",
+            "combined_summ_file_path": "static/bitcoin-dev/Dec_2026/combined_Joint-statement-on-post-quantum-signature-prioritization.xml"
+        },
+        {
+            "id": "me2ebef7b07e3cfcc223d8f3a83e29f1468e2e90e",
+            "title": "Post-quantum spend paths for physical bitcoins (Casascius minikeys)",
+            "link": "https://gnusha.org/pi/bitcoindev/dFMZ5sAataY4dzeneMfriYqqh1FE8QM9vriR3znG9z9L7QKb0mNJ9tT0p-wu3y3x8nE1fVahu5coTGVBxkB-CtVl64Gu18_cRYzIqj21HDA=@proton.me/T/#me2ebef7b07e3cfcc223d8f3a83e29f1468e2e90e",
+            "authors": [
+                "zachdunbar"
+            ],
+            "published_at": "2026-12-06T23:13:00+00:00",
+            "summary": "- The minikey format provides strong security through high entropy, making brute-force and quantum attacks impractical.  - Physical bitcoins are valued as collectibles, with their rarity and precious metal crafting increasing demand.  - Maintaining property rights and comprehensive recovery schemes safeguards legacy holdings against quantum threats and forced migrations.",
             "n_threads": 1,
             "dev_name": "bitcoin-dev",
             "contributors": [
-                "Rick Ye"
+                "Tad Smith"
             ],
-            "file_path": "static/bitcoin-dev/Dec_2026/m1170a757ab7ee14eb3c468845794b2af73f01414_PACTs-as-landmines-plantable-today-and-an-alternative-to-a-freeze-.xml",
-            "combined_summ_file_path": "static/bitcoin-dev/Dec_2026/combined_PACTs-as-landmines-plantable-today-and-an-alternative-to-a-freeze-.xml"
+            "file_path": "static/bitcoin-dev/Dec_2026/me2ebef7b07e3cfcc223d8f3a83e29f1468e2e90e_Post-quantum-spend-paths-for-physical-bitcoins-Casascius-minikeys-.xml",
+            "combined_summ_file_path": "static/bitcoin-dev/Dec_2026/combined_Post-quantum-spend-paths-for-physical-bitcoins-Casascius-minikeys-.xml"
         },
         {
-            "id": "m4c668623992fb22b8e5118b657b71be3811c1b2a",
-            "title": "[RFC] Miner-Triggered Post-Quantum Activation with a Minimum Migration Period",
-            "link": "https://gnusha.org/pi/bitcoindev/CAJowKg+KTJSj4B1c23nbTJGZNGVAKVgMX0gMzi1QDWpk-Xy6Qg@mail.gmail.com/T/#m4c668623992fb22b8e5118b657b71be3811c1b2a",
+            "id": "9441",
+            "title": "Practical Quantum Safe Bitcoin",
+            "link": "https://delvingbitcoin.org/t/practical-quantum-safe-bitcoin/3228/2",
             "authors": [
-                "Erik Aronesty"
+                "Kidzo"
             ],
-            "published_at": "2026-12-05T22:19:00+00:00",
-            "summary": "- A 51% consensus threshold significantly increases risks of chain splits and network instability.  - Only well-verified cryptographic failures should justify emergency consensus changes, not unsubstantiated suspicions.  - The established 95% threshold better preserves security, prevents manipulation, and ensures broad community agreement.",
-            "n_threads": 2,
-            "dev_name": "bitcoin-dev",
+            "published_at": "2026-12-07T03:26:47.105000+00:00",
+            "summary": "- Ownership verification now involves managing multiple secrets or shares instead of a single private key.  - The use of single-use keys improves security but introduces key management complexity and operational challenges.  - Additional cryptographic operations make the system more expensive, increasing both computational and transactional costs.",
+            "n_threads": 1,
+            "dev_name": "delvingbitcoin",
             "contributors": [
-                "Ali Sherief",
-                "ket L"
+                "benedikt"
             ],
-            "file_path": "static/bitcoin-dev/Dec_2026/m4c668623992fb22b8e5118b657b71be3811c1b2a_-RFC-Miner-Triggered-Post-Quantum-Activation-with-a-Minimum-Migration-Period.xml",
-            "combined_summ_file_path": "static/bitcoin-dev/Dec_2026/combined_-RFC-Miner-Triggered-Post-Quantum-Activation-with-a-Minimum-Migration-Period.xml"
+            "file_path": "static/delvingbitcoin/Dec_2026/9441_Practical-Quantum-Safe-Bitcoin.xml",
+            "combined_summ_file_path": "static/delvingbitcoin/Dec_2026/combined_Practical-Quantum-Safe-Bitcoin.xml"
         },
         {
-            "id": "9362",
-            "title": "Missing a migration deadline should not cost you your Bitcoin",
-            "link": "https://delvingbitcoin.org/t/missing-a-migration-deadline-should-not-cost-you-your-bitcoin/3225/3",
+            "id": "9440",
+            "title": "Separate leaf types for ECC and PQC scripts",
+            "link": "https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288/3",
             "authors": [
+                "tidwell"
+            ],
+            "published_at": "2026-12-07T02:37:27.904000+00:00",
+            "summary": "- Relying solely on pure ECC signatures and centralized authority introduces substantial operational and social risks.  - Distributing responsibility among the community and service providers fosters healthier security practices and sustainability.  - Flexible multisig-based mechanisms promote resilience by avoiding central points of failure and contentious protocol changes.",
+            "n_threads": 2,
+            "dev_name": "delvingbitcoin",
+            "contributors": [
+                "conduition",
+                "sipa"
+            ],
+            "file_path": "static/delvingbitcoin/Dec_2026/9440_Separate-leaf-types-for-ECC-and-PQC-scripts.xml",
+            "combined_summ_file_path": "static/delvingbitcoin/Dec_2026/combined_Separate-leaf-types-for-ECC-and-PQC-scripts.xml"
+        },
+        {
+            "id": "9439",
+            "title": "A static page that tells if an address's key is already public, and at least 129,973 BTC behind keys shown only on Bitcoin Cash",
+            "link": "https://delvingbitcoin.org/t/a-static-page-that-tells-if-an-addresss-key-is-already-public-and-at-least-129-973-btc-behind-keys-shown-only-on-bitcoin-cash/3255/4",
+            "authors": [
+                "Anzus_GemWallet"
+            ],
+            "published_at": "2026-12-07T02:31:37.716000+00:00",
+            "summary": "- Bitcoin and Bitcoin Cash addresses often look identical, causing users to send funds incorrectly.  - Key sharing between coins depends on address derivation methods and wallet implementation.  - To assist users, inquire about seed or key usage in Bitcoin Cash wallets and transaction history.",
+            "n_threads": 3,
+            "dev_name": "delvingbitcoin",
+            "contributors": [
                 "shridlock"
             ],
-            "published_at": "2026-12-06T04:05:47.968000+00:00",
-            "summary": "- Verifying ownership of early P2PK coins is difficult due to lack of seeds or secrets.  - Traditional proof mechanisms fail, and temporal limitations are the only enforceable restriction.  - Detailed statistics and discussions about these challenges are available in the provided P2PK thread.",
-            "n_threads": 2,
-            "dev_name": "delvingbitcoin",
-            "contributors": [
-                "Vincent"
-            ],
-            "file_path": "static/delvingbitcoin/Dec_2026/9362_Missing-a-migration-deadline-should-not-cost-you-your-Bitcoin.xml",
-            "combined_summ_file_path": "static/delvingbitcoin/Dec_2026/combined_Missing-a-migration-deadline-should-not-cost-you-your-Bitcoin.xml"
-        },
-        {
-            "id": "9361",
-            "title": "Checking transaction inclusion against an untrusted explorer API: how much proof of work is enough?",
-            "link": "https://delvingbitcoin.org/t/checking-transaction-inclusion-against-an-untrusted-explorer-api-how-much-proof-of-work-is-enough/3113/3",
-            "authors": [
-                "devdavidejesus"
-            ],
-            "published_at": "2026-12-06T03:46:21.769000+00:00",
-            "summary": "- The `verify` verdict ignores both reported block height and timestamp, focusing on computational work instead.  - Planned updates will require a cumulative work budget, with a minimum threshold of 2^80 hashes.  - Additional checks will reject headers too far ahead in time and refine how the minimum work budget is set.",
-            "n_threads": 2,
-            "dev_name": "delvingbitcoin",
-            "contributors": [
-                "liamjackson"
-            ],
-            "file_path": "static/delvingbitcoin/Dec_2026/9361_Checking-transaction-inclusion-against-an-untrusted-explorer-API-how-much-proof-of-work-is-enough-.xml",
-            "combined_summ_file_path": "static/delvingbitcoin/Dec_2026/combined_Checking-transaction-inclusion-against-an-untrusted-explorer-API-how-much-proof-of-work-is-enough-.xml"
-        },
-        {
-            "id": "9352",
-            "title": "Post Quantum Recovery Framework",
-            "link": "https://delvingbitcoin.org/t/post-quantum-recovery-framework/3099/3",
-            "authors": [
-                "Vincent"
-            ],
-            "published_at": "2026-12-06T01:03:46.930000+00:00",
-            "summary": "- Taproot transactions reveal output keys, making them accessible to anyone analyzing the blockchain.  - Possession of recovery information varies, with some holders potentially unable to regain access to funds.  - The census system groups all addresses with visible output keys, regardless of actual recovery capability.",
-            "n_threads": 2,
-            "dev_name": "delvingbitcoin",
-            "contributors": [
-                "adiabat",
-                "duncan0k"
-            ],
-            "file_path": "static/delvingbitcoin/Dec_2026/9352_Post-Quantum-Recovery-Framework.xml",
-            "combined_summ_file_path": "static/delvingbitcoin/Dec_2026/combined_Post-Quantum-Recovery-Framework.xml"
+            "file_path": "static/delvingbitcoin/Dec_2026/9439_A-static-page-that-tells-if-an-address-s-key-is-already-public-and-at-least-129-973-BTC-behind-keys-shown-only-on-Bitcoin-Cash.xml",
+            "combined_summ_file_path": "static/delvingbitcoin/Dec_2026/combined_A-static-page-that-tells-if-an-address-s-key-is-already-public-and-at-least-129-973-BTC-behind-keys-shown-only-on-Bitcoin-Cash.xml"
         }
     ],
     "active_posts": [
@@ -113,7 +118,7 @@
                 "Jameson Lopp"
             ],
             "published_at": "2025-07-12T21:36:00+00:00",
-            "summary": "- The proposal recommends phased adoption of post-quantum cryptography to safeguard Bitcoin from quantum threats.  - Clear deadlines, incentives, and specific actions for stakeholders aim to ensure a smooth migration process.  - Soft forks will maintain backward compatibility, facilitating gradual transition and continuity of network operations.",
+            "summary": "- The proposal recommends phased migration to post-quantum cryptography to secure Bitcoin against quantum threats.  - Stakeholders, including miners and exchanges, must adopt new standards to protect investments and network trust.  - Implementation via soft forks ensures backward compatibility and gradual transition to quantum-resistant methods.",
             "n_threads": 28,
             "dev_name": "bitcoin-dev",
             "contributors": [
@@ -141,7 +146,7 @@
                 "Murch"
             ],
             "published_at": "2026-04-22T23:48:00+00:00",
-            "summary": "- The BIPs repository has seen increased activity, improved processes, and greater community engagement.  - Editorial workload has become concentrated, making the role overwhelming for a single person.  - A refreshed team of three active editors is proposed to sustain progress and effective repository management.",
+            "summary": "- Significant improvements were achieved in BIP management, editor engagement, and repository activity over two years.  - Process updates, document enhancements, and issue resolutions have strengthened the repository but opportunities remain.  - A refreshed team of three active BIP Editors is proposed to ensure sustainability and continued progress.",
             "n_threads": 15,
             "dev_name": "bitcoin-dev",
             "contributors": [
@@ -169,7 +174,7 @@
                 "conduition"
             ],
             "published_at": "2026-08-26T21:17:00+00:00",
-            "summary": "- SHRINCS is a proposed hash-based signature scheme with compact, post-quantum secure keys and signatures.  - It offers fast verification but requires careful state counter management and has computationally demanding processes.  - Community feedback is encouraged to refine the design, with resources and interactive tools available for exploration.",
+            "summary": "- The SHRINCS Working Group introduced a draft for a new semi-stateful hash-based Bitcoin signature scheme.  - SHRINCS offers compactness, post-quantum security, and fast verification but requires careful state management.  - Community feedback is requested to improve SHRINCS, which remains a prototype lacking security proofs and tests.",
             "n_threads": 8,
             "dev_name": "bitcoin-dev",
             "contributors": [
@@ -189,8 +194,8 @@
                 "sipa"
             ],
             "published_at": "2026-07-27T21:23:00.389000+00:00",
-            "summary": "- The discussion explores post-quantum strategies, proposing a P2TRv2 output with PQC features and minimal disruptions.  - A dual-plan is considered, including a P2MR-based migration for full quantum resistance despite higher complexity.  - Timing and mechanisms for disabling ECC remain debated, weighing security, consensus, and community autonomy.",
-            "n_threads": 41,
+            "summary": "- Multiple strategies are proposed to enhance Bitcoin's security against quantum computing threats using PQC integration.  - A balance is sought between immediate protective measures and a comprehensive long-term migration plan.  - Discussion includes when to disable ECC, weighing community consensus, detection, and hashrate-based decisions.",
+            "n_threads": 44,
             "dev_name": "delvingbitcoin",
             "contributors": [
                 "conduition",
@@ -203,10 +208,34 @@
                 "ArmchairCryptologist",
                 "Zaenus",
                 "jeanpablojp",
+                "mansonz",
+                "shridlock",
                 "yurisvb"
             ],
             "file_path": "static/delvingbitcoin/July_2026/8175_PQC-output-type-discussion.xml",
             "combined_summ_file_path": "static/delvingbitcoin/July_2026/combined_PQC-output-type-discussion.xml"
+        },
+        {
+            "id": "9149",
+            "title": "Handling PQ signatures on the stack",
+            "link": "https://delvingbitcoin.org/t/handling-pq-signatures-on-the-stack/3128",
+            "authors": [
+                "conduition"
+            ],
+            "published_at": "2026-11-27T00:08:48.834000+00:00",
+            "summary": "- Proposals aim to increase Bitcoin Script's stack element size to enable post-quantum signature support.  - Solutions include opcode blacklisting, implementation optimizations, computational budgets, or isolating signatures on a special stack.  - These approaches involve trade-offs between network security, flexibility, complexity, and developer usability.",
+            "n_threads": 12,
+            "dev_name": "delvingbitcoin",
+            "contributors": [
+                "EthanHeilman",
+                "ajtowns",
+                "Julian",
+                "instagibbs",
+                "roasbeef",
+                "sipa"
+            ],
+            "file_path": "static/delvingbitcoin/Nov_2026/9149_Handling-PQ-signatures-on-the-stack.xml",
+            "combined_summ_file_path": "static/delvingbitcoin/Nov_2026/combined_Handling-PQ-signatures-on-the-stack.xml"
         },
         {
             "id": "1742",
@@ -216,7 +245,7 @@
                 "salvatoshi"
             ],
             "published_at": "2024-03-01T09:07:45.084000+00:00",
-            "summary": "- The method enables hardware signing devices to efficiently manage transactions with many inputs using synthetic randomness.  - A global random value, rand_root, allows secure and unique session management while minimizing persistent storage needs.  - Security and scalability are achieved by isolating session data and preventing nonce reuse across multiple signing sessions.",
+            "summary": "- The proposed signing flow enables efficient transaction handling on hardware wallets with limited storage.  - Synthetic randomness is generated for each input and key pair, ensuring secure and unique session management.  - The process improves state management, enhances security, and supports multiple parallel signing sessions.",
             "n_threads": 12,
             "dev_name": "delvingbitcoin",
             "contributors": [
@@ -226,87 +255,76 @@
             ],
             "file_path": "static/delvingbitcoin/March_2024/1742_State-minimization-in-MuSig2-signing-sessions.xml",
             "combined_summ_file_path": "static/delvingbitcoin/March_2024/combined_State-minimization-in-MuSig2-signing-sessions.xml"
-        },
-        {
-            "id": "8256",
-            "title": "Reducing Bitcoin Full Node Storage Without Consensus Changes",
-            "link": "https://delvingbitcoin.org/t/reducing-bitcoin-full-node-storage-without-consensus-changes/2790",
-            "authors": [
-                "BrokenMachine"
-            ],
-            "published_at": "2026-08-09T18:34:24.025000+00:00",
-            "summary": "- BitcoinRocks v31.1.1 introduces RocksDB, Zstandard compression, and parallel block processing enhancements.  - This alternative full-node client maintains Bitcoin consensus, offering various relay-policy profiles for flexibility.  - Comprehensive validation confirmed correctness, and preliminary tests show significant storage savings over Bitcoin Core.",
-            "n_threads": 11,
-            "dev_name": "delvingbitcoin",
-            "contributors": [
-                "andrewtoth",
-                "benjaminevans",
-                "bkeroack",
-                "bruno",
-                "fabohax",
-                "guyefubi",
-                "reardencode"
-            ],
-            "file_path": "static/delvingbitcoin/Aug_2026/8256_Reducing-Bitcoin-Full-Node-Storage-Without-Consensus-Changes.xml",
-            "combined_summ_file_path": "static/delvingbitcoin/Aug_2026/combined_Reducing-Bitcoin-Full-Node-Storage-Without-Consensus-Changes.xml"
         }
     ],
     "today_in_history_posts": [
         {
-            "id": "017503",
-            "title": "easypaysy - A layer-two protocol to send payments without addresses",
-            "link": "https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2019-December/017503.html",
+            "id": "013341",
+            "title": "Managing block size the same way we do difficulty (aka Block75)",
+            "link": "https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2016-December/013341.html",
             "authors": [
-                "Jose Femenias"
+                "t. khan"
             ],
-            "published_at": "2019-12-02T14:00:57+00:00",
-            "summary": "- Insufficient information was provided to generate a summary or fulfill the request.  - The provided content is incomplete and lacks the necessary details for assistance.  - Additional information is required to proceed with generating a response or summary.",
-            "n_threads": 19,
+            "published_at": "2016-12-05T15:27:32+00:00",
+            "summary": "- A proposal called Block75 suggests adjusting Bitcoin's maximum block size every two weeks.  - Block size changes are based on the last 2016 blocks' average capacity, targeting 75% utilization.  - This approach aims for predictability, gradual adjustment, and minimal block sizes relative to transaction demand.",
+            "n_threads": 23,
             "dev_name": "bitcoin-dev",
             "contributors": [
-                "Jose Femen\u00edas Ca\u00f1uelo",
-                "ZmnSCPxj",
-                "Tim Blokdijk"
+                "Bram Cohen",
+                "James Hilliard",
+                "s7r",
+                "Daniele Pinna",
+                "Adam Back",
+                "Andrew Johnson",
+                "Eric Voskuil",
+                "Hampus Sj\u00f6berg",
+                "James MacWhyte",
+                "Pieter Wuille",
+                "Tom Harding"
             ],
-            "file_path": "static/bitcoin-dev/Dec_2019/017503_easypaysy-A-layer-two-protocol-to-send-payments-without-addresses.xml",
-            "combined_summ_file_path": "static/bitcoin-dev/Dec_2019/combined_easypaysy-A-layer-two-protocol-to-send-payments-without-addresses.xml"
+            "file_path": "static/bitcoin-dev/Dec_2016/013341_Managing-block-size-the-same-way-we-do-difficulty-aka-Block75-.xml",
+            "combined_summ_file_path": "static/bitcoin-dev/Dec_2016/combined_Managing-block-size-the-same-way-we-do-difficulty-aka-Block75-.xml"
         },
         {
-            "id": "002357",
-            "title": "[DRAFT] BOLT 13(?): WatchTower protocol",
-            "link": "https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/lightning-dev/2019-December/002357.html",
+            "id": "000652",
+            "title": "LN without SegWit: less efficient or less secure?",
+            "link": "https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/lightning-dev/2017-January/000652.html",
             "authors": [
-                "Rusty Russell"
+                "Andr\u00e9s G. Aragoneses"
             ],
-            "published_at": "2019-12-03T00:26:11+00:00",
-            "summary": "- The protocol outlines appointment messaging mechanisms, message types, and requirements for clients and servers.  - Accountability relies on evidence blobs linked with appointment messages, with fee rates impacting acceptance.  - Micropayments and subscriptions are preferable payment modes, and storage can be optimized using shachain.",
-            "n_threads": 5,
+            "published_at": "2017-01-14T10:17:40+00:00",
+            "summary": "- The email inquires about SegWit activation and its effect on Lightning Network feasibility.  - Security concerns regarding level 2 of Lightning Network are contrasted with level 3 user experience.  - Clarification is sought on whether outsourcing channel monitoring could resolve level 2 security concerns.",
+            "n_threads": 9,
             "dev_name": "lightning-dev",
             "contributors": [
-                "Sergi Delgado Segura",
-                "Antoine Riard"
+                "Anthony Towns",
+                "Christian Decker",
+                "Rusty Russell",
+                "Stefano Pepe"
             ],
-            "file_path": "static/lightning-dev/Dec_2019/002357_-DRAFT-BOLT-13-WatchTower-protocol.xml",
-            "combined_summ_file_path": "static/lightning-dev/Dec_2019/combined_-DRAFT-BOLT-13-WatchTower-protocol.xml"
+            "file_path": "static/lightning-dev/Jan_2017/000652_LN-without-SegWit-less-efficient-or-less-secure-.xml",
+            "combined_summ_file_path": "static/lightning-dev/Jan_2017/combined_LN-without-SegWit-less-efficient-or-less-secure-.xml"
         },
         {
-            "id": "578",
-            "title": "This is a shitpost thread",
-            "link": "https://delvingbitcoin.org/t/this-is-a-shitpost-thread/249",
+            "id": "62",
+            "title": "Thoughts on scaling and consensus changes (2023)",
+            "link": "https://delvingbitcoin.org/t/thoughts-on-scaling-and-consensus-changes-2023/32",
             "authors": [
-                "roasbeef"
+                "jamesob"
             ],
-            "published_at": "2023-12-04T22:23:44.548000+00:00",
-            "summary": "- The discussion examines how mailing list mode transmits emails and includes previous replies.  - Mathematical symbols are used to test proper rendering within the mailing list mode system.  - A provided link offers instructions for enabling mailing list mode to assist interested users.",
-            "n_threads": 6,
+            "published_at": "2023-08-16T14:53:52.896000+00:00",
+            "summary": "- Bitcoin\u2019s scalability requires about 50,000 off-chain entities, including federated sidechains and Chaumian ecash banks.  - Main chain transaction costs promote interconnected semi-trusted off-chain services, resembling community banks and enabling liquidity.  - Security, regulatory compliance, auditability, and rapid Layer 1 exits are prioritized through robust tools, protocols, and hybrid approaches.",
+            "n_threads": 5,
             "dev_name": "delvingbitcoin",
             "contributors": [
-                "ProofOfKeags",
-                "GeorgeTsagk",
-                "MattCorallo"
+                "Ajian",
+                "CubicEarth",
+                "EthnTuttle",
+                "jungly",
+                "melvincarvalho"
             ],
-            "file_path": "static/delvingbitcoin/Dec_2023/578_This-is-a-shitpost-thread.xml",
-            "combined_summ_file_path": "static/delvingbitcoin/Dec_2023/combined_This-is-a-shitpost-thread.xml"
+            "file_path": "static/delvingbitcoin/Aug_2023/62_Thoughts-on-scaling-and-consensus-changes-2023-.xml",
+            "combined_summ_file_path": "static/delvingbitcoin/Aug_2023/combined_Thoughts-on-scaling-and-consensus-changes-2023-.xml"
         }
     ]
 }
