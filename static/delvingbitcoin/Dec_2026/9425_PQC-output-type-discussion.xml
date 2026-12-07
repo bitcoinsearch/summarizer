@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>PQC output type discussion</title>
+  <updated>2026-12-07T09:23:48.366667+00:00</updated>
+  <author>
+    <name>mansonz</name>
+  </author>
+  <timestamp>2026-12-06 22:49:47.873000+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>PQC output type discussion</title>
+    <updated>2026-12-07T09:23:48.366699+00:00</updated>
+    <link href="https://delvingbitcoin.org/t/pqc-output-type-discussion/2749/46" rel="alternate"/>
+    <summary>Several post-quantum (PQ) signature schemes were analyzed to determine their impact on Bitcoin transaction weight and block throughput, using a custom tool called [pqweight](https://github.com/zachmanson/pqweight) at commit [`e81efbb`](https://github.com/zachmanson/pqweight/commit/e81efbbe80ce6d67a1cd25ebe9a3b82d04228e81). The study focused on comparing the additional "weight" each PQ scheme introduces relative to a standard P2TR key-path spend, which currently allows about 6,493 simple payments per block. Here, a "simple payment" refers to a transaction with one input and two outputs.
+
+To provide context for potential future implementations, several scenarios were considered. These included the normal current block size limit (4M weight units), a hypothetical "1:6 discount" where PQ signature bytes are counted as 2/3 weight units, and a proposed "pqdata area" from BIP 360 discussions. In the pqdata scenario, up to 10 MB per block could be allocated exclusively for PQ signatures, separate from the existing block size constraints. This would allow more flexibility in accommodating larger PQ signature sizes but would introduce a new bottleneck based on the total byte allowance for signatures per block.
+
+The comparative analysis revealed significant variance in efficiency among different PQ schemes. For instance, Falcon-512 adds about 3.5 times the weight of a P2TR spend, while ML-DSA-44 increases it by over seven times under current rules. Schemes like SLH-DSA-128f are even heavier, raising the weight nearly 29-fold. Conversely, stateful hash-based options such as SHRINCS UXMSS (for its first signature) impose less than double the weight. When the pqdata limitation is applied, schemes with smaller keys but larger signatures (like SLH-DSA) become constrained primarily by the 10 MB cap rather than by weight, allowing substantially fewer transactions per block.
+
+Consideration was given to the distribution of data between the regular witness area and the pqdata area. In the present calculation, only the signatures were moved to the pqdata region, leaving keys to count against normal witness limits. This disproportionately affects schemes like ML-DSA-44, which have large public keys. If, instead, entire witnesses—including keys—were migrated to pqdata, all schemes would face similar throughput restrictions, dependent solely on how pqdata is priced.
+
+Additional technical points include the effect of multiple inputs on overall weight. Each additional input requires its own key and signature, causing the per-transaction weight to increase rapidly, especially with large-key schemes. Furthermore, the calculations assume that PQ signatures can exceed the tapscript's current 520-byte limit, an important consideration for protocol design.
+
+Those interested in verifying these findings or exploring further can use the provided pqweight codebase, running `cargo run -p pqweight-cli -- table` to reproduce the results. The discussion underscores the need to clarify how future discounts or dedicated areas for PQ cryptography will treat both signature and key data, as this decision will significantly affect the practical efficiency and adoption of various PQ signature schemes in Bitcoin.</summary>
+    <published>2026-12-06T22:49:47.873000+00:00</published>
+  </entry>
+</feed>

@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>Handling PQ signatures on the stack</title>
+  <updated>2026-12-07T09:25:43.551007+00:00</updated>
+  <author>
+    <name>ajtowns</name>
+  </author>
+  <timestamp>2026-12-06 22:35:03.595000+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>Handling PQ signatures on the stack</title>
+    <updated>2026-12-07T09:25:43.551044+00:00</updated>
+    <link href="https://delvingbitcoin.org/t/handling-pq-signatures-on-the-stack/3128/13" rel="alternate"/>
+    <summary>In designing opcodes for a new programming environment, two foundational rules are proposed: elements on the stack exceeding 520 bytes must originate exclusively from the witness, and any opcode that reads such an element should remove it from the stack upon use. These constraints simplify stack management and limit the potential for constructing complex scripts using large data elements directly, shifting the paradigm from "large-pubkey and large-signature" schemes to mechanisms where only hashes of public keys are handled in script, with the actual large data bundled and verified intrinsically by dedicated opcodes.
+
+This approach effectively disables constructs that would allow manipulation of large witness items beyond their intended verification purpose. For example, while it remains possible to prove preimage publication via hashing, further operations on such data within consensus logic become impractical. Only specific opcodes—such as OP_SIZE, OP_CHECKSIGNEW for signatures, and basic stack movement instructions—would be permitted to interact with these larger witness values. This restriction leads to a system that is easier to reason about but less expressive, as flexibility in programming is traded for simplicity and safety.
+
+A newly discussed operation, INPLACE_EQUALS, enables comparison of two stack elements without removing them. However, repeating this operation in validation chains raises performance considerations similar to those highlighted in [this review](https://github.com/bitcoin/bitcoin/pull/36721pullrequestreview-5894657586), particularly if applied to large witness items. Restricting the use of such items to signature verification minimizes these concerns, as comparing multiple signatures on the same input offers limited practical value. Meanwhile, when public key inputs are represented as hashes, standard duplication and comparison remain viable for non-witness-sized elements.
+
+The notion of blacklisting certain opcodes to maintain control over how large witness data can be manipulated is ultimately counterproductive. If the goal is to enable interesting programmability with big signature data on the stack, then restricting opcodes undermines that objective. Conversely, prioritizing simplicity and safety supports relinquishing some of this flexibility, allowing for faster and safer changes at the cost of reduced expressiveness. Opting for either a "fast and safe, but not very interesting" or an "interesting and safe, but not very fast" design appears preferable, as attempts to achieve both speed and innovation simultaneously have historically yielded limited success—even in cases involving seemingly minor opcode additions like CAT or covenant-related features.</summary>
+    <published>2026-12-06T22:35:03.595000+00:00</published>
+  </entry>
+</feed>

@@ -1,0 +1,42 @@
+<?xml version="1.0" ?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>2</id>
+  <title>Combined summary - Keeping the Hybrid Dream Alive w/ a Bigger Curve for Bitcoin</title>
+  <updated>2026-12-07T09:37:23.229514+00:00</updated>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <thread>
+    <message id="msg_1" depth="0" position="0">
+      <author>Olaoluwa Osuntokun</author>
+      <timestamp>2026-12-06 01:05:00+00:00</timestamp>
+    </message>
+    <message id="msg_2" depth="1" position="1" reply_to="Olaoluwa Osuntokun" parent_id="mailing-list-2026-12-m0f3d5e0f455c045205150a4c2bdc15261290d843" anchor="mcf391c9725823a8d31260c6bdb3704e93d373af3">
+      <author>Erik Aronesty</author>
+      <timestamp>2026-12-06 06:15:00+00:00</timestamp>
+    </message>
+    <message id="msg_3" depth="2" position="2" reply_to="Erik Aronesty" parent_id="mailing-list-2026-12-mcf391c9725823a8d31260c6bdb3704e93d373af3" anchor="m455f062c94b9c1241a049bf310cf7541c9ba3843">
+      <author>yancy ribbens</author>
+      <timestamp>2026-12-06 18:47:00+00:00</timestamp>
+    </message>
+    <message id="msg_4" depth="2" position="3" reply_to="Erik Aronesty" parent_id="mailing-list-2026-12-mcf391c9725823a8d31260c6bdb3704e93d373af3" anchor="m3a090f594aeb50c0a24e0da9ddf961afb784733b">
+      <author>Garlo Nicon</author>
+      <timestamp>2026-12-06 20:04:00+00:00</timestamp>
+    </message>
+  </thread>
+  <link href="bitcoin-dev/Dec_2026/m0f3d5e0f455c045205150a4c2bdc15261290d843_Keeping-the-Hybrid-Dream-Alive-w-a-Bigger-Curve-for-Bitcoin.xml" rel="alternate"/>
+  <link href="bitcoin-dev/Dec_2026/mcf391c9725823a8d31260c6bdb3704e93d373af3_Keeping-the-Hybrid-Dream-Alive-w-a-Bigger-Curve-for-Bitcoin.xml" rel="alternate"/>
+  <link href="bitcoin-dev/Dec_2026/m455f062c94b9c1241a049bf310cf7541c9ba3843_Keeping-the-Hybrid-Dream-Alive-w-a-Bigger-Curve-for-Bitcoin.xml" rel="alternate"/>
+  <link href="bitcoin-dev/Dec_2026/m3a090f594aeb50c0a24e0da9ddf961afb784733b_Keeping-the-Hybrid-Dream-Alive-w-a-Bigger-Curve-for-Bitcoin.xml" rel="alternate"/>
+  <entry>
+    <id>2</id>
+    <title>Combined summary - Keeping the Hybrid Dream Alive w/ a Bigger Curve for Bitcoin</title>
+    <updated>2026-12-07T09:37:23.229900+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/CAN7kyNjD31bCq0FTpKN_Y2-TejY6YeTxJVr5PQzwuaDQtbWbgQ@mail.gmail.com/T/#m3a090f594aeb50c0a24e0da9ddf961afb784733b" rel="alternate"/>
+    <published>2026-12-06 01:05:00+00:00</published>
+    <summary>Concerns have intensified within the cryptographic community regarding the durability of elliptic curve cryptography (ECC), especially following speculative reports that a new algorithm could diminish the effective security of an n-bit ECC key from n/2 bits to n/3 bits. If such a reduction materializes, Bitcoin’s commonly used 256-bit curve would provide only about 85 bits of security, significantly less than the previously assumed 128 bits. This scenario has led major organizations like the NSA to recommend migration to stronger, 384-bit curves and motivated browser vendors, such as Google Chrome, to phase out support for P-256 certificates. The move towards larger curves is further underlined by the growing adoption among other secure systems, evidenced by OpenSSH’s recent upgrade to larger curves ([commit reference](https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94)), and official advisories, such as the NSA’s December statement urging immediate transition to post-quantum cryptography ([press release](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation)).
+Transitioning to larger curves like secp384k1 offers several strategic benefits. Key and signature sizes increase modestly—secp384k1 features 49/48 byte keys and 96-byte signatures compared to secp256k1’s 33/32 byte keys and 64-byte signatures—while ensuring compatibility with established protocols such as musig2, threshold signatures, and adapter signatures. Hardware wallets and custodial infrastructure can adopt these updates with minimal disruption, since they do not require fundamental changes to key management practices. Users are able to securely map existing secp256k1 private keys into the secp384k1 ecosystem, using advanced proofs like zero-knowledge or discrete logarithm equivalence, thus enabling seamless on-chain migrations without forcing users to alter wallet seeds or regenerate keys. Such methods can be realized through post-quantum zero-knowledge virtual machines (ZKVMs) or more lightweight sigma protocols, all without the need for trusted setups.
+The design of secp384k1 is informed by research aiming to preserve desirable attributes found in secp256k1, including a cofactor of 1, optimization support for libraries like libsecp256k1, and a high embedding degree. There is also consideration for secq analogs to facilitate efficient cryptographic protocols, including zero-knowledge proofs. Security-critical parameters and candidate selection rules for new curves are made openly available in the [GitHub repository](https://github.com/Roasbeef/secp384k1), with transparent, third-party verifiable documentation for how candidates are generated and evaluated ([selection rules](https://github.com/Roasbeef/secp384k1/blob/main/docs/wiki/concepts/selection-rules.md), [curve details](https://github.com/Roasbeef/secp384k1/blob/main/docs/wiki/curves/secp384k1.md)). The currently preferred candidate employs a 384-bit prime defined as \( p = 2^{384} - 225114369 \).
+Hybrid deployment models are gaining traction as a means to avoid dependence on any single digital signature scheme. These approaches allow for flexibility in the face of unexpected vulnerabilities, whether in classical or post-quantum adversarial settings. Should existing ECC schemes become fundamentally compromised, future output types may default exclusively to post-quantum (PQ) signatures, thereby circumventing the need for urgent and disruptive protocol switches. Designs like P2TRv2, which hash public keys on-chain rather than exposing them directly, help retain compatibility with advanced cryptography, especially for layered solutions, while minimizing on-chain footprint and exposure. In case even higher security levels are required, larger curves such as 448 or 512 bits, or output types that fully exclude classical digital signatures (such as the P2MR/P2QR families), remain viable alternatives.
+Technical scrutiny extends to the mathematical properties of proposed curves. Factorization analyses of the prime field order (p-1) and group order (n-1) are essential for assessing resistance against certain classes of attacks. For example, checking the factorization for both secp256k1 and the proposed secp384k1 reveals differences in structure, influencing the resilience and interchangeability properties of each curve. Experimentation shows that swapping p and n as curve parameters sometimes yields valid curves—this holds true for secp256k1 and secp160k1 but fails for secp224k1, secp192k1, and the newly proposed secp384k1. These subtleties affect both theoretical security assessments and practical implementation considerations.
+Community discussions highlight</summary>
+  </entry>
+</feed>

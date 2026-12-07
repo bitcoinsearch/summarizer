@@ -1,0 +1,42 @@
+<?xml version="1.0" ?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>2</id>
+  <title>Combined summary - [BIP Proposal] mr() Output Script Descriptors</title>
+  <updated>2026-12-07T09:36:10.649052+00:00</updated>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <thread>
+    <message id="msg_1" depth="0" position="0">
+      <author>Jean Pablo</author>
+      <timestamp>2026-12-04 16:39:00+00:00</timestamp>
+    </message>
+    <message id="msg_2" depth="1" position="1" reply_to="Jean Pablo" parent_id="mailing-list-2026-12-m938db6b492eb530c802c128e1920f1264ebbbd47" anchor="m20ca6df8ee4417151bb154458511cc62f8763e8e">
+      <author>Matt James</author>
+      <timestamp>2026-12-05 00:53:00+00:00</timestamp>
+    </message>
+    <message id="msg_3" depth="1" position="2" reply_to="Jean Pablo" parent_id="mailing-list-2026-12-m938db6b492eb530c802c128e1920f1264ebbbd47" anchor="m3eebe15d5165adf64d8f84fdc6713f3574751b29">
+      <author>José Airosa</author>
+      <timestamp>2026-12-05 03:52:00+00:00</timestamp>
+    </message>
+    <message id="msg_4" depth="1" position="3" reply_to="Jean Pablo" parent_id="mailing-list-2026-12-m938db6b492eb530c802c128e1920f1264ebbbd47" anchor="m10c0f0a688fdf2e3e91b26922715c5613b8de0f5">
+      <author>*.*</author>
+      <timestamp>2026-12-07 02:36:00+00:00</timestamp>
+    </message>
+  </thread>
+  <link href="bitcoin-dev/Dec_2026/m938db6b492eb530c802c128e1920f1264ebbbd47_-BIP-Proposal-mr-Output-Script-Descriptors.xml" rel="alternate"/>
+  <link href="bitcoin-dev/Dec_2026/m20ca6df8ee4417151bb154458511cc62f8763e8e_-BIP-Proposal-mr-Output-Script-Descriptors.xml" rel="alternate"/>
+  <link href="bitcoin-dev/Dec_2026/m3eebe15d5165adf64d8f84fdc6713f3574751b29_-BIP-Proposal-mr-Output-Script-Descriptors.xml" rel="alternate"/>
+  <link href="bitcoin-dev/Dec_2026/m10c0f0a688fdf2e3e91b26922715c5613b8de0f5_-BIP-Proposal-mr-Output-Script-Descriptors.xml" rel="alternate"/>
+  <entry>
+    <id>2</id>
+    <title>Combined summary - [BIP Proposal] mr() Output Script Descriptors</title>
+    <updated>2026-12-07T09:36:10.649438+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/3E4E6F84-74C2-49EF-9191-37E10E8B120D@jeanpablo.jp/T/#m10c0f0a688fdf2e3e91b26922715c5613b8de0f5" rel="alternate"/>
+    <published>2026-12-04 16:39:00+00:00</published>
+    <summary>A new mr() descriptor has been introduced to fill the gap for P2MR as outlined in BIP 360, which previously lacked a dedicated descriptor. This descriptor is designed to work with a BIP 386 tree structure that omits an internal key, mirroring the methodology found in BIP 394’s rawtr(). The vectors utilized are consistent with those from BIPs 386, 390, and 394, allowing the reuse of established cryptographic components. Unlike the tr() descriptor, which enforces a minimum of two leaves in its tree structure, mr() permits depth-zero trees. This difference enables the creation of anyone-can-spend scripts, aligning with the intentions set forth in BIP 360.
+To facilitate signatureless spending of these specialized trees, a corresponding spend vector has been added to BIP 360 via bips2232. A reference implementation for mr() has been developed on top of a regtest P2MR branch of Core, incorporating a vector generator and a separate Python script capable of independently verifying the recomputation of all possible scripts. Analysis reveals that three out of seven positive construction vectors defined in BIP 360 can be faithfully represented using the mr() descriptor, accurately reproducing their intended scriptPubKeys. The remaining vectors either pertain to the single-leaf scenario or necessitate direct usage of raw leaves.
+Several nuanced considerations have yet to be finalized within the mr() draft. Currently, BIP 386 does not support syntax for leaf versions beyond 0xc0. The concept of rawleaf(), already implemented in btclib by fametrano, offers a potential generalized solution that could benefit both tr() and mr() descriptors. Additionally, hashed elliptic curve keys, as envisioned in ajtowns’s hpkh([origin]HASH) proposal ([see details](https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2024-June/023932.html)), hold particular significance for P2MR but also impact tr(), hence their exclusion from the initial mr() definition. Integrating musig() functionality under mr() would require updates to BIP 390 akin to the revisions made for rawtr() by bips2050. Ongoing feedback and discussion are encouraged to further refine these aspects and promote the standardization of mr().
+Parallel development efforts confirm the practical viability of the mr() descriptor. For instance, a regtest prototype of P2MR with SHRINCS adopts the same approach: employing mr() with a BIP 386 tree, excluding an internal key, and maintaining the requirement for at least two leaves. Unit tests in this context successfully represent the same three BIP 360 vectors as mr() and yield matching scriptPubKeys, while correctly rejecting the single-leaf case. Spend vectors from bips2232 are also verified against independent P2MR codebases. Regarding leaf version differentiation, if a SHRINCS key is present in a leaf, it becomes a 0xc2 leaf; otherwise, leaves containing only secp256k1 keys retain the 0xc0 designation. This distinction operates under the constraint that only pk(), multi_a(), and sortedmulti_a() are permitted within 0xc2 leaves, offering a streamlined alternative that circumvents the immediate need for rawleaf() when utilizing SHRINCS.
+Further examination into the mr() multipath vector demonstrates robust handling of complex scenarios. Testing tuples in both leaves yields the expected number of expansions and aligns with independently calculated scriptPubKeys across multiple indices. The validation logic effectively rejects vectors where tuple lengths do not match between leaves, ensuring positional pairing integrity and robustness of descriptor parsing. These findings suggest that adding such valid and invalid vectors would enhance the consistency and reliability of mr() descriptor implementations.
+In summary, the development of the mr() descriptor marks a significant step forward in enabling flexible, standards-compliant representations for P2MR outputs. While some implementation specifics await community consensus—such as broader leaf version support, rawleaf() generalization, hashed key incorporation, and musig() integration—the foundational design and early prototyping demonstrate strong alignment across independent efforts, paving the way for future enhancements and widespread adoption. The full draft specification for mr() is available for review at [mr() draft](https://github.com/jeanpablojp/bips/blob/mr-descriptors/bip-mr.mediawiki), and additional prototype documentation can be found at [mr-descriptors.md](https://github.com/joseairosa/bitcoin-p2mr-pq/blob/main/doc/p2mr-wallet/mr-descriptors.md).</summary>
+  </entry>
+</feed>

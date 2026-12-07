@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>[BIP Proposal] mr() Output Script Descriptors</title>
+  <updated>2026-12-07T09:35:37.488469+00:00</updated>
+  <author>
+    <name>Matt James</name>
+  </author>
+  <timestamp>2026-12-05 00:53:00+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>[BIP Proposal] mr() Output Script Descriptors</title>
+    <updated>2026-12-07T09:35:37.488508+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/3E4E6F84-74C2-49EF-9191-37E10E8B120D@jeanpablo.jp/T/#m20ca6df8ee4417151bb154458511cc62f8763e8e" rel="alternate"/>
+    <summary>BIP 360 introduces P2MR, yet lacks a descriptor to accommodate it. To address this gap, a draft for the mr() descriptor has been developed, designed to accept a BIP 386 tree without requiring an internal key. This proposal aligns with the structure of BIP 394’s rawtr() and leverages key vectors already established in BIPs 386, 390, and 394. A distinct rule is enforced by the requirement that the tree must contain at least two leaves, diverging from tr()’s approach. This stipulation arises because BIP 360 allows for depth-zero trees that result in anyone-can-spend scripts; bips2232 includes a spend vector that consumes such a tree without needing any signature.
+
+The reference implementation for this descriptor is built atop a regtest P2MR branch of Core, featuring both a vector generator and a standalone Python checker capable of recomputing all sixteen scripts independently from Core. Of the seven positive construction vectors outlined in BIP 360, three can be succinctly expressed using mr(), faithfully reproducing their respective scriptPubKeys. The remaining four vectors either pertain to single-leaf scenarios or necessitate the use of raw leaves.
+
+Certain considerations remain unaddressed in the draft. Leaf versions aside from 0xc0 lack syntactic support in BIP 386. The rawleaf() concept, which has already been implemented in btclib as proposed by fametrano, could provide consistent handling across tr() and mr(). Furthermore, hashed EC keys following ajtowns’s hpkh([origin]HASH) model are particularly relevant for P2MR but also extend to tr(); hence, their definition was not limited to mr() alone. Lastly, integrating musig() under mr() would require a modification to BIP 390, analogous to the adjustment introduced by bips2050 for rawtr().
+
+Further insights and feedback on these points are encouraged. For more details, the draft can be reviewed at [this link](https://github.com/jeanpablojp/bips/blob/mr-descriptors/bip-mr.mediawiki).</summary>
+    <published>2026-12-05T00:53:00+00:00</published>
+  </entry>
+</feed>

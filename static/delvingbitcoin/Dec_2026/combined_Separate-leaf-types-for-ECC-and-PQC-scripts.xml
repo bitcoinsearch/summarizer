@@ -1,0 +1,40 @@
+<?xml version="1.0" ?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>2</id>
+  <title>Combined summary - Separate leaf types for ECC and PQC scripts</title>
+  <updated>2026-12-07T09:31:19.667086+00:00</updated>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <thread>
+    <message id="msg_1" depth="0" position="0">
+      <author>sipa</author>
+      <timestamp>2026-12-06 22:28:52.467000+00:00</timestamp>
+    </message>
+    <message id="msg_2" depth="0" position="1">
+      <author>conduition</author>
+      <timestamp>2026-12-07 00:30:12.123000+00:00</timestamp>
+    </message>
+    <message id="msg_3" depth="0" position="2">
+      <author>tidwell</author>
+      <timestamp>2026-12-07 02:37:27.904000+00:00</timestamp>
+    </message>
+  </thread>
+  <link href="delvingbitcoin/Dec_2026/9417_Separate-leaf-types-for-ECC-and-PQC-scripts.xml" rel="alternate"/>
+  <link href="delvingbitcoin/Dec_2026/9432_Separate-leaf-types-for-ECC-and-PQC-scripts.xml" rel="alternate"/>
+  <link href="delvingbitcoin/Dec_2026/9440_Separate-leaf-types-for-ECC-and-PQC-scripts.xml" rel="alternate"/>
+  <entry>
+    <id>2</id>
+    <title>Combined summary - Separate leaf types for ECC and PQC scripts</title>
+    <updated>2026-12-07T09:31:19.667281+00:00</updated>
+    <link href="https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288/3" rel="alternate"/>
+    <published>2026-12-06 22:28:52.467000+00:00</published>
+    <summary>Post-quantum cryptography (PQC) upgrades for cryptocurrencies, particularly Bitcoin, have sparked extensive debate regarding how best to integrate new signature schemes that remain secure in the face of quantum adversaries. The transition from traditional elliptic curve cryptography (ECC) to PQC involves architectural choices that affect both security and usability. Two critical design factors are the method of hybridization—combining classical and quantum-safe signatures—and the process for disabling ECC when its security is compromised. These considerations have far-reaching implications for future-proofing digital assets.
+A commonly proposed approach introduces a new output type with script leaves dedicated either solely to ECC or to PQC. In this model, a specific opcode such as OP_CHECKSHRINCS would handle SHRINCS-based (a hash-based PQC scheme) key validation, while existing opcodes continue supporting ECC. Hybridization, where both ECC and PQC signatures must be valid to authorize spending, presents complications. For example, if ECC is disabled after funds are locked using a manual hybrid script, legitimate spends could become impossible, leading to loss of funds. Attempts to adjust consensus rules to detect intent behind scripts and ensure equivalent pre- and post-disabling behavior add unnecessary complexity and risk missing edge cases. Rather than overburdening protocol rules with safeguarding against user errors, it is more prudent to separate script leaf versions cleanly between ECC and PQC worlds.
+This separation results in intuitive semantics: ECC-only leaves are affected by future disabling, while PQC leaves support either pure PQC signatures or hybrids by design. Users must explicitly define policy branches for both environments, ensuring unambiguous outcomes. Within the PQC world, several options emerge: prohibiting hybrids entirely, making hybrids mandatory, or allowing them optionally on a per-key basis (distinguished, for instance, by a prefix byte). Optional hybridization strikes a balance, letting users choose enhanced protection without imposing undue complexity or implementation burden. While there is some concern that optional hybrids might foster complacency among implementers, the benefits of increased cryptographic robustness outweigh these second-order risks.
+Hybridization's primary purpose is to strengthen cryptographic assumptions by requiring an attacker to break both schemes simultaneously. With schemes like SHRINCS, whose security rests solely on the underlying hash function, this need is less pressing. However, the real-world risk lies in implementation flaws, especially since newer schemes lack the maturity and field testing of ECC. Despite this, making hybridization optional rather than mandatory affords necessary flexibility, particularly as the community may eventually need to abandon ECC altogether. Every output should include at least one PQC-world leaf type as a contingency against the disabling of ECC, thus avoiding potential coin losses.
+The framework accommodates future signature schemes gracefully. When a new, robust algorithm is introduced, it can be added alongside existing PQC options within the same leaf type, ensuring continued agility. More speculative or weaker algorithms warrant their own dedicated, disableable leaf types, each governed by its own risk management strategy. This structure mandates that every output includes a high-confidence, unconditional branch for emergency purposes, while other branches are subject to disabling if their respective cryptographic assumptions become untenable.
+Constructing hybrid signatures can be straightforward—for example, concatenating keys and signatures and verifying both. More advanced techniques, such as the sequential combiner, enhance security properties: the message is first signed with ECC, and then the resulting ECC signature is included in the message to be signed by the PQC scheme. This approach ensures non-malleability and unforgeability as long as the PQC remains secure, providing an additional layer of defense.
+The ongoing development of PQC-aware output types permits the inclusion of novel schemes as they emerge, such as &quot;SHRINCS+&quot; or [NAEST](https://delvingbitcoin.org/t/introducing-naest-watch-only-wallets-and-stealth-addresses-for-post-quantum-bitcoin/3139), further enhancing adaptability. There is also discussion about interim solutions involving larger ECC curves (e.g., P521) or even RSA, although practicality concerns—such as RSA’s slow signing and lack of rerandomizability—make these alternatives less attractive compared to ECC and PQC combinations.
+However, reliance on a centralized decision mechanism, such as a tripwire for disabling ECC, introduces governance challenges and risks politicizing protocol upgrades. Placing the responsibility for disabling ECC in the hands of core developers exposes them to criticism and pressure, potentially undermining confidence in the process. A preferable solution shifts the onus onto the broader ecosystem—wallet developers, service providers, and users—by designing tools and standards that facilitate smooth migration and adaptation. This decentralization of responsibility avoids contentious subjective interventions and the need for disruptive soft forks, fostering resilience and community-driven evolution.
+In summary, a robust post-quantum upgrade path for Bitcoin entails distinct script leaf types for ECC and PQC, with optional hybridization within the PQC domain. Outputs are expected to include a PQC-capable branch for</summary>
+  </entry>
+</feed>

@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>0</id>
+  <title>[BIP Draft] Proof-of-Work Restricted Legacy Redemption (PWLR)</title>
+  <updated>2026-12-07T09:38:02.377360+00:00</updated>
+  <author>
+    <name>bip</name>
+  </author>
+  <timestamp>2026-12-06 16:57:00+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>0</id>
+    <title>[BIP Draft] Proof-of-Work Restricted Legacy Redemption (PWLR)</title>
+    <updated>2026-12-07T09:38:02.377393+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/8AD39F44-7CA6-464F-8173-45A7EC534E38@sunval.com/T/#u#mc81037dfdf3a51fef8decdd6757fd34dbcac82e9" rel="alternate"/>
+    <summary>PWLR (Post-Quantum Legacy Redemption) presents an alternative approach to handling legacy coins following a post-quantum signature sunset, as outlined in proposals like BIP 361. Rather than freezing unmigrated coins after the transition, PWLR allows these coins to be redeemed exclusively through capped block rewards, thereby integrating their value into the mining process. Any entity, whether it is a quantum operator or an owner who missed the migration deadline, can only extract value from such legacy coins by participating in block production or collaborating with miners. This ensures that the overall supply limit and issuance schedule of Bitcoin remain unaffected while redirecting the potential gains from quantum key recovery toward network security.
+
+The core principle behind this mechanism is rooted in Bitcoin's foundational idea: capital and energy spent in pursuit of bitcoin should contribute directly to securing the network. With advances in quantum computing, private keys could be derived from exposed public keys, enabling a new avenue for computational power to be exchanged for bitcoin. However, under current rules, this does not benefit the network. PWLR addresses this by stipulating that any value unlocked via quantum means can only be realized through proof-of-work mining, aligning incentives so that quantum operators are financially invested in preserving rather than undermining the network’s integrity. While this cannot deter non-profit-motivated attackers, it seeks to make honest participation more attractive than disruption. The gradual decline in block subsidies makes this approach even more relevant, as redemption provides additional mining revenue without altering the issuance schedule, further incentivizing the maintenance of network security.
+
+The technical framework specifies that, after the designated sunset block height, all UTXOs held in non-post-quantum output types may only be spent via a "redemption transaction." Such transactions must have a single input satisfying legacy conditions and commit to all outputs using SIGHASH_ALL, or SIGHASH_DEFAULT for Taproot key-path spends. The entire value of the legacy coin is transferred as a fee, with any remainder returning to the original scriptPubKey and remaining restricted. A zero-value OP_RETURN output is included to commit to a post-quantum payee script. For blocks containing a redemption, only one such transaction is allowed per block, and all non-zero coinbase outputs must pay the committed payee, effectively directing the entire block reward to them. Redemption amounts are capped at 1 BTC per block, with the cap halving after every additional 1,000,000 BTC redeemed; this calculation is based on each block’s parent. These mechanics prevent rival miners from benefiting by merely copying published redemptions and ensure that only those directly involved in mining or working with miners can claim the value.
+
+Redemption transactions are not relayed on the network and are considered non-standard, requiring direct negotiation between key holders and mining pools. This design does not introduce new ownership-recovery or priority mechanisms and is compatible with recovery processes specified in the original sunset proposal. PWLR is intended to substitute for Phase B in BIP 361 or could be introduced as a separate soft fork, provided its activation precedes any coin freeze provisions. The mechanism draws inspiration from Hourglass V2, which restricts P2PK spending rates but allows spenders to direct funds freely. In contrast, PWLR applies broadly to all legacy outputs and mandates that their value be funneled through the coinbase to miners.
+
+The [draft specification for PWLR](https://github.com/dlite-hub/bips/blob/pwlr/bip-pwlr.md), alongside a Python reference model and comprehensive test vectors, is available for review at [this repository](https://github.com/dlite-hub/bips/tree/pwlr/bip-pwlr). Several critical issues are open for discussion: whether the proposed caps are suitable given lost coins and past block fees; the potential centralization effects stemming from single-payee redemption and private deals; the fairness of the approach compared to outright confiscation; how much value would ultimately be retained by miners versus returned to key holders; and the possibility of adopting PWLR in place of existing proposals. Technical feedback, economic analysis, and references to prior discussions of similar "fees only" concepts are encouraged.</summary>
+    <published>2026-12-06T16:57:00+00:00</published>
+  </entry>
+</feed>

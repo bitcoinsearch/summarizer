@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>0</id>
+  <title>Post-quantum succession for outputs that cannot migrate: heirs, delegates and the BIP-361 cutoff</title>
+  <updated>2026-12-07T09:29:57.439498+00:00</updated>
+  <author>
+    <name>hellostranger</name>
+  </author>
+  <timestamp>2026-12-06 10:39:10.145000+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>0</id>
+    <title>Post-quantum succession for outputs that cannot migrate: heirs, delegates and the BIP-361 cutoff</title>
+    <updated>2026-12-07T09:29:57.439537+00:00</updated>
+    <link href="https://delvingbitcoin.org/t/post-quantum-succession-for-outputs-that-cannot-migrate-heirs-delegates-and-the-bip-361-cutoff/3261" rel="alternate"/>
+    <summary>Louise Bishop’s draft proposal introduces a structured approach for post-quantum succession of legacy Bitcoin outputs, providing a critical rescue path following the implementation of BIP-361. As BIP-361 proposes ceasing ECDSA and Schnorr spends after a fixed block height without specifying recovery mechanisms for unspent outputs, this draft fills that gap by outlining a method to allow the transfer of such outputs in a manner that maintains security against quantum threats. Prior to the cutoff, output owners can enroll their coins with records of post-quantum keys assigned by role—owner, heir, or delegate—with associated delays, a single destination, and a fee ceiling. Post-cutoff, these outputs may only be spent via transactions pre-signed by the owner, directed exclusively to the enrolled destination, and activated after a role-specific delay, provided that no cancellation has occurred.
+
+This mechanism addresses scenarios where current migration tools are insufficient, particularly for heirs lacking access to legacy keys, delegated custodians operating under predefined limits, and holders who fail to migrate before the cutoff due to factors like cold storage or late awareness. Unlike rules accepting legacy signatures after compromise—which could reward attackers—this proposal leverages pre-cutoff commitments, ensuring that only authorized parties can act once quantum vulnerabilities threaten legacy systems. The inclusion of roles, delay intervals, and owner-controlled cancellation as consensus rules ensures recoverability even if the original owner is incapacitated.
+
+Technically, every spend using this system must still satisfy the original script, ensuring backward compatibility with older nodes, while upgraded nodes handle the new state-tracking requirements. Authority records encapsulate all relevant data, including public keys grouped by role, signing thresholds, delays, and the intended destination. Enrollment is finalized on-chain through a transaction that proves control over the outpoint and commits the record hash, with key-hidden commitments available for unrevealed-key outputs to maintain privacy. Owners create pre-signed spends—transactions not broadcast until needed—that serve as locked instructions for future spending, enforceable by heirs or delegates.
+
+After the cutoff, spending requires an on-chain announcement from the designated role’s post-quantum keys, initiation of the specified delay period, and absence of owner-initiated cancellation. The original legacy signature remains valid for old nodes, maintaining chain continuity, while state changes such as enrollment, announcements, and cancellations are strictly derived from the active blockchain, reverting upon reorganizations.
+
+The rationale behind each design choice enhances both security and usability. Separate announcements are necessary as post-quantum proofs cannot be retroactively attached to legacy-signed transactions without altering critical identifiers. Delays coupled with owner cancellation prevent premature or unauthorized actions by heirs or delegates, and limiting destinations and fees mitigates risks if pre-signed transactions leak. Finalizing enrollment prevents adversaries, including potential quantum attackers, from replacing authority records after the fact.
+
+Nevertheless, several limitations and open questions persist. Protection applies only to outputs enrolled before any cryptographic break occurs; without a pre-signed transaction, heirs or delegates remain powerless. Outputs with long-exposed keys whose owners are unavailable remain outside the scope of this solution. The draft also leaves the specific post-quantum signature algorithm to whichever standard BIP-361 ultimately selects. Open issues include the impact of BIP-361 on outputs relying on ECDSA within scripts, handling transaction malleability for non-SegWit inputs, funding announcements when heirs lack other coins, managing validation costs and state size, determining appropriate values for cutoff and enrollment deadlines, and clarifying multisig output enrollment procedures.
+
+The proposal builds on extensive prior research and community discussions, referencing works such as Stewart et al.'s commit-delay-reveal protocols, Ruffing’s commit-and-reveal, Dryja’s Lifeboat proposal, and recent advancements like Conduition’s DropKick. It also relates to ongoing deliberations on post-quantum migration strategies within the Bitcoin community, offering a robust and consensus-enforced approach to legacy asset recovery in a post-quantum era.
+
+Legal considerations are addressed through a patent disclosure, with the author granting a free license for implementation in Bitcoin software. Additionally, readers are alerted to a third-party published application that may intersect with certain aspects of this proposal. The document itself is released under the BSD 3-Clause License, encouraging broad adoption and further development.
+
+For more context and references, see the following resources:
+- [Committing to quantum resistance (2018)](https://arxiv.org/abs/1805.11736)
+- [Committing to quantum resistance, better (2020)](https://arxiv.org/abs/2006.06320)
+- [Espresso: Practical Quantum Safe Bitcoin](https://eprint.iacr.org/2022/1577.pdf)</summary>
+    <published>2026-12-06T10:39:10.145000+00:00</published>
+  </entry>
+</feed>

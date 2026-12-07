@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>Separate leaf types for ECC and PQC scripts</title>
+  <updated>2026-12-07T09:30:52.615285+00:00</updated>
+  <author>
+    <name>sipa</name>
+  </author>
+  <timestamp>2026-12-06 22:28:52.467000+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>Separate leaf types for ECC and PQC scripts</title>
+    <updated>2026-12-07T09:30:52.615321+00:00</updated>
+    <link href="https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288" rel="alternate"/>
+    <summary>Post-quantum cryptographic (PQC) upgrades for Bitcoin present a set of nuanced design considerations, particularly regarding how to manage the transition from established elliptic curve cryptography (ECC) to newer quantum-resistant schemes such as SHRINCS. Two central issues arise in this context: hybridization—the method by which both ECC and PQC signatures might coexist—and the mechanism for disabling ECC when its security guarantees are no longer sufficient.
+
+A straightforward approach would be to introduce a new output type, similar in structure to existing Taproot outputs but differentiated by a dedicated opcode for checking SHRINCS signatures. In this model, if ECC is disabled—whether through a protocol-triggered "tripwire," miner consensus, or soft fork—only outputs relying exclusively on SHRINCS would remain spendable. However, complications emerge when considering scripts that attempt manual hybridization, requiring both an ECC and a PQC signature for validation. Under current semantics, such scripts could inadvertently become unspendable after ECC is disabled, even if they were designed to be more secure by demanding dual approval. Attempts to resolve this by making consensus rules infer user intent lead to escalating complexity and are ultimately unsatisfactory, as they burden protocol design with protecting users from their own scripting errors.
+
+A more robust solution segregates script logic into distinct leaf versions—one for the ECC world and another for the PQC world. This separation avoids ambiguous policy translation between pre- and post-ECC-disabling regimes. Each script branch would be clearly defined: either it fully relies on ECC, or wholly on PQC or hybrids thereof. While this increases the number of leaves a wallet must manage, it simplifies security semantics, ensuring that each path’s behavior is predictable and not subject to interpretation at consensus level.
+
+Within the PQC world leaf version, several variants can be considered. The purest form allows only SHRINCS keys and signatures; a stricter variant mandates that every key and signature combination be a hybrid of ECC and SHRINCS, verified in tandem. A more flexible approach allows the public key format itself—distinguished by a prefix byte or length—to indicate whether the key is pure PQC or a hybrid. This gives users granular control over their security posture without imposing unnecessary requirements. Hybridization may encourage some users to rely excessively on ECC’s historical track record, but the overall benefit of added security options outweighs this risk, particularly given the need to move beyond ECC in the future. Therefore, hybrids should remain optional rather than mandatory.
+
+The proposed scheme results in two primary leaf types for transaction outputs. The ECC world leaf type, comprising only ECC opcodes, is subject to future disabling via tripwire mechanisms if ECC security collapses. The PQC world leaf type allows, on a per-key basis, selection between pure SHRINCS signatures and sequentially-combined SHRINCS+ECC signatures. Every output is advised to include at least one PQC world leaf to ensure funds remain accessible even as cryptographic standards evolve.
+
+This architecture supports future extensibility. New signature schemes with strong underlying assumptions can be integrated into the PQC world leaf, possibly in hybrid forms. If a new scheme introduces weaker assumptions, it warrants a dedicated leaf type and its own disablement mechanism. To safeguard assets, every output should always contain an unconditional emergency branch—an unemcumbered path secured by the most robust available signature scheme.
+
+Hybrid signature construction can be implemented in several ways. The simplest method concatenates the two public keys and their respective signatures, verifying each independently. More advanced constructions, such as those described in a recent [research paper](https://eprint.iacr.org/2025/1844.pdf), offer improved non-malleability and efficiency, but at the cost of increased complexity. A pragmatic and effective black-box solution is the "sequential combiner" scheme: the message is first signed using ECC, then the resulting signature is appended to the original message and signed again with SHRINCS. This ensures strong unforgeability and non-malleability under reasonable assumptions about the security of the constituent schemes.
+
+In summary, a forward-looking PQC upgrade for Bitcoin should introduce a new output type whose script leaves are strictly partitioned between ECC-only and PQC-enabled logic. The ECC-only pathway remains valid until ECC is deprecated, at which point only PQC world leaves retain spending authority. Within the PQC leaf, users can opt for pure quantum-safe signatures or enhance them with sequentially-combined hybrids. Every output should maintain at least one PQC leaf to guarantee future accessibility, thus combining security, clarity, and flexibility as Bitcoin transitions to a post-quantum era.</summary>
+    <published>2026-12-06T22:28:52.467000+00:00</published>
+  </entry>
+</feed>

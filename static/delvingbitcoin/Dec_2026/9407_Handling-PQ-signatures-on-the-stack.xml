@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>Handling PQ signatures on the stack</title>
+  <updated>2026-12-07T09:25:33.512408+00:00</updated>
+  <author>
+    <name>EthanHeilman</name>
+  </author>
+  <timestamp>2026-12-06 20:11:19.983000+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>Handling PQ signatures on the stack</title>
+    <updated>2026-12-07T09:25:33.512441+00:00</updated>
+    <link href="https://delvingbitcoin.org/t/handling-pq-signatures-on-the-stack/3128/12" rel="alternate"/>
+    <summary>Stack manipulation opcodes such as DUP, 2DUP, 3DUP, OVER, 2OVER, TUCK, and PICK encounter limitations when handling elements larger than 520 bytes. These operations fail if they attempt to copy any stack element exceeding this size restriction, which creates a significant constraint for scripts that require equality comparisons for large data elements.
+
+To address this, the introduction of a new opcode, INPLACE_EQUALS, offers a potential solution. This operation compares two elements on the stack and pushes a result indicating equality without removing the original elements. By pairing this with an expanded PUSH operation capable of handling elements larger than 520 bytes, it becomes feasible to compare large stack elements directly. For instance, placing Y on the stack, pushing X, and invoking INPLACE_EQUALS allows a comparison between X and Y while retaining both values. The necessity to push Y onto the stack ensures that the transaction pays a variable byte (vbyte) cost proportional to the size of Y, aligning resource usage with the computational burden imposed by larger elements.
+
+Alternatively, a proposal for a modified duplication opcode, DUP_COST Y, addresses cost concerns by only permitting duplication if the stack element’s byte length is less than or equal to Y. This enforces a vbytes cost corresponding to the size of the duplicated element because Y must be explicitly included in the spend script. Both approaches aim to maintain fairness in resource consumption and prevent the circumvention of protocol limits by correlating script costs with the actual size of stack elements involved in duplication or comparison operations.</summary>
+    <published>2026-12-06T20:11:19.983000+00:00</published>
+  </entry>
+</feed>

@@ -1,0 +1,34 @@
+<?xml version="1.0" ?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>2</id>
+  <title>Combined summary - Practical Quantum Safe Bitcoin</title>
+  <updated>2026-12-07T09:28:58.401117+00:00</updated>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <thread>
+    <message id="msg_1" depth="0" position="0">
+      <author>benedikt</author>
+      <timestamp>2026-12-05 18:29:50.133000+00:00</timestamp>
+    </message>
+    <message id="msg_2" depth="0" position="1">
+      <author>Kidzo</author>
+      <timestamp>2026-12-07 03:26:47.105000+00:00</timestamp>
+    </message>
+  </thread>
+  <link href="delvingbitcoin/Dec_2026/9321_Practical-Quantum-Safe-Bitcoin.xml" rel="alternate"/>
+  <link href="delvingbitcoin/Dec_2026/9441_Practical-Quantum-Safe-Bitcoin.xml" rel="alternate"/>
+  <entry>
+    <id>2</id>
+    <title>Combined summary - Practical Quantum Safe Bitcoin</title>
+    <updated>2026-12-07T09:28:58.401290+00:00</updated>
+    <link href="https://delvingbitcoin.org/t/practical-quantum-safe-bitcoin/3228/2" rel="alternate"/>
+    <published>2026-12-05 18:29:50.133000+00:00</published>
+    <summary>Recent advancements in post-quantum cryptography have enabled Bitcoin to achieve quantum-safe signatures without the need for significant protocol changes. By employing hash-based schemes and innovative scripting methods, it is possible to construct secure transactions using only the current capabilities of Bitcoin Script. Traditional approaches, such as Binohash, QSB, and PQB, demonstrated this feasibility by carefully managing how transaction digests interact with signature verification, though these solutions were often hampered by high computational demands and reliance on nonstandard scripts that are not widely accepted across the network.
+A key breakthrough is the development of introspection signatures, which provide a structured framework capable of unifying previous techniques while paving the way for practical deployment. This method separates the signature process into multiple independently solvable slots, each forming part of a larger challenge that can only be forged if all slots are simultaneously compromised. The construction leverages predicated hash functions and controlled nonce selection to securely bind puzzles to transaction data, circumventing the limitations imposed by Bitcoin Script’s lack of direct access to the transaction message. This design inherently favors the legitimate signer, who can efficiently solve each puzzle slot in sequence, whereas adversaries encounter exponentially increasing complexity.
+The distance puzzle innovation further enhances efficiency by shifting computational effort from elliptic curve operations to streamlined modular integer comparisons. Key generation involves producing secret scalars and committing to their corresponding ECDSA signatures. When authorizing a spend, the owner searches for a configuration where the difference between two transaction digests matches one of the pre-committed secrets, an operation optimized through sorted lookups. Security proofs confirm that, even in the face of quantum attacks—including those exploiting Shor’s algorithm—the system offers no advantage beyond brute-force search, due to the inherent structure of the ECDSA verification equations.
+Two concrete constructions have been implemented: PQSB-legacy and PQSB-segwit. PQSB-legacy operates within legacy bare Script and achieves strong classical security (124–140 bits) with rapid signing times, particularly on modern GPUs. However, it necessitates miner cooperation because of its nonstandard output formats and produces relatively large scripts and transactions. PQSB-segwit, by contrast, is designed for compatibility with SegWit v0, ensuring adherence to standard relay policies and stringent limits on script complexity and size. To address challenges related to permutation malleability, PQSB-segwit introduces multi-position pins—compact signature elements that bind the order of secret usage and guarantee uniqueness, thereby maximizing security and efficiency.
+Both implementations have undergone rigorous performance testing and mainnet validation. On high-end hardware, signature generation is extremely fast for moderate security parameters, and remains practical even when executed on consumer laptops. Funding and spending transactions are sized competitively with existing P2WSH outputs, and live examples can be reviewed via [mempool.space](https://mempool.space). All supporting code, formal proofs, and additional documentation are available in the [project repository](https://github.com/EspressoSystems/Practical-Quantum-Safe-Bitcoin).
+From a security standpoint, the resistance to forgery during the unconfirmed mempool period is directly tied to the computational cost of double SHA-256 mining, closely linking theoretical attacks to real-world mining economics. Before public broadcast, assets benefit from robust hash preimage protection. Notably, Shor’s algorithm does not accelerate attacks on the distance puzzle, and Grover’s algorithm yields only quadratic speedup, suggesting that practical attacks remain infeasible within relevant security margins.
+With regard to ownership, instead of holding a single private key as in traditional systems, users must now manage a collection of secret values—each corresponding to a component of the overall quantum-safe signature. Practicality concerns arise around securely storing, sharing across devices, and recovering these secrets. While the increased complexity is manageable with proper tooling, it introduces new operational considerations. Furthermore, since the architecture relies on single-use keys for each spend, wallet management must accommodate frequent key rotation and backup strategies to ensure usability on the mainnet.
+In terms of cost, these constructions typically require larger script and transaction sizes compared to conventional ECDSA-based solutions, leading to higher on-chain fees. For PQSB-legacy, the transaction sizes are substantial but remain within consensus limits; PQSB-segwit optimizes size and efficiency for compatibility with existing standards, resulting in spend sizes comparable to those of typical P2WSH outputs. Despite these costs, the enhanced security properties and demonstrated practicality suggest that quantum-safe Bitcoin signatures are increasingly viable for real-world application.</summary>
+  </entry>
+</feed>
