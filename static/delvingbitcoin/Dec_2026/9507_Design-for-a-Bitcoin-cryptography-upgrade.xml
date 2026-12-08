@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>Design for a Bitcoin cryptography upgrade</title>
+  <updated>2026-12-08T11:48:24.664641+00:00</updated>
+  <author>
+    <name>AntoineP</name>
+  </author>
+  <timestamp>2026-12-07 22:58:47.953000+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>Design for a Bitcoin cryptography upgrade</title>
+    <updated>2026-12-08T11:48:24.664685+00:00</updated>
+    <link href="https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338" rel="alternate"/>
+    <summary>Bitcoin’s security is fundamentally rooted in certain cryptographic assumptions, notably the presumed hardness of the Elliptic Curve Discrete Logarithm Problem (ECDLP) as applied to secp256k1. Recent developments in cryptanalysis have cast doubt on the continued reliability of this assumption, prompting urgent consideration of Bitcoin’s long-term cryptographic resilience. To preempt threats arising from both quantum and classical breakthroughs, a migration to more conservative and robust cryptographic foundations is being proposed.
+
+The centerpiece of this proposal is an output type that commits to the root of a Merkle tree of scripts, similar to P2MR constructions. This structure allows for flexible script composition and future-proofing against advances in cryptanalysis. Two types of leaves are introduced within this framework: post-quantum cryptography (PQC) leaves based on [SHRINCS](https://github.com/SHRINCS/shrincs-bip/blob/f6ec72bce4835a4b881a759c464c34c1aeb6d7a8/SHRINCS.md), optionally combined with P-521 (secp521r1), and elliptic curve cryptography (ECC) leaves utilizing only P-521. The rationale for adopting P-521 centers on its status as the largest standardized prime-field elliptic curve, which minimizes migration friction and benefits from newly verified origins that dispel concerns over hidden weaknesses. In contrast, P-384 is deliberately excluded due to its lower security margin and the additional complexity that would arise from supporting multiple large curves.
+
+A critical aspect of the design is the expectation that ECC-based spending paths may be rendered unsafe in the near future. As such, all wallets must provide a SHRINCS-based spending path alongside any P-521 path to prevent funds from becoming irretrievable if a disabling soft fork or an emergency “Tripwire” event occurs. The Tripwire mechanism, detailed in [this reference](https://gnusha.org/pi/bitcoindev/td8wPWxRVg0rQIdP41uibTvWuIoCvGYpvfX022TaDurf-qu1TMm1TmWogw-JTs4C7Mt-97cvJCBW66z4g-Vc2fsSoo-Qxfm8Lcnd384Uink=@wuille.net/), enables rapid deactivation of P-521 leaves, thus protecting users without requiring mass coin burning or freezing vulnerable outputs.
+
+SHRINCS is selected as the primary PQC scheme due to its hash-based nature, relying solely on SHA256. This aligns with Bitcoin’s existing cryptographic dependencies and avoids introducing new, less-vetted primitives associated with lattice-based or other emerging post-quantum algorithms. SHRINCS signatures, while larger than traditional ECC signatures, are competitive within the post-quantum landscape and offer pathways for optimization—stateful implementations can produce signatures as small as 548 bytes. Additionally, the hybrid approach, combining SHRINCS and P-521, serves as a transitional measure to mitigate risks associated with rushed wallet implementations and provides a familiar security model for developers and users accustomed to ECC paradigms.
+
+The exclusion of secp256k1 from the new output type is a direct response to its eroding security. While previously considered for backward compatibility, retaining secp256k1 would introduce unnecessary risk and operational confusion should it require immediate disabling post-adoption. P-521, by contrast, preserves many practical benefits of ECC—including small signatures and established key management practices—while offering a heightened security margin.
+
+Broader industry trends reinforce the urgency and viability of this migration. Entities such as [Google](https://blog.google/security/keeping-https-connections-safe-in-chrome), [Microsoft](https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge), and [OpenSSH](https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8) are already advancing their own transitions toward post-quantum readiness, often guided by [government advisories](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF). This ensures that Bitcoin’s evolution remains aligned with best practices in cryptographic agility.
+
+Finally, architectural choices favor a P2MR construction over Taproot variants due to current Segwit limitations. Segwit restricts witness data and program sizes, and omitting secp256k1 signatures eliminates the feasibility of Taproot for this purpose. Adopting longer witness programs would necessitate disruptive changes, such as a hardfork or reengineering Segwit itself, making the Merkle tree approach the most viable path forward for secure and adaptable output types</summary>
+    <published>2026-12-07T22:58:47.953000+00:00</published>
+  </entry>
+</feed>

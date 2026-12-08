@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>Design for a Bitcoin cryptography upgrade</title>
+  <updated>2026-12-08T11:50:22.345009+00:00</updated>
+  <author>
+    <name>Specter1</name>
+  </author>
+  <timestamp>2026-12-08 02:16:15.329000+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>Design for a Bitcoin cryptography upgrade</title>
+    <updated>2026-12-08T11:50:22.345049+00:00</updated>
+    <link href="https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/12" rel="alternate"/>
+    <summary>Excluding secp256k1 from the new hybrid leaf versions raises significant questions about cryptographic security, implementation risk, and user flexibility. When a hybrid leaf requires signatures from both schemes, its security remains robust as long as either underlying scheme is secure. The motivation for P-521 originates from concerns about potential vulnerabilities in 256-bit elliptic curves; however, this concern primarily impacts standalone elliptic curve leaves rather than hybrids that combine classical and quantum-resistant schemes like SHRINCS with secp256k1.
+
+From an engineering standpoint, introducing P-521 verification to consensus would necessitate not only new libraries but also updates to firmware and the development of fresh consensus code. In contrast, libsecp256k1 is already established within consensus mechanisms, has undergone extensive auditing, and enjoys broad hardware support. This maturity and widespread adoption reduce code risk and avoid the pitfalls associated with integrating untested cryptographic primitives into critical systems.
+
+User choice is another vital aspect. Some users may be reluctant to adopt entirely new cryptographic schemes and prefer to continue utilizing secp256k1, given its proven track record. By prohibiting its use in hybrid leaves, migration to more advanced or quantum-resistant systems becomes more challenging for these users, potentially hindering broader adoption.
+
+A crucial technical inquiry concerns whether there exists a realistic failure mode in which the combination of SHRINCS and P-521 provides a meaningful security advantage over SHRINCS and secp256k1—particularly in scenarios involving simultaneous compromise of both SHRINCS and 256-bit curves. Evaluating the likelihood and impact of such an event is essential in justifying the exclusion of secp256k1.
+
+An alternative approach would involve creating a third hybrid leaf type, combining SHRINCS and secp256k1 alongside the existing options. This adjustment would not alter the fundamental tripwire semantics, since the hybrid leaf itself would not be subject to disabling. Such a structure would allow users to pair a well-established scheme with a forward-looking one while maintaining the same number of leaf versions: P-521 alone for cost-effective spending, SHRINCS alone, and SHRINCS plus secp256k1 as the hybrid option.
+
+Ultimately, the case for favoring P-521 over secp256k1 in both standalone and hybrid contexts must weigh the speculative risks of classical attacks against 256-bit curves against the tangible costs of introducing new consensus code, expanding hardware support, and forfeiting key aggregation benefits. Careful consideration of these trade-offs is necessary before making definitive choices on supported cryptographic primitives.</summary>
+    <published>2026-12-08T02:16:15.329000+00:00</published>
+  </entry>
+</feed>

@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>Multisig Session Protocol: draft spec for remote multisig setup and signing needs review</title>
+  <updated>2026-12-08T11:41:35.594760+00:00</updated>
+  <author>
+    <name>hellostranger</name>
+  </author>
+  <timestamp>2026-12-07 11:48:01.101000+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>Multisig Session Protocol: draft spec for remote multisig setup and signing needs review</title>
+    <updated>2026-12-08T11:41:35.594800+00:00</updated>
+    <link href="https://delvingbitcoin.org/t/multisig-session-protocol-draft-spec-for-remote-multisig-setup-and-signing-needs-review/3103/4" rel="alternate"/>
+    <summary>The reviewed protocol maintains a strong commitment to Secure Authentication Strings (SAS) by ensuring that, for any session, an attacker’s influence is constrained. The group structure uses the count of participants (n) embedded in code, which is known to all honest parties prior to joining. Each participant awaits exactly n-1 "hello" messages before proceeding, and the SAS covers all participants’ public keys and random values in a deterministic order. This approach prevents partitioning attacks, as any divergence caused by relays would result in different strings for each subgroup, detectable when all parties confirm.
+
+Eliminating the descriptor_hash from the protocol is supported, as its function can be effectively replaced by a confirmation step under authenticated pairwise keys, ensuring detection of divergence. String length considerations are rooted in balancing security with usability; using seven base-31 characters yields approximately 34.7 bits of entropy, making even repeated retries statistically safe. If two aborts occur within the same code's lifetime, users should be alerted to potential compromise rather than encouraged to retry.
+
+For asynchronous comparisons, a full address check is robust against substitution attacks. To detect silent readers, it is recommended to hash both the descriptor and the actual prekey bundles used on each side, binding the comparison to relevant key material without requiring simultaneous key establishment.
+
+In the context of split codes and CPace integration, it is essential that once the code is used in derivation or joining, it is not reused elsewhere. Additionally, salts for pairwise HKDF and session keys must originate from secure sources such as CPace outputs, as using AEAD ciphertexts keyed with K_code before mutual authentication introduces offline verifier risks. Public rendezvous segments must be unique and long-lived, discouraging reuse and mitigating linkage concerns—Magic Wormhole’s architecture serves as a precedent here.
+
+Pairwise CPace operations are validated, with the caveat that insiders can attempt online guesses, so security assumptions must reflect one guess per join and immediate retirement of codes after failed attempts. The SAS mechanism remains indispensable because PAKE-based approaches offer no protection if the code leaks.
+
+Initial bundles cannot be authenticated by the code without risk of creating an offline verifier; thus, they should be posted unauthenticated and remain non-sensitive until after a successful asynchronous CPace exchange, after which comparison protocols can proceed securely. Incorporating the canonical template as a BIP 388 wallet policy aligns the protocol with established multisig hardware registration practices, facilitating future enhancements.
+
+Addressing post-quantum readiness, recorded sessions may expose extended public keys (xpubs), leading to privacy concerns if relays are logged. A hybrid Key Encapsulation Mechanism (KEM), combining X25519 and ML-KEM-768 (such as via the X-Wing combiner), can be integrated into pairwise keys to achieve forward secrecy against future quantum adversaries. This incurs minor overhead and preserves existing SAS workflows. For transitioning legacy outputs, [MSP ceremonies](https://delvingbitcoin.org/t/post-quantum-succession-for-outputs-that-cannot-migrate-heirs-delegates-and-the-bip-361-cutoff/3261) offer a promising migration path.
+
+Overall, these recommendations enhance security assurances, support forward compatibility with post-quantum cryptography, and maintain practical usability for participants in the group protocol.</summary>
+    <published>2026-12-07T11:48:01.101000+00:00</published>
+  </entry>
+</feed>

@@ -1,0 +1,44 @@
+<?xml version="1.0" ?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>2</id>
+  <title>Combined summary - A static page that tells if an address's key is already public, and about 130,000 BTC behind keys shown only on Bitcoin Cash and other chains</title>
+  <updated>2026-12-08T11:48:06.951801+00:00</updated>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <thread>
+    <message id="msg_1" depth="0" position="0">
+      <author>shridlock</author>
+      <timestamp>2026-12-07 08:02:12.780000+00:00</timestamp>
+    </message>
+    <message id="msg_2" depth="0" position="1">
+      <author>hellostranger</author>
+      <timestamp>2026-12-07 12:53:25.131000+00:00</timestamp>
+    </message>
+    <message id="msg_3" depth="0" position="2">
+      <author>Anzus_GemWallet</author>
+      <timestamp>2026-12-07 14:02:00.946000+00:00</timestamp>
+    </message>
+    <message id="msg_4" depth="0" position="3">
+      <author>shridlock</author>
+      <timestamp>2026-12-07 19:39:38.970000+00:00</timestamp>
+    </message>
+  </thread>
+  <link href="delvingbitcoin/Dec_2026/9453_A-static-page-that-tells-if-an-address-s-key-is-already-public-and-about-130-000-BTC-behind-keys-shown-only-on-Bitcoin-Cash-and-other-chains.xml" rel="alternate"/>
+  <link href="delvingbitcoin/Dec_2026/9476_A-static-page-that-tells-if-an-address-s-key-is-already-public-and-about-130-000-BTC-behind-keys-shown-only-on-Bitcoin-Cash-and-other-chains.xml" rel="alternate"/>
+  <link href="delvingbitcoin/Dec_2026/9477_A-static-page-that-tells-if-an-address-s-key-is-already-public-and-about-130-000-BTC-behind-keys-shown-only-on-Bitcoin-Cash-and-other-chains.xml" rel="alternate"/>
+  <link href="delvingbitcoin/Dec_2026/9489_A-static-page-that-tells-if-an-address-s-key-is-already-public-and-about-130-000-BTC-behind-keys-shown-only-on-Bitcoin-Cash-and-other-chains.xml" rel="alternate"/>
+  <entry>
+    <id>2</id>
+    <title>Combined summary - A static page that tells if an address's key is already public, and about 130,000 BTC behind keys shown only on Bitcoin Cash and other chains</title>
+    <updated>2026-12-08T11:48:06.952237+00:00</updated>
+    <link href="https://delvingbitcoin.org/t/a-static-page-that-tells-if-an-addresss-key-is-already-public-and-about-130-000-btc-behind-keys-shown-only-on-bitcoin-cash-and-other-chains/3255/8" rel="alternate"/>
+    <published>2026-12-07 08:02:12.780000+00:00</published>
+    <summary>A significant evolution has occurred in the management and composition of the cross-chain address list. The list no longer serves as a static snapshot; instead, it is updated weekly through a scheduled job on a dedicated node. Currently, updates are manually uploaded to [GitHub](https://github.com). The dataset has grown substantially—at block 979,107, it encompasses millions of Bitcoin addresses and includes recent data from Bitcoin Cash beyond the previously available public dataset, which had ended in May 2024. Through running a full Bitcoin Cash node, all blocks from the chain split to block 980,570 (December 6, 2026) were processed before discontinuing the node. This comprehensive approach allows nearly complete mapping of script and key addresses, with a small number of exceptions primarily related to bare multisig spends and pay-to-pubkey spends where keys appear only in spent outputs.
+The refined methodology recognizes that addresses may span multiple chains. In addition to Bitcoin and Bitcoin Cash, datasets from Litecoin, Dogecoin, Dash, and Zcash have been incorporated, expanding the scope to 111,780 addresses holding 129,713 BTC at the time of reporting. Each chain is parsed according to its own most recent block, and the aggregation process identifies addresses whose keys have appeared elsewhere but not on Bitcoin’s mainnet. Notably, the dataset's growth is ongoing: since May 2024 alone, 4,591 new addresses with 642 BTC have been discovered, indicating continuing exposure events rather than just legacy effects from the 2017 chain split. This finding challenges assumptions that &quot;never spent from&quot; implies &quot;never exposed,&quot; particularly as mistaken transactions and shared-key configurations continue to produce cross-chain exposures.
+Ownership analysis estimates that the 108,251 addresses identified from post-May 2024 blocks correspond to roughly 71,000 distinct owners, with a highly skewed distribution: 33 entities control half of the BTC, and 24 hold at least 1,000 BTC each. The process for grouping addresses assumes that inputs within the same Bitcoin Cash transaction belong to the same owner, offering an upper bound on unique ownership.
+Technical transparency and reproducibility remain crucial concerns. The code responsible for building the list is available in the &quot;list/&quot; directory of the repository, though the scripts generating the input sets and the input files themselves (approximately 20 GB) were initially withheld but are now released as part of release sets-979107. The integrity of the aggregated dataset can be verified using SHA-256 checksums published in the README. Additionally, an offline Python script is provided for checking individual addresses, enhancing privacy for those conducting their own audits.
+Several limitations and caveats persist. The current list is restricted to standard address types (P2PKH, P2SH, P2WPKH, P2WSH), omitting P2PK, bare multisig, and Taproot addresses. It also does not apply certain matching rules such as P2SH-P2WPKH, leading to gaps in address linkage across formats. Keys are matched only in the encoding in which they were published, excluding alternate forms and x-only keys. These design choices result in undercounting for specific scenarios, notably for addresses linked by spending activity but represented differently on-chain.
+Efforts are underway to align the classification and labeling system with [BIP 362](https://github.com/bitcoin/bips/pull/2294), which proposes standardized levels of key exposure. The mapping between practical findings and BIP 362 terminology is nuanced: &quot;key is on chain&quot; and &quot;script is on chain&quot; both indicate EXPOSED_AT_REST due to confirmed transaction disclosure; &quot;key is public&quot; corresponds to structural EXPOSED_AT_REST; and &quot;not in the list&quot; is best classified as UNDETERMINED. However, the other-chain case—where a key appears on a fork or another protocol—is not directly covered by BIP 362, though the draft mentions out-of-band disclosures and recommends reporting them separately. The dataset provides empirical evidence for the scale of this phenomenon, with over 111,000 addresses and nearly 130,000 BTC affected as of the latest block.
+Privacy considerations are thoughtfully addressed. When users fetch pieces of the data set by address hash prefix, GitHub logs a portion of the hash alongside the visitor's IP address. Users are advised that searching multiple addresses from a single IP can potentially reveal wallet groupings. The documentation encourages users seeking greater anonymity to download and use the full dataset locally.
+Comparative efforts are encouraged to validate and extend these results. External contributors are developing per-key censuses with classifiers closely matching BIP 362 reference vectors, aiming for direct comparison at stated blocks. The latest improvements have closed previous data gaps, including more comprehensive address linkage (such as associating 1… and short bc1q… addresses when the underlying key is revealed via a 3… spend), further increasing coverage and accuracy.</summary>
+  </entry>
+</feed>

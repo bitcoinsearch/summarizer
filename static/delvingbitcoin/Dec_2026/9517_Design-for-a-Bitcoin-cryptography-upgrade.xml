@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>Design for a Bitcoin cryptography upgrade</title>
+  <updated>2026-12-08T11:49:19.165437+00:00</updated>
+  <author>
+    <name>roasbeef</name>
+  </author>
+  <timestamp>2026-12-08 00:47:05.365000+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>Design for a Bitcoin cryptography upgrade</title>
+    <updated>2026-12-08T11:49:19.165475+00:00</updated>
+    <link href="https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/7" rel="alternate"/>
+    <summary>P-521 is a prime order elliptic curve, similar to secp256k1, which means that widely used cryptographic schemes such as BIP-32 and Musig2 should, in principle, be adaptable to this curve. However, the 521-bit order of P-521 introduces unique challenges, particularly in relation to hash function compatibility and security.
+
+Standard hash functions do not naturally produce outputs that match or exceed the 521 bits required for P-521 operations. For instance, BIP-340, which specifies Schnorr signatures, uses (tagged) SHA2 to derive secret nonces. If adapted directly to P-521, an updated protocol would require a larger hash output to maintain robust security guarantees. Even with SHA-512, only 512 bits are generated, leaving the uppermost 9 bits of the nonce at zero. Such bias can have serious security implications; for example, [PuTTY recently faced a CVE](https://nvd.nist.gov/vuln/detail/cve-2024-31497) due to biased nonce generation, enabling attackers to recover private keys after observing approximately 60 ECDSA signatures using P-521. Avoiding biases in nonce generation is critical to prevent similar vulnerabilities.
+
+Additionally, key derivation schemes like BIP-32 utilize HMAC-SHA512 to split secrets into a 256-bit key and chaincode. Porting BIP-32 to P-521 would similarly necessitate a hash function capable of producing longer outputs to preserve security at the higher bit length. One practical solution is to employ extendable-output functions like SHAKE256, which can generate outputs of arbitrary length, allowing protocols to meet the specific requirements imposed by the 521-bit curve order.
+
+Careful consideration and adjustment of cryptographic primitives are essential when transitioning to curves with non-standard sizes like P-521, ensuring resistance against attacks stemming from output truncation or biased value generation. Using flexible hash functions and thoroughly analyzing each protocol's adaptation will help uphold the desired level of security.</summary>
+    <published>2026-12-08T00:47:05.365000+00:00</published>
+  </entry>
+</feed>
