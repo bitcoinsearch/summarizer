@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>[Pre-BIP Discussion] Multi-Stage Post-Quantum Migration: Immediate bc1q Protection, Hash-Committed Agility, Quarantined Vaults, and Atomic Batching</title>
+  <updated>2026-12-09T12:40:36.853731+00:00</updated>
+  <author>
+    <name>Pascal J</name>
+  </author>
+  <timestamp>2026-12-07 19:10:00+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>[Pre-BIP Discussion] Multi-Stage Post-Quantum Migration: Immediate bc1q Protection, Hash-Committed Agility, Quarantined Vaults, and Atomic Batching</title>
+    <updated>2026-12-09T12:40:36.853777+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/CAHPaHkqruqhQnwyqCK60xmvQn8y-d8i+7Dm9QWdaVdeVVNvH9g@mail.gmail.com/T/#m81e3046e29d21ef9e4da3078e088eebddf7e7c7f" rel="alternate"/>
+    <summary>A multi-stage migration framework is being proposed to enhance Bitcoin’s resilience against the threat posed by post-quantum cryptography (PQC) attacks, particularly targeting the static exposure of on-chain keys. The approach enables users to secure their funds immediately and offers a structured path toward future upgrades as PQC standards are finalized, minimizing risks and transaction costs throughout the transition.
+
+Immediate mitigation is achievable without waiting for new soft forks. Users who have exposed public keys—such as those using Taproot or reused addresses—can proactively sweep their coins into fresh Native SegWit ("bc1q..") addresses. This process conceals raw public keys behind cryptographic hashes, reduces transaction byte weights, and provides an efficient means to consolidate UTXOs while transaction fees remain low.
+
+The architecture for future migrations leverages hash-committed Merkle agility, specifically through BIP-360’s Pay-to-Merkle-Root (P2MR) containers. With this method, multiple spending paths can be committed within a single 32-byte root. One leaf holds a classical ECC fallback path, remaining hidden unless needed, ensuring no raw ECC public keys are exposed during the transition. Additional leaves pre-commit candidate PQC schemes, such as NIST’s ML-DSA, SLH-DSA, or other compact lattice-based candidates. Once PQC verification opcodes are available—or if security concerns arise with any scheme—users can spend via an alternative PQC leaf, bypassing the need to reveal the ECC key on-chain.
+
+The migration process is divided into two decoupled stages, optimizing both security and user experience. In the first step, legacy UTXOs are swept into PQC vault outputs using standard compact signatures or into passphrase-protected Native SegWit wallets. These outputs are bound to PQC public keys under a “first spend wins” rule, eliminating the risk of competing ECDSA spends. A consensus-enforced relative timelock, typically between six to twelve months, restricts immediate access to the funds, serving as a deterrent against rapid liquidation in the event of key compromise. This mechanism imposes no additional witness data or zero-knowledge proving fees for long-term holders or device-only users.
+
+For those requiring early access, an optional asynchronous zero-knowledge (ZK) seed fast-unlock allows users or custodians to submit ZK proofs—such as STARKs—that demonstrate knowledge of the original private key or BIP-39 seed preimage. Successful proof submission waives the remaining timelock. Since the funds are already secured by the owner’s PQC key, these unlock transactions can be broadcast at low fee rates during off-peak periods, and there is no race condition with potential attackers who only possess public key information.
+
+Institutional actors—including exchanges, ETFs, and OTC desks—stand to benefit from atomic batching and off-chain ZK relief mechanisms. By employing trustless interactive sweep batching with SIGHASH_ALL, hundreds of user sweeps can be consolidated into a single transaction, each participant verifying their return output locally, thus preserving atomicity without coordinator trust. Off-chain ZK verification enables users to deposit into time-locked exchange addresses and submit their ZK proof via API; after rapid local verification, immediate trading or withdrawal credits can be issued, all while keeping large proofs off the main blockchain. Should liquidity management demand it, recursive batch unlocks allow exchanges to aggregate thousands of user proofs into a single on-chain recursive STARK proof, drastically reducing per-user block-space costs. Notably, this proposal operates independently of coin-freeze initiatives like BIP-361, ensuring active user protections are not entangled in governance debates over dormant coins.
+
+Feedback is solicited on optimal timelock durations for balancing theft deterrence and capital accessibility, the trade-offs between single-scalar preimage proofs versus full BIP-39 derivations for ZK fast-unlocks, and whether wallets should immediately pre-commit compact candidate schemes such as draft FIPS 206 FN-DSA-512 or Blockstream’s SHRINCS alongside other standardized candidates, provided that key-serialization formats are stabilized. Further discussion on feasibility and necessary opcode support is encouraged.
+
+For more details on the technical standards referenced, see [NIST FIPS 204](https://csrc.nist.gov/publications/detail/fips/204/final), [FIPS 205](https://csrc.nist.gov/publications/detail/fips/205/final), and [BIP-360](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki).</summary>
+    <published>2026-12-07T19:10:00+00:00</published>
+  </entry>
+</feed>

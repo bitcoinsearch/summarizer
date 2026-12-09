@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>Design for a Bitcoin cryptography upgrade</title>
+  <updated>2026-12-09T12:30:04.793417+00:00</updated>
+  <author>
+    <name>ZmnSCPxj</name>
+  </author>
+  <timestamp>2026-12-09 05:27:58.733000+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>Design for a Bitcoin cryptography upgrade</title>
+    <updated>2026-12-09T12:30:04.793451+00:00</updated>
+    <link href="https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/68" rel="alternate"/>
+    <summary>Multisignature schemes involving both P-521 and SHRINCS are subject to specific structural and cryptographic constraints. The opcode behavior remains consistent with existing conventions, notably `OP_CHECKMULTISIG`, but signature validation adapts based on the leaf script version defined. When a leaf has version 'a', the system allows for various combinations of public keys including SHRINCS alone, SHRINCS concatenated with P-521, or SHRINCS with both P-521 and secp256k1. The corresponding signatures must also be provided in concatenated form, and all signatures will be verified to validate the transaction. For leaf version 'b', the accepted key combinations reduce to P-521 alone or P-521 concatenated with secp256k1.
+
+While P-521, as an elliptic curve cryptography (ECC) scheme, is compatible with linear Schnorr signatures and MuSig2 protocols, allowing it to function essentially as an enlarged version of similar ECC-based mechanisms, SHRINCS operates differently. As a hash-based signature scheme, SHRINCS does not support “true multisig” as defined by cryptographic standards: the capacity for multiple signers to independently produce partial signatures that can be merged into a single, indistinguishable aggregate signature. This limitation means that while mixed signature schemes are technically possible depending on the script version, full interoperability and advanced multisignature constructions are restricted, particularly when SHRINCS is involved.
+
+An additional safeguard exists within version 'b' through a so-called “tripwire.” This involves a point generated using a NUMS (Nothing Up My Sleeve) process, where a publicly known string is hashed (likely with SHA-256), and the result is used as the coordinate for a public key. If anyone produces a valid signature for this specific tripwire public key—believed to be an secp256k1 point—it triggers consensus code to invalidate all version 'b' scripts. This mechanism acts as a protective measure against certain classes of attacks or unforeseen cryptographic weaknesses.
+
+Ultimately, although mixing and matching of signature schemes is feasible to a limited extent, the principal compromise lies in reduced multisignature functionality compared to current standards. The absence of true multisig capabilities with SHRINCS and the presence of fail-safe mechanisms such as the tripwire for version 'b' introduce notable limitations for developers seeking the flexibility found in today’s multisig solutions.</summary>
+    <published>2026-12-09T05:27:58.733000+00:00</published>
+  </entry>
+</feed>

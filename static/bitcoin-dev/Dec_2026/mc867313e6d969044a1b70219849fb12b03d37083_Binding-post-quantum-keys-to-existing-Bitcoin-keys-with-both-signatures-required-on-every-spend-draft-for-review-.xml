@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>0</id>
+  <title>Binding post-quantum keys to existing Bitcoin keys, with both signatures required on every spend (draft for review)</title>
+  <updated>2026-12-09T12:42:25.067971+00:00</updated>
+  <author>
+    <name>Shane Schreck</name>
+  </author>
+  <timestamp>2026-12-09 00:02:00+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>0</id>
+    <title>Binding post-quantum keys to existing Bitcoin keys, with both signatures required on every spend (draft for review)</title>
+    <updated>2026-12-09T12:42:25.068004+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/CAFdBqFGOcVc0mabHSYa=YP5gQgKd971t4pFN8Nj+QXNdRtChwQ@mail.gmail.com/T/#u#mc867313e6d969044a1b70219849fb12b03d37083" rel="alternate"/>
+    <summary>A proposal has been outlined for a Bitcoin soft fork aiming to safeguard coins against quantum computing threats and potential breaks in the secp256k1 cryptographic curve. This mechanism allows current coin holders to publish a record, signed by their existing secp256k1 key, that binds a post-quantum secure key—specifically ML-DSA, as per FIPS 204—to their funds. The process is designed so that only the first binding for any given key is final, with a predetermined closing window. To ensure protection, bindings must be established before any party could feasibly compute secp256k1 private keys, such as through quantum means.
+
+After a key is bound to its post-quantum counterpart, all subsequent spends require two signatures: one from the original secp256k1 key and another from the attached ML-DSA key. Even if an attacker recovers the classical private key, spending the coins would remain impossible unless the new post-quantum scheme is also compromised. Technical implementation leverages Taproot input’s annex field for carrying both the binding records and ML-DSA signatures as type-length-value structures. Notably, the ML-DSA signature message is constructed to exclude every annex. This approach ensures compatibility with version 0 and legacy inputs, enabling post-quantum signatures to reside in a Taproot carrier input's annex, with integrity ensured by the associated Schnorr signature.
+
+An optional “flag day” activation can later enforce invalidation of classical-only spends, mirroring the structure of BIP-361. This method builds upon previous research and proposals, including works by Teneti and Bishop, Jin et al., Stewart et al., and ongoing discussions in the Bitcoin development community regarding hybrid authorization schemes and output types combining classical and post-quantum cryptography. While various prior studies have examined hybrid-signature outputs for new coins, this design uniquely specifies, at the byte level, the safeguarding of existing outputs via dual-signature requirements and careful message construction.
+
+The proposal includes detailed technical documentation, such as byte formats, consensus pseudocode, wallet and node operational steps, size calculations, and test vectors. For reference, the script used to generate and verify these vectors can be found at [https://aleeth.com/publications/binding-post-quantum-keys-to-bitcoin/vectors.mjs](https://aleeth.com/publications/binding-post-quantum-keys-to-bitcoin/vectors.mjs) with the SHA-256 hash 9425ce89ffd5f7ae6616ded3bbe0cbf9882e71354870d2b1e4cdd80d312d383a. The script operates under the MIT license, and the design itself is covered by a provisional patent, but it is made freely and irrevocably available for use within Bitcoin and its test networks, as specified at the top of the accompanying paper.
+
+From a performance perspective, the additional computational and storage burden primarily arises from the inclusion of post-quantum keys and signatures. For example, a typical 1-input, 2-output payment using Taproot today requires 616 weight units (WU), while incorporating ML-DSA-44 increases this to 4,365 WU and ML-DSA-65 to 5,894 WU. Most of the overhead is due to the post-quantum elements themselves. If all approximately 190 million UTXOs were to be bound in this fashion, the process would span roughly 46 days of full blocks, whereas relocating each to a new output would take between 90 and 195 days. These estimates are preliminary and subject to further benchmarking on real node hardware.
+
+This initiative is positioned alongside recent collaborative efforts focused on post-quantum signature prioritization and new hybrid output types, emphasizing backward compatibility and seamless integration with existing Bitcoin holdings. The approach balances timely deployment with long-term security, offering a path forward that does not necessitate immediate movement of funds to new outputs or addresses.</summary>
+    <published>2026-12-09T00:02:00+00:00</published>
+  </entry>
+</feed>

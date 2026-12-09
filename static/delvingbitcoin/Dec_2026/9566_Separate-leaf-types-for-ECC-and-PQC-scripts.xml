@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>Separate leaf types for ECC and PQC scripts</title>
+  <updated>2026-12-09T12:23:22.734122+00:00</updated>
+  <author>
+    <name>ajtowns</name>
+  </author>
+  <timestamp>2026-12-08 10:09:58.126000+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>Separate leaf types for ECC and PQC scripts</title>
+    <updated>2026-12-09T12:23:22.734156+00:00</updated>
+    <link href="https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288/13" rel="alternate"/>
+    <summary>Determining how opcodes interact with public keys is crucial for maintaining security in cryptographic systems, particularly as quantum computing advances threaten traditional methods. The design currently under consideration uses a prefix byte in the key to dictate whether operations are processed by SHRINCS alone or by a hybrid of SHRINCS and Elliptic Curve Cryptography (ECC). However, this approach does not accommodate schemes where ECC signatures are divided into multiple parts, such as "k/n ECC + 1/n PQ." These schemes remain robust even if an attacker manages to break ECC, since they would still need to solve the post-quantum (PQ) portion, which remains secure. Moreover, these designs prevent subsets of signers from gaining undue advantage in the event of an ECC vulnerability.
+
+A more flexible system could be engineered to enable these advanced schemes. For example, different leaf versions can offer varying levels of security and compatibility. Leaf version E would operate without any post-quantum opcodes and could be globally disabled via a tripwire mechanism. In contrast, leaf version Q would introduce "CHECKSIG" opcodes that support both ECC and PQ, allowing them to be used as needed. While ECC validation would persist after the tripwire triggers, its security should not be relied upon. Scripts that do not require a PQ signature check would still be accepted by consensus but might be restricted at the wallet level or by standardness rules. In practice, wallets should automatically categorize scripts lacking OP_CHECKSIG_PQ as leaf version E to ensure clear distinction.
+
+Further reading and discussions on this topic can be found on [Phyrooo's Twitter](https://x.com/phyrooo/status/2129880042876375105), which explores the nuances and implications of these cryptographic transitions.</summary>
+    <published>2026-12-08T10:09:58.126000+00:00</published>
+  </entry>
+</feed>

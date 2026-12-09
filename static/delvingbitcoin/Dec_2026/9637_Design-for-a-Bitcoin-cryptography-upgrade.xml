@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>Design for a Bitcoin cryptography upgrade</title>
+  <updated>2026-12-09T12:28:18.069331+00:00</updated>
+  <author>
+    <name>hoppsann</name>
+  </author>
+  <timestamp>2026-12-08 19:16:26.969000+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>Design for a Bitcoin cryptography upgrade</title>
+    <updated>2026-12-09T12:28:18.069360+00:00</updated>
+    <link href="https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/52" rel="alternate"/>
+    <summary>Ensuring the long-term security of cryptographic systems often requires accounting for potential vulnerabilities that may only emerge in the future. In the evolving landscape of digital currencies, the integrity of output types and their underlying cryptographic primitives is paramount. If fundamental properties like collision resistance or preimage resistance in SHA-256 were to be compromised, the security of outputs relying solely on this hash function would become entirely untenable. The issue becomes especially acute for Merkle roots embedded in coins, since these roots are fixed at the time of coin creation and serve as the final cryptographic anchor for unspent outputs.
+
+A novel approach proposes enhancing the resilience of Merkle trees by combining two unrelated cryptographic hash families—specifically, SHA-256 and SHA3-256—at every level from leaves to root. This dual-hashing could be implemented by xoring their outputs or concatenating them before sending through another hash function, such as `H(SHA-256(x) || SHA3-256(x))`. This method functions as a hedge: even if one of the hashes is broken, the structure remains secure so long as the other hash family retains its strength. Such a scheme leverages the fact that both SHA-256 and SHA3-256 offer comparable output sizes and are already supported in the ecosystem, with SHA3-256 being used for Tor addresses and SHAKE256 floated for P-521 curves.
+
+The Merkle tree's significance lies in the fact that its root is the sole piece of cryptographic information preserved for coins never spent from an address. Should SHA-256 preimages become feasible to compute, malicious actors could forge valid scripts, indistinguishable from those of legitimate owners, making it impossible to recover ownership via protocol upgrades. By fortifying the root with a combined hash, the secrecy of scripts and keys is better maintained, granting future forks a viable path to rescue affected holdings.
+
+This strategy aligns with broader principles in cryptographic design. Once a particular assumption is cemented into a widely adopted system like Bitcoin, extricating or replacing it becomes exceptionally difficult. Therefore, introducing additional hash diversity imposes minimal overhead—just a few extra hash computations per spend and no increase in data size—while significantly bolstering security against yet-unknown attacks. For more discussion on signature schemes and hash integration choices, see [shrincs-bip 18](https://github.com/SHRINCS/shrincs-bip/issues/18). Employing such a “combined hash” approach represents a prudent, nearly cost-free enhancement over reliance on a single hash family.</summary>
+    <published>2026-12-08T19:16:26.969000+00:00</published>
+  </entry>
+</feed>

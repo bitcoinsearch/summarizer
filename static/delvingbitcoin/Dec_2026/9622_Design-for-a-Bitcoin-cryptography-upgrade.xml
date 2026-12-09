@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>Design for a Bitcoin cryptography upgrade</title>
+  <updated>2026-12-09T12:27:12.761914+00:00</updated>
+  <author>
+    <name>conduition</name>
+  </author>
+  <timestamp>2026-12-08 17:44:49.541000+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>Design for a Bitcoin cryptography upgrade</title>
+    <updated>2026-12-09T12:27:12.761949+00:00</updated>
+    <link href="https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/42" rel="alternate"/>
+    <summary>The current debate over the proposed cryptographic changes in Bitcoin centers on whether to support continued use of secp256k1, the curve originally chosen by Satoshi. There is significant resistance to removing this curve, as it has become deeply embedded in the Bitcoin ecosystem, with existing wallets, hardware, and custodial systems all built around it. Removing secp256k1 risks slowing adoption of new output types, since many users are reluctant to migrate to a different elliptic curve without clear evidence that secp256k1 is compromised. The sentiment within the community underscores the symbolic and practical value of retaining secp256k1 as an option during migration toward post-quantum (PQ) security schemes like SHRINCS.
+
+The issue of whether to add a new elliptic curve—specifically P-521—instead of secp256k1 has provoked considerable discussion. Advocates for including secp256k1 argue that there is no proof of its compromise, while others emphasize the necessity of preparing for a potential future where attacks against 256-bit curves materialize. In this scenario, deploying a secure migration path in advance is critical. However, the proposal's intent is to ensure a secure fallback if secp256k1 is broken. Including secp256k1 in the new output type could undermine the very objective of having a robust migration destination, as any proven vulnerability would immediately render such a path insecure.
+
+A central point of contention is the inclusion of a “tripwire” mechanism designed to disable pure ECC spending paths should vulnerabilities be discovered. This feature acts as a warning and a tool to enforce migration, ensuring users cannot indefinitely rely on ECC-based security in the face of real threats. Critics suggest the tripwire is excessive, arguing that disabling ECC does little to prevent theft and that the ability to write spending scripts already provides sufficient flexibility. Proponents assert that tripwire is necessary for consensus, preventing future softforks from being seen as confiscatory and making it practically feasible to transition away from ECC when needed. The mechanism also serves as a deterrent, signaling that reliance on ECC is ultimately temporary.
+
+Hybrid signature constructions, combining SHRINCS with an elliptic curve, have been debated, particularly regarding the rationale for disallowing secp256k1 in hybrid leaves. If secp256k1 were shown to be vulnerable, its inclusion in a hybrid construction would not provide meaningful additional security. Instead, adopting a larger, well-studied curve like P-521 alongside SHRINCS offers a more appropriate hedge, especially in cases where both classical and quantum attacks are considered. Users who value security can opt into PQ solutions, while those who choose not to upgrade accept the associated risks.
+
+Discussion also touches upon technical design choices, such as why the familiar taproot tweaking structure from [BIP341](https://github.com/bitcoin/bips/blob/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0341.mediawikiconstructing-and-spending-taproot-outputs) is not preserved in the new proposal. While SHRINCS supports certain forms of tweakable hash functions, true rerandomization—a key property of elliptic curve signatures—is not possible with hash-based signature schemes, rendering such abstraction irrelevant in this context.
+
+Security analysis of SHRINCS remains a concern due to its relatively limited independent scrutiny compared to well-established schemes like SPHINCS. Although SHRINCS is constructed from well-understood components, novelty arises from their integration. A formal security proof exists and is available for review ([security proof](https://github.com/SHRINCS/Security-Analysis)), with further work planned to strengthen confidence through proofs in the random oracle model. Skeptics of custom portions, such as the stateful FXMSS element, may prefer sticking to the stateless SLH-DSA variant with minor parameter adjustments.
+
+Questions have arisen about hardware compatibility, notably whether hardware security modules (HSMs) can currently sign using stateless SHRINCS. Since SHRINCS uses parameter sets outside those standardized in FIPS 205, most HSMs would require updates to support these configurations. This means that, despite some vendor implementation reuse, enabling post-quantum HSM signing for Bitcoin transactions is not yet realized and requires further collaboration with hardware vendors.
+
+The decision to base output types and SHRINCS on SHA256 rather than SHA3 is motivated by both performance and practicality. Existing output types already depend on SHA256's security, and a break in SHA256—such as collision or preimage resistance—would compromise the entire system regardless of the signature algorithm. Hardware acceleration for SHA2 family hashes provides substantial speed advantages, reinforcing the choice even though it potentially couples signature and hashing algorithm failures.
+
+Concerns persist regarding the tripwire's implications, mainly the possibility of allowing powerful adversaries or future consensus coalitions to unilaterally disable certain</summary>
+    <published>2026-12-08T17:44:49.541000+00:00</published>
+  </entry>
+</feed>

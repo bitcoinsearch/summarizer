@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>Separate leaf types for ECC and PQC scripts</title>
+  <updated>2026-12-09T12:23:40.350786+00:00</updated>
+  <author>
+    <name>SomberNight</name>
+  </author>
+  <timestamp>2026-12-08 13:03:06.745000+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>Separate leaf types for ECC and PQC scripts</title>
+    <updated>2026-12-09T12:23:40.350813+00:00</updated>
+    <link href="https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288/15" rel="alternate"/>
+    <summary>Hybrid cryptographic schemes that combine elliptic curve cryptography (ECC) and post-quantum (PQ) mechanisms, such as “k/n ECC + 1/n PQ,” offer resilience against a variety of attack vectors. If an adversary manages to compromise ECC, they are still faced with the challenge of overcoming the PQ component, preserving security. Furthermore, such configurations can prevent groups of signers from gaining unauthorized access, even if a vulnerability in ECC is exposed. Despite these advantages, implementing hierarchical deterministic (HD) multisig structures using SHRINCS presents significant obstacles due to the nature of its signature scheme.
+
+A critical limitation encountered with SHRINCS is the apparent inability to perform bip32-like un-hardened derivation. This restriction means that watch-only HD wallets—where a user monitors addresses without possessing private keys—cannot be realized with SHRINCS. Hardened key derivation remains feasible, but this does not address the need for flexible, scalable wallet management found in many practical applications. For single-signature wallets, cold signing workflows remain achievable: users can generate and export batches of addresses offline, import them into an online watch-only environment, and leverage partially signed Bitcoin transactions (PSBTs) to maintain robust security practices. However, the lack of un-hardened derivation imposes operational overhead, requiring periodic regeneration and re-import of address sets.
+
+The challenge intensifies when considering HD multisig wallets, particularly script-based implementations utilizing operations like OP_CHECKMULTISIG or OP_CHECKSIGADD. These scenarios often arise not just in collaborative custody but also in self-custody models where a single individual geographically disperses secret keys to mitigate risks such as home invasions. Shamir’s Secret Sharing is inadequate here, as the goal is to ensure that no single location holds enough information to reconstruct a signing quorum.
+
+To address this, a conceptual construction is proposed leveraging both existing EC-based opcodes and a hypothetical OP_SHRINCS opcode. In a 2-of-3 setup, three seeds are generated on separate machines, each producing a bip32 extended public key (xpub). These xpubs are deterministically combined—such as by hashing their sorted values together with a contextual string—to derive a single HD SHRINCS root secret. The wallet descriptor thus contains both the EC public keys and the SHRINCS root secret. Output scripts can be structured with multiple leaves in a Merkleized script tree: one supporting classical Schnorr signatures, potentially protected by a PQ-tripwire, and another combining Schnorr multisig with a SHRINCS singlesig requirement. This configuration allows watch-only monitoring and ensures that backups at each location include one xpub and the necessary descriptor information.
+
+This split-key approach provides several security properties. Compromise of any single location enables only the SHRINCS check; meeting Schnorr’s criteria still necessitates control over two locations, strengthening resistance against localized threats. Should a powerful adversary, such as a nation-state, obtain a backup and possess the capability to break ECC, only then would the overall security be undermined—an acceptable risk under certain threat models, assuming ECC retains sufficient strength against commercial attacks.
+
+Nevertheless, compatibility issues arise with proposals that envision strict separation between ECC and PQ worlds, especially those that might entirely disable ECC signature verification after a PQ “tripwire” is activated. Adjustments to consensus rules could allow hybrid scripts to function, provided at least one SHRINCS signature accompanies any ECC-based signature in the spending path. Such flexibility would enable the continued use of hybrid multisig constructions, preserving both forward secrecy and operational practicality amidst evolving cryptographic landscapes.</summary>
+    <published>2026-12-08T13:03:06.745000+00:00</published>
+  </entry>
+</feed>

@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>0</id>
+  <title>Evidence-graded settlement: what happens to legacy spends after a demonstrated secp256k1 break</title>
+  <updated>2026-12-09T12:41:34.650535+00:00</updated>
+  <author>
+    <name>Jonathan Bulkeley</name>
+  </author>
+  <timestamp>2026-12-08 14:50:00+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>0</id>
+    <title>Evidence-graded settlement: what happens to legacy spends after a demonstrated secp256k1 break</title>
+    <updated>2026-12-09T12:41:34.650574+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/2a4606e1-9382-4412-a588-8a6ac3ff9a69n@googlegroups.com/T/#u#md89945ba9c889c11256ea4edc8fcf38048a821c3" rel="alternate"/>
+    <summary>A new output-type design on Delving introduces mechanisms to address post-quantum vulnerabilities in Bitcoin, focusing particularly on the security of legacy outputs. The design does not impose changes on coins adhering to existing output types; however, a proposal is outlined for those coins that require adaptation without enforcing a freeze. The core issue addressed is the scenario where, through quantum or classical computation, both an owner and a potential thief could possess the same secp256k1 private key. In such cases, only prior evidence can distinguish rightful ownership, and consensus rules can recognize only evidence created before a certain on-chain trigger event.
+
+The proposal consists of several key stages. First, legacy rules change solely when a cryptographic break is demonstrated on-chain—such as through a canary mechanism or a series of bounties targeting Bitcoin-like cryptographic curves—and never by predetermined dates. Upon this trigger, any legacy spend backed by evidence anchored before the trigger (for example, a pre-signed rescue transaction or a PACT) is settled immediately. If no such evidence exists, the spend is directed into an escrow output utilizing an unused witness version for a defined window period (denoted as W). During this window, presentation of either pre-trigger evidence or a post-trigger commitment with a lower declared bound allows redirection of the funds according to what the evidence specifies. Absent further claims, the spend ultimately settles to the most recent spender after the window closes. Importantly, consensus maintains no additional claim state beyond the UTXO set and block headers, eliminating expiration concerns or sunset clauses.
+
+Significant progress has been made on this initiative, including the development of byte-level rules (revision 8.4.5), a Python prototype functioning on real serialized transactions across multiple output types (P2PKH, P2WPKH, P2WSH, Taproot key path, SIGHASH_ALL), and a Go implementation developed independently from the specification. Both implementations agree across approximately 56,000 mutated transactions, with blocks constructed under these rules validated by an unmodified Bitcoin Core v32.1 node in regtest mode, confirming consensus compatibility. The design process involved extensive AI collaboration: the author contributed the design and Python prototype, while the Go implementation was produced by a separate AI model to ensure independence in verification. Despite these advancements, the work remains unreviewed by humans, prompting the call for community evaluation.
+
+Several aspects remain outstanding or require further development. A Core implementation has yet to be produced, and there is no testing of relay or mining behavior, nor coverage of the PACT class or Taproot script-paths. Human review is also absent. Key open questions include the vulnerability of Lightning and other deadline-dependent contracts during extended window periods unless appropriate commitments are made before the trigger—an issue seen as a deployment blocker. The length of window W, currently suggested at six months, represents a trade-off between owner protection and the risk of censorship against reclaim attempts. Activation poses challenges as well, since rules must lock in while dormant and activate automatically, making post-lock-in corrections highly problematic. Additionally, if an attacker compromises keys before the trigger, they may also fabricate timestamps on evidence, thus the system only safeguards owners who act first in creating valid evidence.
+
+The approach to escrowing contested spends draws on earlier research and proposals in the field. Adam Back, BitMEX Research, and Tadge Dryja's commit/reveal work have all influenced the current model, with proper credit attributed in the supporting repository. Unlike alternative proposals such as PWLR, which employs a fixed sunset date and reallocates unmigrated coins to miners, the present design avoids deadlines and ensures that pre-existing evidence determines the recipient of a legacy spend following a demonstrated cryptographic break.
+
+Documentation, specifications, prototypes, and test vectors can be accessed at [https://github.com/jonathanbulkeley/pq-settlement](https://github.com/jonathanbulkeley/pq-settlement). Further discussions will be available via Delving once a designated thread receives approval.</summary>
+    <published>2026-12-08T14:50:00+00:00</published>
+  </entry>
+</feed>

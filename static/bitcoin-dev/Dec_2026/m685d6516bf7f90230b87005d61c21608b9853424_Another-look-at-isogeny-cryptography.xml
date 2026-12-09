@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>Another look at isogeny cryptography</title>
+  <updated>2026-12-09T12:41:48.485592+00:00</updated>
+  <author>
+    <name>Dustin Ray</name>
+  </author>
+  <timestamp>2026-12-08 15:08:00+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>Another look at isogeny cryptography</title>
+    <updated>2026-12-09T12:41:48.485630+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/CAHPaHkpPG5x7hB-QwJAZ-PEyCUjQWabGWOxK8Dv-0zmu-b+7xg@mail.gmail.com/T/#m685d6516bf7f90230b87005d61c21608b9853424" rel="alternate"/>
+    <summary>Isogeny-based cryptography has emerged as a compelling candidate for post-quantum digital signatures, offering the potential to provide Bitcoin and related custodial services with quantum-resistant tools that mirror many of the functionalities delivered today by secp256k1. Among isogeny schemes, SQIsign stands out in NIST’s signature process for its remarkably compact size—delivering an 83-byte key and a 200-byte signature, with a dimension-4 variant that reduces signatures to 139 bytes at the cost of increased verification time. Another significant scheme, PRISM, introduces a robust approach by hashing messages to large primes and creating signatures that only the private key holder can compute. Building on PRISM, the ECLIPSE implementation achieves strong unforgeability using the same keys as SQIsign, producing 206-byte signatures and demonstrating signing speeds approximately 2.6 times faster than standard SQIsign.
+
+Key and signature size critically affect operational efficiency in custodial settings. Stateless hash-based signatures, while secure, generate very large signatures—approximately 4 KB each—rendering them impractical compared to isogeny-based solutions. Stateful schemes such as XMSS and LMS introduce operational risks for custodians due to their reliance on non-reusable signing states; any accidental key reuse or state rollback could result in catastrophic fund loss.
+
+Isogeny-based schemes have achieved important milestones. Both SQIsign and ECLIPSE now support unhardened and hardened BIP32 derivations, taproot-style commitments (with some limitations), silent payments through key agreement, and the ability to derive child keys from a single root key. However, multisignature capabilities are not yet implemented, and the absence of a NUMS curve prevents adaptor signatures. Notably, ECLIPSE stands apart in providing strong unforgeability, proven within the random oracle model, although it lacks extensive peer review.
+
+Performance remains a key challenge. Verification times for isogeny signatures range from 4 to 10 milliseconds, significantly slower than the 0.05 milliseconds typical for Schnorr signatures. While verification speed has improved—especially for the dimension-4 variant, now almost four times faster than earlier implementations—it must increase further for practical large-scale deployment. Signature aggregation is not yet available, so block-level verification costs remain high, particularly during initial blockchain synchronization.
+
+Advancements over the past half-year include the development of [sqisign-rs](https://github.com/anchorageoss/sqisign-rs), a Rust implementation supporting all major features discussed, including key management and MIKE key exchange compatibility. Efforts to address malleability in SQIsign revealed inherent obstacles, leading to the adoption and enhancement of PRISM into the ECLIPSE variant. Rerandomizable keys enable flexible key derivation and taproot-style tweaks, while [MIKE](https://github.com/tensor-MIKE/mike_rs) introduces Diffie-Hellman-like key exchange on isogeny keys, enabling silent payment protocols with scan steps taking about 15 milliseconds. Collaborations and independent research have led to optimizations that substantially accelerate verification for compressed signatures.
+
+The ecosystem continues to expand, exemplified by privacy-focused projects like [ANNULAR](https://eprint.iacr.org/2026/2596), which constructs Zcash-style shielded pools entirely with post-quantum primitives. These include ECLIPSE for signature authorization, MIKE for note encryption, and STARKs for zero-knowledge proofs. ANNULAR demonstrates transaction sizes comparable to Sapling, efficient batching with scalable proof verification, and formal verification of transaction circuits.
+
+Despite these advances, several open issues remain. Verification speed is still insufficient for deployment at scale, and the underlying security assumptions require further scrutiny and maturation. Multisig operations exist only as theoretical sketches, and no thorough analysis has been conducted on scenarios where a single key is used for both signing and key exchange—particularly relevant since MIKE’s parameter sets are still evolving. The codebase is unaudited and not constant-time throughout, reflecting its status as ongoing research rather than production-ready software.
+
+Signature compression techniques continue to reduce overhead, with recent pairing-based approaches shrinking standard SQIsign signatures from 200 to 174 bytes at the expense of increased verification time, as detailed in the [compressed signature branch](https://github.com/anchorageoss/sqisign-rs/tree/fix/compressed-nbt).
+
+In summary, isogeny-based cryptography has advanced from theoretical promise toward practical application, now capable of supporting most operations expected of modern key management systems—including signing, child key derivation, tweak commitments, silent payments, and shared secret agreements—all from a single compact key. Multisignature support and performance optimization are the primary frontiers. Continued development, rigorous peer-review, and broader cryptanalytic efforts are essential before these schemes can be considered viable replacements for established elliptic curve primitives in high-stakes environments such as Bitcoin</summary>
+    <published>2026-12-08T15:08:00+00:00</published>
+  </entry>
+</feed>

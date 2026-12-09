@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>Design for a Bitcoin cryptography upgrade</title>
+  <updated>2026-12-09T12:29:36.581488+00:00</updated>
+  <author>
+    <name>onedigitmoney</name>
+  </author>
+  <timestamp>2026-12-09 03:00:27.718000+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>Design for a Bitcoin cryptography upgrade</title>
+    <updated>2026-12-09T12:29:36.581520+00:00</updated>
+    <link href="https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/64" rel="alternate"/>
+    <summary>Mnemonic restoration for wallets implementing the SHRINCS spending path introduces complexities not present in traditional backup and restore processes. The process of generating a SHRINCS leaf requires both a 48-byte seed and specific tree structure parameters, such as shape and depth, which are encapsulated in a two-byte field known as sf_structure. While the serialized secret key includes this structure information for import scenarios, standard mnemonic-based wallet backups do not inherently capture these parameters. Furthermore, hypertree pruning adds another layer of dependency: restoring a pruned key requires reproducing the exact same pruning strategy, yet the details of this strategy are not included in the serialized secret key data. The layout of the script tree, also determined by the wallet during creation, further influences address derivation. As a result, a mnemonic alone is insufficient to regenerate an address unless all associated structural choices are precisely replicated. This can lead to situations where restored wallets display zero balances due to mismatched parameters or, more insidiously, instances where coins appear accessible through a P-521 leaf but become unspendable if ECC leaves are later disabled. Such vulnerabilities highlight the necessity for a standardized BIP that prescribes deterministic derivation from the wallet seed, mandates explicit recording of structure and pruning decisions, and obligates signers to verify regenerated public keys against those embedded in transaction leaves.
+
+Verification of the fallback SHRINCS spending path prior to it becoming essential presents another challenge. Since addresses are hashes of their underlying Merkle trees, there is no direct way to observe whether a SHRINCS leaf exists within a given tree, nor to determine if the owner’s signer has access to it. Only actual signatures prove the ability to spend via the fallback. Wallets that default to spending through the primary P-521 path never generate such evidence. This means that owners could remain unaware of broken or missing fallback paths until after ECC leaves are disabled—at which point remediation is impossible. Practical measures to mitigate this risk include implementing signer self-tests at the time of address generation: regenerating the SHRINCS key, reconstructing the Merkle root from all leaves, and performing off-chain signature validation. Additionally, making a small on-chain spend through the SHRINCS leaf during wallet onboarding and after any restoration would not only confirm fallback functionality for individual users but would also provide aggregate data about the prevalence of functional fallbacks across the user base, offering valuable insight ahead of any future decision to disable ECC leaves.
+
+The issue of static versus per-address SHRINCS keys for backup further complicates watch-only wallet scenarios and counter reuse defenses. Security guidance typically recommends unique keys per address to reduce replay attack surfaces, but SHRINCS lacks xpub-style public key derivation, preventing watch-only wallets from independently generating new keys. This limitation incentivizes use of a single static fallback key, which undermines the security benefit of fresh keys for each address. The hybrid design using P-521 as a parallel path offers some mitigation while ECC leaves remain active, but once they are disabled, all transactions must rely solely on the SHRINCS path. In this post-ECC world, the stateful path becomes significantly more efficient, the hybrid mechanism loses its protective role, and static-key wallets are left without meaningful counter reuse protection. Clarification is needed regarding whether static fallback keys should only be used for stateless emergency recovery, or whether best practice will shift toward periodic export of batches of per-address SHRINCS keys to watch-only software to maintain security and usability standards.
+
+These considerations underscore the importance of rigorous hazard analysis and proactive implementation standards for wallets adopting novel cryptographic spending paths. Comprehensive solutions must ensure robust mnemonic restoration, verifiable fallback readiness, and secure key management practices, especially as the ecosystem anticipates potential transitions away from current ECC-based mechanisms.</summary>
+    <published>2026-12-09T03:00:27.718000+00:00</published>
+  </entry>
+</feed>

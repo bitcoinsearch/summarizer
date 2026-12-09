@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>Design for a Bitcoin cryptography upgrade</title>
+  <updated>2026-12-09T12:26:33.198118+00:00</updated>
+  <author>
+    <name>reardencode</name>
+  </author>
+  <timestamp>2026-12-08 15:43:40.095000+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>Design for a Bitcoin cryptography upgrade</title>
+    <updated>2026-12-09T12:26:33.198151+00:00</updated>
+    <link href="https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/37" rel="alternate"/>
+    <summary>Concerns have been raised about the proposed mechanism's potential impact on user adoption and long-term viability within the Bitcoin ecosystem. The Tripwire mechanism, which allows for the permanent disabling of certain spending paths, poses significant risks. It could enable well-resourced attackers or future coalitions to enforce unnecessary costs on smaller holders by disabling outputs that might still be viable for them. This imposition of external control increases the uncertainty and cost associated with migrating to the new output type, discouraging users from making the transition due to fears of sudden and unpredictable changes in weight-cost.
+
+The choice of using the P521 NIST curve as a transitional elliptic curve cryptography (ECC) path is also problematic. P521 is less efficient for software computation and does not leverage the established optimizations and familiarity present in Bitcoin’s existing Koblitz curve (secp256k1). Even when intended as a temporary measure, there is a historical tendency for such cryptographic decisions to become entrenched as permanent fixtures. Therefore, careful consideration must be given to the likely longevity of any new curve introduced. Adopting a Koblitz curve of 512 or 384 bits would offer substantial benefits, including preservation of the GLV endomorphism and special-prime arithmetic, both of which are already highly optimized within the current system. This results in far lower performance and implementation overhead compared to transitioning to a general-prime NIST curve. Alternatives such as 504-bit or 376-bit Koblitz curves should also be evaluated, particularly if field elements and scalars need to align cleanly with specific byte sizes and flag structures.
+
+Introducing mechanisms for users to maintain autonomy in the face of future disabling is essential. If it becomes necessary to retain some form of discretionary disablement, participants must have the option to opt out at the key or leaf level. Implementing a flags byte or an equivalent feature that allows for marking keys as “do not disable” would preserve individual choice and mitigate the risk of blanket, mandatory disablement.
+
+The complete removal of secp256k1 from the new output type introduces substantial barriers to migration. There is currently no concrete evidence indicating that secp256k1's security has been compromised for practical bitcoin UTXO sizes. Given the wide adoption of this curve across existing wallets, hardware, and custodial systems, mandating an immediate shift to a new curve alongside a new hash-based signature scheme would dramatically increase the coordination complexity. Allowing for an opt-in secp256k1 leaf would facilitate gradual, manageable migration while still providing the benefits of a SHRINCS backup.
+
+Additionally, the proposal could benefit from considering whether SHRINCS and the new curve should be included as optional opcodes or key types within the current [tapscript 0xc0](https://github.com/bitcoin/bips/blob/master/bip-0342.mediawiki). Decoupling the migration of signing infrastructure from the migration of output scripts holds the potential to significantly accelerate user adoption and reduce migration times for those who are ready to make the transition incrementally.</summary>
+    <published>2026-12-08T15:43:40.095000+00:00</published>
+  </entry>
+</feed>

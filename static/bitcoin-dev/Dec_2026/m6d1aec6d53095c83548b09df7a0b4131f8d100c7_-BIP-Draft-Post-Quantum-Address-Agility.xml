@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>0</id>
+  <title>[BIP Draft] Post-Quantum Address Agility</title>
+  <updated>2026-12-09T12:41:22.339150+00:00</updated>
+  <author>
+    <name>Suriyaa Sundararuban</name>
+  </author>
+  <timestamp>2026-12-08 10:49:00+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>0</id>
+    <title>[BIP Draft] Post-Quantum Address Agility</title>
+    <updated>2026-12-09T12:41:22.339189+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/8c97c23a-1e06-4dcb-9545-109bf3d07a32n@googlegroups.com/T/#u#m6d1aec6d53095c83548b09df7a0b4131f8d100c7" rel="alternate"/>
+    <summary>A draft proposal has been introduced to guide Bitcoin wallets through the transition to post-quantum (PQ) signatures, focusing exclusively on wallet-side practices without altering any consensus rules. This document complements recent statements and discussions regarding cryptographic upgrades for Bitcoin, particularly those outlined in the joint statement of December 3 and the design posted on Delving Bitcoin on December 7 ([topic 3338](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338)), with the latter taking precedence where overlaps occur. The full draft is accessible [here](https://github.com/suriyaa/bips/blob/master/bip-pq-address-agility.mediawiki).
+
+The proposal systematically addresses nine key risks associated with adopting PQ signatures, presenting mitigations that detail changes in output types or wallet behaviors, indicating the necessity of soft forks, quantifying costs in terms of bytes and verification time, and specifying remaining uncertainties. It also introduces a conceptual registry, suggesting one address type per PQ signature family, intended solely as a basis for discussion rather than an immediate standard. Additionally, the document outlines operational rules for wallets: coins should be distributed across different cryptographic assumptions using AND-composed hybrids, while state management aligns with SHRINCS-style signing methods. Consideration is given to migration logistics, estimating approximately 76 days to migrate all UTXOs at full block capacity, or about a year if only a quarter of block space is allocated to migration. Advisory thresholds are included to alert stakeholders when critical break-even points are reached.
+
+Central to the proposal is the assertion that wallets must avoid reliance on a single cryptographic assumption and retain the flexibility to discontinue algorithms should vulnerabilities emerge in the future. This is achieved by assigning distinct address types—each mapped to a specific witness version—to individual PQ signature families. For example, SHRINCS corresponds to version 3 (`bc1r`), SLH-DSA to version 4 (`bc1y`), ML-DSA to version 5 (`bc19`), and FN-DSA to version 6 (`bc1x`). While the registry itself does not reserve witness versions, allocation remains subject to output-type BIPs.
+
+This design offers several advantages. If a particular signature family becomes compromised, it can be phased out at the address level, allowing wallets, exchanges, and explorers to easily block transactions involving its prefix, without affecting other families. Introduction of new cryptographic assumptions—such as lattice-based schemes—can be isolated, enabling users to opt for these innovations without imposing additional risk on others. Transaction payers gain transparency into the underlying cryptographic assumptions associated with their payments. Furthermore, outputs tied to a single algorithm are more efficient, eliminating the need for script trees and saving approximately 10 virtual bytes per input.
+
+Nevertheless, this approach incurs certain trade-offs. The chosen cryptographic family is exposed prior to spending, potentially increasing fingerprinting risks and fragmenting the anonymity set. Allocation of four out of the fourteen remaining witness versions restricts the range of schemes that can be accommodated. Individual outputs lack fallback pathways, necessitating diversification across multiple outputs. Each address type could require its own soft fork, and the method diverges from alternatives—such as the shared Merkle-root type proposed in the December 7 design or Pieter’s separate-leaf-types approach—which encapsulate algorithms within a single output type. These strategies are not mutually exclusive; per-family types may coexist alongside shared-output models like P2MR.
+
+Several questions arise from this framework. The feasibility of implementing one address type per cryptographic family needs thorough evaluation, particularly weighing the identified costs against potential benefits and considering whether additional, unrecognized expenses exist. Alternatives—such as reserving unique types solely for novel or high-risk assumptions while maintaining a shared type for established families—merit exploration. Wallet holders might also require guidance on asset diversification: specifically, whether to allocate a portion of holdings to hash-based types and distribute the remainder across at least two PQ families. Lastly, the suitability of the proposed stateful-signing defaults—including stateless fallback after restoration, limiting device usage to one per leaf, and prohibiting re-signing on Replace-By-Fee (RBF) events—should be scrutinized as practical standards.</summary>
+    <published>2026-12-08T10:49:00+00:00</published>
+  </entry>
+</feed>

@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>2</id>
+  <title>Combined summary - Another look at isogeny cryptography</title>
+  <updated>2026-12-09T12:42:12.536605+00:00</updated>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <thread>
+    <message id="msg_1" depth="0" position="0" anchor="m685d6516bf7f90230b87005d61c21608b9853424">
+      <author>Dustin Ray</author>
+      <timestamp>2026-12-08 15:08:00+00:00</timestamp>
+    </message>
+    <message id="msg_2" depth="1" position="1" reply_to="Dustin Ray" parent_id="mailing-list-2026-12-m685d6516bf7f90230b87005d61c21608b9853424" anchor="m32973959771579de940d990d404bca558bb614e0">
+      <author>Alex</author>
+      <timestamp>2026-12-08 23:25:00+00:00</timestamp>
+    </message>
+  </thread>
+  <link href="bitcoin-dev/Dec_2026/m685d6516bf7f90230b87005d61c21608b9853424_Another-look-at-isogeny-cryptography.xml" rel="alternate"/>
+  <link href="bitcoin-dev/Dec_2026/m32973959771579de940d990d404bca558bb614e0_Another-look-at-isogeny-cryptography.xml" rel="alternate"/>
+  <entry>
+    <id>2</id>
+    <title>Combined summary - Another look at isogeny cryptography</title>
+    <updated>2026-12-09T12:42:12.536830+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/CAHPaHkpPG5x7hB-QwJAZ-PEyCUjQWabGWOxK8Dv-0zmu-b+7xg@mail.gmail.com/T/#m32973959771579de940d990d404bca558bb614e0" rel="alternate"/>
+    <published>2026-12-08 15:08:00+00:00</published>
+    <summary>Recent developments in isogeny-based cryptography have focused on achieving practical post-quantum digital signature schemes suitable for Bitcoin and similar systems. Key requirements include compact key and signature sizes, rerandomizable keys to support hierarchical deterministic structures like BIP32 and Taproot-style tweaks, integrated key exchange for functionalities such as silent payments, strong unforgeability, multisignature capabilities, and efficient verification.
+SQIsign emerges as the leading isogeny-based candidate within the NIST signature standardization process, offering the smallest combined key and signature size among all candidates, with 83-byte keys and 200-byte signatures in its standard form. A variant operating in a higher dimension reduces the signature size further to 139 bytes, albeit at the cost of slower verification. However, a significant drawback of SQIsign is signature malleability, which complicates its application in blockchain environments where robust non-malleability is critical.
+To address this, PRISM—a related scheme—utilizes a message hash mapped to a large prime, resulting in a unique signature tied to each message and public key. The ECLIPSE implementation, based on PRISM and SQIsign parameters, achieves strong unforgeability and maintains small key and signature sizes (83 + 206 bytes). Both SQIsign and ECLIPSE support essential features such as BIP32-style key derivation (both unhardened and hardened), Taproot-style commitments (with the caveat of no NUMS curve to disable the key path), silent payments, and key agreement using the same key material. Multisig remains theoretical, with only design sketches and no code to date.
+Operational considerations are particularly challenging for custodians. Stateless hash-based signatures, though straightforward, result in very large signatures, while stateful schemes like XMSS and LMS present significant risks due to key state management complications—any inadvertent signing from the same state can leak the private key, turning system rollbacks or replication into potential fund losses. Workarounds exist but introduce operational fragility by effectively requiring distributed counters.
+The development timeline highlights substantial progress. The sqisign-rs implementation in Rust provided a foundation for experimentation. Initial attempts to resolve SQIsign’s malleability via canonical encoding were unsuccessful, prompting a shift to PRISM and the creation of ECLIPSE, which foregoes free parameters in the signature, thereby eliminating malleability. Rerandomizable keys inspired by PRISM-RK facilitate hierarchical derivation and script commitments. The MIKE protocol introduces Diffie-Hellman style key exchange using isogenies, enabling shared secret generation and silent payments directly from the signing keys. Performance optimizations have significantly reduced signature verification times for the dimension-4 SQIsign variant, narrowing the gap with more established algorithms.
+Despite these advances, several open challenges persist. Signature verification remains much slower than Schnorr (milliseconds versus fractions of a millisecond), posing scalability concerns for block validation and initial blockchain synchronization. Multi-signature protocols have not yet been implemented, and adaptor signatures remain out of reach due to the absence of a NUMS curve. Security assumptions underlying these constructions are relatively new and require further analysis and peer review. Furthermore, no thorough audits or constant-time implementations currently exist, which precludes production adoption.
+Parallel research efforts, such as the [ANNULAR](https://eprint.iacr.org/2026/2596) project, demonstrate the composability of these primitives. ANNULAR is a privacy-focused Zcash-style shielded pool built entirely on post-quantum cryptographic components, leveraging ECLIPSE for transaction authorization and MIKE-derived keys for note encryption, with succinct STARK proofs for transaction validity. Transaction sizes are comparable to existing Sapling deployments, and batch proof efficiency is promising.
+Signature compression techniques continue to advance, with pairing-based tricks reducing SQIsign signature sizes by approximately 13% at the expense of increased verification time. These refinements indicate ongoing optimization in both performance and bandwidth utilization.
+Alternative approaches for mitigating the drawbacks of stateful hash-based schemes, such as converting SHRINCS into a variant of SLH-DSA by zeroing specific fields, show that it is possible to render statefulness moot under controlled parameters, providing safer alternatives for custodial use.
+Collectively, these innovations mark significant strides toward a post-quantum primitive capable of fulfilling all current functions of secp256k1—signing, key derivation, tweaking, silent payments, and eventually multi-signature operations—from a single compact key. While most items on the functional checklist are now practically realized in code, verification speed and maturity of security assumptions remain barriers to immediate deployment. Continued research, performance improvements, and scrutiny are necessary before such schemes become viable replacements in real-world systems. For further details and references, see the original sources: [Isogenies Intro](https://conduition.io/cryptography/isogenies-intro/), [Hash-Based Proposal](https://groups</summary>
+  </entry>
+</feed>
