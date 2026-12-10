@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>[RFC] Is a native SHRINCS single-key output worth a separate witness version?</title>
+  <updated>2026-12-10T15:20:19.056471+00:00</updated>
+  <author>
+    <name>publius0zero</name>
+  </author>
+  <timestamp>2026-12-09 09:29:00+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>[RFC] Is a native SHRINCS single-key output worth a separate witness version?</title>
+    <updated>2026-12-10T15:20:19.056507+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/160f1e15-8499-4d51-9dba-b06382263569n@googlegroups.com/T/#m95919350fc9e382ec6bf18232b7a4e56984c21f9" rel="alternate"/>
+    <summary>Agreement has been reached regarding the use of P2MR and related opcodes. A detailed comparison was performed between the SHRINCS single-key approach and a native 601-byte sketch, structured as (1 + 1 + 48 + 3 + 548). For a single-leaf P2MR spend that utilizes a 48-byte public key followed by OP_CHECKSHRINCS and a 1-byte control block, the total witness size amounts to 605 bytes, calculated as (1 + 3 + 548 + 1 + 50 + 1 + 1). This results in an increase of only 4 bytes, or 1 virtual byte, over the baseline. More generally, the overhead for this construction is given as 4 plus 32m witness bytes, where m can be at most 7, provided the opcode allows stack elements to exceed the current 520-byte limit.
+
+It is argued that introducing a new witness version may not be warranted for such a minimal gain of 1 virtual byte. An analysis of regtest data notes that, compared to the 444 weight-unit (WU) P2TR baseline—which includes 378 WU for non-witness components plus marker and flag—the actual witness framing for various scenarios is notably higher than expected. Specifically, witness values of 1986, 4156, and 8307 WU leave 45, 46, and 41 WU respectively for witness framing, as opposed to the anticipated 13, 13, and 9 WU for a 1-byte control block. This discrepancy suggests the use of a 33-byte control block (where m = 1) is occurring rather than a 1-byte control block (where m = 0), highlighting an area for further optimization or clarification in implementation.</summary>
+    <published>2026-12-09T09:29:00+00:00</published>
+  </entry>
+</feed>

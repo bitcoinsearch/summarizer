@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>Re: Hash-Based Signatures for Bitcoin's Post-Quantum Future</title>
+  <updated>2026-12-10T15:14:48.281040+00:00</updated>
+  <author>
+    <name>Erik Aronesty</name>
+  </author>
+  <timestamp>2025-12-18 18:45:00+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>Re: Hash-Based Signatures for Bitcoin's Post-Quantum Future</title>
+    <updated>2026-12-10T15:14:48.281074+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/CAFxqBb2=zOdhKTwi8-6rNFL_kGZQcP0s+6LiuE6NO4WStDnYoQ@mail.gmail.com/T/#u#md6955b3925a34b78f7c364801a04efc2b2693705" rel="alternate"/>
+    <summary>Recent discussions and proposals in the Bitcoin development community have focused on strengthening Bitcoin's resilience against quantum computing threats. A notable approach involves introducing two straightforward opcodes that enhance quantum resistance without relying on complex or resource-intensive hash-based signature schemes. The mechanism leverages time-asymmetry by committing to a secret in one block and revealing it in a subsequent block, circumventing the need for full digital signatures. This is achieved through anchor-gated, template-bound spending enabled by OP_CTV (BIP119), which allows commitments to specific spending templates, combined with a new opcode for validating on-chain anchors.
+
+The proposed opcodes include OP_CTV, designed for committing to spending templates—a feature that has already undergone significant testing—and OP_CHECKTXIDDEPTHVERIFY, which verifies the existence of a transaction at a specified blockchain depth and checks for an OP_RETURN output containing a particular value. These enhancements are neither computationally intensive nor expensive to implement, and they provide critical spending restrictions while remaining significantly simpler than most quantum signature schemes. Additional details and technical discussions related to this proposal can be found in the [gist by earonesty](https://gist.github.com/earonesty/ea086aa995be1a860af093f93bd45bf2).
+
+Parallel to these opcode proposals, a comprehensive analysis has been conducted on post-quantum cryptographic options for Bitcoin, emphasizing hash-based signature schemes such as SPHINCS+. Hash-based signatures are advantageous because they depend solely on the security of hash functions, like SHA-256, which Bitcoin already uses. Their conceptual simplicity and robust cryptanalysis during the NIST post-quantum standardization process further reinforce their suitability. A key consideration is the relatively large size of standard SPHINCS+ signatures—approximately 8KB. However, by applying optimizations such as WOTS+C, FORS+C, and PORS+FP, and by reducing the allowable number of signatures, it is possible to significantly compress signature sizes. For example, limiting usage to 2^40 signatures per key reduces the signature size to 4036 bytes, while 2^30 and 2^20 signatures bring the sizes down to 3440 bytes and 3128 bytes respectively, maintaining practical signing times.
+
+It is also important to keep the aggregate size of public keys and signatures small for efficient blockchain validation. Hash-based schemes excel here, offering compact public keys of about 256 bits. The combined size of public keys and signatures in optimized SPHINCS+ implementations compares favorably with alternatives, such as ML-DSA, whose minimum size is 3732 bytes. Verification costs per byte remain similar to those of current Schnorr signatures, mitigating concerns about increased validation overhead for the network.
+
+Security considerations suggest that achieving NIST Level 1 (128-bit security) is sufficient, as quantum attacks require significant resources—roughly 2^78 Toffoli-depth operations—making them impractical in the near-term. A fundamental design decision is whether to rely solely on stateless schemes, which do not require the secret key to be updated after each use, or to consider stateful schemes, which offer performance benefits but introduce additional complexity in key management. In examining compatibility with Hierarchical Deterministic Wallets, public child key derivation appears inefficient, whereas hardened derivation fits naturally within hash-based frameworks.
+
+Multi-signature and threshold-signature adaptations using hash-based schemes either yield minimal advantages over individual signatures or necessitate a trusted dealer, restricting broader applicability. Community input is sought regarding performance requirements across diverse hardware platforms, the potential for standardizing multiple schemes with varying signature limits, and the value of supporting both stateful and stateless schemes. Comprehensive technical details, including parameter selection, security assessments, and implementation scripts, are available in the [technical report](https://eprint.iacr.org/2025/2203.pdf) and its supporting [GitHub repository](https://github.com/BlockstreamResearch/SPHINCS-Parameters).</summary>
+    <published>2025-12-18T18:45:00+00:00</published>
+  </entry>
+</feed>

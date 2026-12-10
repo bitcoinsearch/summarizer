@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>[BIP Draft] Proof-of-Work Restricted Legacy Redemption (PWLR)</title>
+  <updated>2026-12-10T15:22:26.511537+00:00</updated>
+  <author>
+    <name>Doug Ellsley</name>
+  </author>
+  <timestamp>2026-12-07 19:44:00+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>[BIP Draft] Proof-of-Work Restricted Legacy Redemption (PWLR)</title>
+    <updated>2026-12-10T15:22:26.511575+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/8AD39F44-7CA6-464F-8173-45A7EC534E38@sunval.com/T/#m9c2de722363ec5e68cb3331ba9eba6239b9c4902" rel="alternate"/>
+    <summary>A correction has been made regarding the interaction between PWLR and BIP 361, specifically about how Phase B is handled. Initially, it was suggested that PWLR would replace Phase B, but with the current specification of BIP 361, Phase B functions as the rescue path. Removing this path would eliminate an important function that PWLR is intended to preserve. As a result, PWLR now maintains the existing rescue mechanism while its redemption feature applies exclusively to P2PK outputs, which, according to BIP 361, lack a recognized rescue path. Other output types continue to be governed by the rules of the sunset mechanism. For coins under its coverage, PWLR’s effect is limited to redirecting the frozen value of P2PK outputs without exceeding the limitations imposed by a freeze.
+
+Regarding deployment, it is clarified that PWLR cannot be implemented as a standalone soft fork because its rule changes are more permissive relative to BIP 361. Therefore, PWLR must be activated within the broader consensus rules that establish the sunset, rather than being introduced subsequently.
+
+The proposal has shifted from sending the entire block reward to a single payee, as initially drafted, to instituting a transparent and fixed public split. Under the new model, a finder can claim up to a quarter of the redeemed amount, while at least three-quarters is allocated to an on-chain reserve output. Each block then releases exactly 1/2,016 of the reserve as a miner fee, enforcing a regular payout schedule. This adjustment standardizes redemptions and allows them to be relayed and included by any mining pool, enabling fair competition among finders for a single slot per block based on transaction fees. Consequently, miner revenue distribution aligns more closely with hash rate rather than private agreements.
+
+Key elements remain unchanged, such as the maximum cap of 1 BTC per block, halving for every subsequent redemption of an additional 1,000,000 BTC. The draft also highlights certain edge cases: the reserve address is accessible to all prior to the sunset, nodes require tracking of reserve outputs, and chain reorganizations occurring at cap-halving thresholds may yield up to approximately 0.124 BTC in extra gains. Additionally, miners copying published redemption transactions benefit only through associated fees. A reference implementation, complete with 83 test vectors and a model for projecting finder income under varying key-derivation costs, is available in [bip-pwlr/finder_model.py](https://github.com/dlite-hub/bips/blob/pwlr/bip-pwlr.md).
+
+Feedback is particularly sought on whether a quarter share provides sufficient incentive to attract finders while ensuring the majority of funds contribute to network security, whether other output types lacking a rescue path should be addressed, and if the reserve mechanism represents the most straightforward approach to distributing value among miners.</summary>
+    <published>2026-12-07T19:44:00+00:00</published>
+  </entry>
+</feed>

@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>[Proposal] P2MR ML-DSA-65 Transaction Authorization</title>
+  <updated>2026-12-10T15:18:21.289115+00:00</updated>
+  <author>
+    <name>Louise Bishop</name>
+  </author>
+  <timestamp>2026-12-07 11:20:00+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>[Proposal] P2MR ML-DSA-65 Transaction Authorization</title>
+    <updated>2026-12-10T15:18:21.289154+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/SI2PPF4B0DC057D660CDCDEAC0320328265AF4B2@SI2PPF4B0DC057D.apcprd04.prod.outlook.com/T/#mbfe431c2a8f7ab466a2134101858bce5e241d2ed" rel="alternate"/>
+    <summary>The implementation of multi-leaf digital signature algorithms within Bitcoin transaction scripts raises several architectural and operational considerations. Integrating a new signature scheme as a leaf, rather than dedicating a scarce witness version, offers greater flexibility. This approach allows multiple signature schemes, such as ML-DSA and SLH-DSA, to coexist within a single tree structure, enabling users and wallets to select the optimal scheme for each transaction. Reserving witness versions for broader protocol changes preserves future adaptability and avoids restricting Bitcoin’s cryptographic agility.
+
+From a security perspective, the digest size used in Bitcoin’s sighash mechanism remains a topic of discussion. Currently, signatures operate over 256-bit SHA-256 digests, yielding a collision resistance of 128 bits, which is consistent with existing network standards. The need for larger digests in newer signature schemes like ML-DSA-65 should be justified based on specific threat models that differ from those already accepted in Bitcoin. Additionally, enforcing an ALL-only sighash mode restricts certain transaction management strategies, particularly those involving fee adjustments after initial signing. Pre-signed transactions, often used in inheritance or recovery scenarios and sometimes held for extended periods, could become immovable if fee rates change and Child Pays For Parent (CPFP) mechanisms are unavailable. Consideration should be given to documenting this limitation or introducing modes like SINGLE|ANYONECANPAY to restore flexibility in future specifications.
+
+Verification efficiency is another critical factor, especially when calculating transaction digests. If each input’s transcript includes all inputs and outputs and requires full hashing per input, verification costs scale quadratically with transaction complexity. Previous improvements, such as BIP 143 and BIP 341, mitigated this by precomputing reusable components like hashes of previous outputs, amounts, sequences, and outputs, reducing redundant computation. Adopting similar structural optimizations could obviate the need for strict per-block data caps, such as the current 16 MiB limit, thereby enhancing scalability.
+
+Inheritance and recovery protocols demand careful design of recovery paths. Key requirements include implementing a time delay through relative timelocks so that recovery keys—held by heirs or delegates—are only usable after a defined period, providing the owner an opportunity to intervene. Mechanisms must exist for the original owner to cancel or refresh these recovery paths, typically by spending from the output before the timelock expires, thus restarting the countdown. When a recovery is intended for a specific beneficiary, binding the destination address is necessary. However, the relatively large size of ML-DSA-65 signatures and public keys results in substantial witness data for each refresh operation—potentially around 5.3 KB per refresh or roughly 1,300 vbytes. While manageable for infrequent actions, this becomes burdensome for scenarios requiring frequent updates, such as tight dead-man’s switches.
+
+Further resources expand on post-quantum succession strategies for non-migratable outputs, including practical cases and draft standards, which can be explored at [this GitHub draft](https://github.com/strangerschool/bips/blob/bip-pq-succession/bip-pq-succession.md). An ongoing discussion on these topics is available at [Delving Bitcoin](https://delvingbitcoin.org/t/post-quantum-succession-for-outputs-that-cannot-migrate-heirs-delegates-and-the-bip-361-cutoff/3261), offering deeper insights into the challenges and solutions being developed for robust Bitcoin inheritance and delegation mechanisms in a post-quantum world.</summary>
+    <published>2026-12-07T11:20:00+00:00</published>
+  </entry>
+</feed>

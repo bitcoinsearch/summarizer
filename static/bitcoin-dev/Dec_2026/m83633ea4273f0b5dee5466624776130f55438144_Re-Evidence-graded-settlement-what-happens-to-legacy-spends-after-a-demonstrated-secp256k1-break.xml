@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>0</id>
+  <title>Re: Evidence-graded settlement: what happens to legacy spends after a demonstrated secp256k1 break</title>
+  <updated>2026-12-10T15:24:37.569058+00:00</updated>
+  <author>
+    <name>Jonathan Bulkeley</name>
+  </author>
+  <timestamp>2026-12-08 16:44:00+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>0</id>
+    <title>Re: Evidence-graded settlement: what happens to legacy spends after a demonstrated secp256k1 break</title>
+    <updated>2026-12-10T15:24:37.569095+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/CACSikPVvcYQ0wRJYzqHj6vTg=J471LriL-ZVrv-vxWiFyi3BqQ@mail.gmail.com/T/#u#m83633ea4273f0b5dee5466624776130f55438144" rel="alternate"/>
+    <summary>A critical flaw has been identified in the escrow settlement protocol as outlined in revision 8.4.5. The issue arises from the mechanism by which a challenge, supported by a post-trigger commitment (E3), results in immediate settlement. This process inadvertently enables an attacker to exploit the system by deriving a key and anchoring a commitment, then waiting for a specified number of blocks (k). Subsequently, the attacker can spend the coin without presenting evidence and initiate a challenge against their own escrow in the following block. Under these circumstances, the coins are awarded to the attacker, and any prior evidence available to the legitimate owner becomes ineffective for reclamation.
+
+Testing of the prototype revealed that this vulnerability persists across three scenarios, including cases involving pre-signed rescue operations. Both independent implementations operate according to the formal specification, confirming that the problem lies within the defined rules rather than the software itself. Notably, existing test cases did not account for scenarios in which an attacker challenges their own escrow, allowing this loophole to go undetected.
+
+To address this security gap, a modification is proposed: when an E3 challenge occurs, the disputed funds should be transferred into a new escrow. This new escrow will adopt the challenger’s declared lower bound and retain the original escrow’s settlement height. This structure permits further challenges from participants with lower bounds until the original settlement height is reached, ensuring that the total delay does not exceed the predefined window W. Challenges based on pre-trigger evidence (E1 and E2) will continue to result in final settlement without alteration.
+
+The forthcoming changes constitute revision 8.5, which will include additional test vectors and a comprehensive re-evaluation using independent implementations. In the interim, users and reviewers are advised to interpret the escrow-window guarantees detailed in the repository under the corrected rules, rather than those specified in version 8.4.5. More details and ongoing updates can be found in the relevant development repositories and discussion forums.</summary>
+    <published>2026-12-08T16:44:00+00:00</published>
+  </entry>
+</feed>

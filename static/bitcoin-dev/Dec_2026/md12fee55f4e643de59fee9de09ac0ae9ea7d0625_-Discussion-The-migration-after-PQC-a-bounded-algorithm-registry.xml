@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>0</id>
+  <title>[Discussion] The migration after PQC: a bounded algorithm registry</title>
+  <updated>2026-12-10T15:23:51.533002+00:00</updated>
+  <author>
+    <name>Jason Wang</name>
+  </author>
+  <timestamp>2026-12-07 17:30:00+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>0</id>
+    <title>[Discussion] The migration after PQC: a bounded algorithm registry</title>
+    <updated>2026-12-10T15:23:51.533030+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/CAGsW_23MVOEqiW56kTRD7-WVH=0Uhr9J9s22gwL_xUrPUQWKOA@mail.gmail.com/T/#u#md12fee55f4e643de59fee9de09ac0ae9ea7d0625" rel="alternate"/>
+    <summary>Bitcoin is preparing to adopt its first post-quantum migration by transitioning to signature schemes such as ML-DSA and SLH-DSA. This move addresses the imminent threats posed by quantum computing to current cryptographic standards. However, a significant challenge arises in anticipating future migrations, since lattice-based schemes continue to evolve, with parameters subject to revision and implementations prone to vulnerabilities. If every algorithmic shift necessitates changes like new output types, address formats, and backup procedures for all users, subsequent upgrades could become as disruptive and costly as the initial migration.
+
+To mitigate these recurring costs, an on-chain registry of algorithm identifiers has been proposed. Each output would commit to an algorithm ID and a key, or, if the key is large, a hash of the key. During transaction validation, the system checks the registry for the corresponding algorithm, verifies whether it is active, and applies the relevant verification function. This mechanism allows for the seamless introduction of new algorithms through the addition of new IDs and verifiers, which remain dormant until activation. Decommissioning outdated algorithms would involve merely updating their status within the registry. The approach ensures that adding or disabling an algorithm is managed via soft forks, circumventing the need for new output types, address encodings, or hard forks.
+
+From a wallet perspective, a unified root key is derived for all algorithms using HKDF-SHA256, ensuring continuity across migrations. This root key is never stored directly; instead, it is protected through a sealing process involving Argon2id for key derivation and AES-256-GCM-SIV for encryption. The resulting sealed artifact is a compact 32-byte ciphertext that can be unsealed only with the correct passphrase (and optionally, a second secret). This design grants several important security features: no sensitive seed material remains at rest, enabling safe backups; passphrases can be rotated without requiring fund movement; and wallets may be revoked irreversibly by destroying any copy of the optional second secret, effectively rendering all backups inaccessible.
+
+However, the use of a fixed salt in Argon2id introduces a limitation—offline attacks against stolen backups are possible if the passphrase is weak, since attack vectors can precompute guesses. Thus, the strength and secrecy of the passphrase remain critical to overall security.
+
+Several open questions remain regarding long-term protocol agility. It is debated whether preparations for future migrations should be incorporated now, or if addressing the immediate transition suffices. Furthermore, there is consideration as to whether algorithm agility should be managed centrally via on-chain registries or delegated to wallet-level processes. Most critically, a robust mechanism for deprecating unsafe algorithms without inadvertently freezing user funds still lacks a complete solution.
+
+For those interested in further technical details, an implementation exists as a regtest-only fork of Bitcoin Core and the construction is detailed in [arXiv:2511.20505](https://arxiv.org/abs/2511.20505).</summary>
+    <published>2026-12-07T17:30:00+00:00</published>
+  </entry>
+</feed>

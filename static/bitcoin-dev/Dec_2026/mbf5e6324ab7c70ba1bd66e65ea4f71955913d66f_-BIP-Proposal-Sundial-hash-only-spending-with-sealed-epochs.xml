@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>0</id>
+  <title>[BIP Proposal] Sundial: hash-only spending with sealed epochs</title>
+  <updated>2026-12-10T15:21:13.970212+00:00</updated>
+  <author>
+    <name>Yacine</name>
+  </author>
+  <timestamp>2026-12-05 17:34:00+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>0</id>
+    <title>[BIP Proposal] Sundial: hash-only spending with sealed epochs</title>
+    <updated>2026-12-10T15:21:13.970260+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/de4c0c66-3668-4c02-a193-e2055dabc926n@googlegroups.com/T/#u#mbf5e6324ab7c70ba1bd66e65ea4f71955913d66f" rel="alternate"/>
+    <summary>A new proposal introduces Sundial (P2SD, Pay to Sealed Epochs), a post-quantum protocol for protecting Bitcoin against quantum attacks with minimal cost. This system offers an additional spending path for new outputs that requires neither signatures nor assumptions beyond hash functions, serving as a complement to BIP-360 (P2MR). The core concept involves publishing a 40-byte commitment to a specific transaction during a defined epoch of P blocks, using a secret unique to that epoch. After the epoch concludes and several more blocks are mined, the secret—derived as a value from a hash chain—is revealed, thereby validating the transaction until the subsequent epoch ends. This delayed disclosure ensures that once the secret is made public, no one can retroactively include commitments in the closed epoch without reorganizing the blockchain.
+
+If a spend is censored or withheld, the coin is frozen rather than reassigned, allowing the owner to retry the operation later. Each output also commits to a one-time hash-based signature leaf as a fallback mechanism. The approach is rooted in TESLA’s delayed key disclosure method, leveraging block height as its timing mechanism. It builds upon established commit/reveal ideas from protocols such as Guy Fawkes, FawkesCoin, Lifeboat, DropKick, and works like Stewart et al.'s "Committing to quantum resistance" (2018) and recent posts proposing commit-delay-reveal schemes. Sundial innovates by introducing time-indexed sealed epochs, eliminating the need for ordered commitments or explicit indices. Comprehensive credits are included in the draft.
+
+In terms of efficiency, the protocol exhibits a size of 190.8 vB for a typical transaction (1 input, 2 outputs, with registrations batched by 100), which is approximately a 24% increase over a standard P2TR key-path payment. Hash-path inputs require 64.25 vB. The fallback path is intended for rare use due to its higher cost at 931 vB per input. Validation performance measures around 2.2 seconds per block on a single core, with a memory window of 72 MiB to track recent records.
+
+Critical areas requiring review include the consensus rules, particularly the function of the record carrier, the 288-block window for record retention, and protocol behavior under chain reorganizations (see section Reorganisations, R1 to R5 in the [draft](https://github.com/yacinealloul/bips/blob/sundial/bip-sundial.md)). Further scrutiny is sought regarding the security arguments and whether the operational model—registering in one epoch and spending in the next—is suitable as a post-quantum approach alongside BIP-360.
+
+The development process harnessed fleets of AI agents: some generated the design, specification, and proof drafts; others acted as adversarial testers; and an independent AI referee oversaw multiple review rounds. This rigorous AI-driven methodology uncovered and resolved two real-world attacks. All figures in the draft are reproducible via accompanying scripts. Materials including proof notes, reference code, and test vectors are available in the [repository](https://github.com/yacinealloul/bips/tree/sundial/bip-sundial), and protocol visualization is accessible in [this diagram](https://github.com/yacinealloul/bips/blob/sundial/bip-sundial/diagram/sundial.png).
+
+While the hash-security proofs meet a 128-bit per-query threshold within the quantum random oracle model under explicit assumptions, comprehensive end-to-end Bitcoin security is not yet established. Key factors such as fork probabilities, binding to block content, wallet and device assumptions remain outside the formal security bounds, and node-level implementation is pending. Notably, no human cryptographer or Bitcoin developer has yet peer-reviewed the proofs, making community feedback crucial for advancing the proposal.</summary>
+    <published>2026-12-05T17:34:00+00:00</published>
+  </entry>
+</feed>

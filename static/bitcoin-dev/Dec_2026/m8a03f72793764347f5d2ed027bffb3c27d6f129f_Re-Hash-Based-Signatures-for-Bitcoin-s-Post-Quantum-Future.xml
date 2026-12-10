@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>Re: Hash-Based Signatures for Bitcoin's Post-Quantum Future</title>
+  <updated>2026-12-10T15:15:24.529559+00:00</updated>
+  <author>
+    <name>T B</name>
+  </author>
+  <timestamp>2026-12-07 20:16:00+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>Re: Hash-Based Signatures for Bitcoin's Post-Quantum Future</title>
+    <updated>2026-12-10T15:15:24.529594+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/CAFxqBb2=zOdhKTwi8-6rNFL_kGZQcP0s+6LiuE6NO4WStDnYoQ@mail.gmail.com/T/#u#m8a03f72793764347f5d2ed027bffb3c27d6f129f" rel="alternate"/>
+    <summary>An experimental implementation has been developed to explore the effects of lowering the SPHINCS+ signature bound while maintaining compatibility with FIPS 205 algorithms. The project introduces two parameter sets for the SHA-2 category 1, configured with n=16 and w=16, resulting in 32-byte public keys. The first set, L1, operates with parameters h=22, d=2, a=14, k=10 and supports a budget of 2^20, producing signatures of 3,888 bytes. The second set, L1C, is designed for smaller-scale use with h=10, d=1, a=16, k=9, permitting a budget of 2^10 and yielding 3,184-byte signatures. These configurations are approximately 20% larger than certain optimized variants but retain full compatibility with existing SLH-DSA code and NIST ACVP vectors, ensuring reliability and leveraging the current test infrastructure.
+
+The implementation distinguishes between two operational levels, supporting both few-use and reusable addresses as previously suggested by Greg. To facilitate end-to-end testing, a regtest-only patch for Bitcoin Core v32.1 has been introduced. This patch includes draft BIP-360 P2MR validation and implements an OP_CHECKSIGSQG operation attached to an OP_SUCCESSx byte (0xde, provisional), which signs BIP-342 messages using key_version=1. The design choice to utilize OP_SUCCESSx in place of creating a new key type for OP_CHECKSIG overcomes the 520-byte stack element limitation by allowing scripts containing this opcode to handle a 4,096-byte initial-stack limit. This adjustment remains a soft fork since such scripts are currently unconditionally valid.
+
+Performance measurements conducted on a 2-vCPU cloud VM equipped with SHA-NI demonstrate that verification times for L1C range from 0.035 to 0.057 milliseconds, while L1 verifications require 0.057 to 0.090 milliseconds. For comparison, libsecp256k1 Schnorr signatures on the same hardware verify in 0.043 to 0.063 milliseconds. Signing operations, utilizing a cached top tree and two threads, complete within 90 to 120 milliseconds. On regtest, a simple transaction (1-in/1-out) using P2MR and L1C consumes 909 virtual bytes, as opposed to 111 vB for a P2TR key path. Block validation for a 20-input L1C transaction averages about 0.03 milliseconds per input. Detailed results and further technical documentation are available in the [project repository](https://github.com/L2b2n/SoloPool-QuantumGuard).
+
+Testing on regtest confirmed that, per BIP-360 specifications, a depth-0 P2MR leaf can be spent without executing its associated script. Wallets must therefore construct at least two leaves to ensure compliance, and wallet developers should be explicitly warned of this requirement. Additionally, it was observed that P2TR script-path spends with these larger signatures remain consensus-valid, but they exceed the current standardness policy limit of 80 bytes per tapscript stack item.
+
+Several questions are raised regarding the design choices: the applicability of the ITSR bound to d=1 with h=10 (L1C), the trade-off between strict FIPS-205 compatibility and potential size reductions offered by alternative parameter sets, and the suitability of the key_version=1 / OP_SUCCESSx approach to accommodate larger stack elements. The entire effort represents a collaborative experiment, supported by AI assistance, without independent review and is strictly limited to regtest environments without any use of actual funds.</summary>
+    <published>2026-12-07T20:16:00+00:00</published>
+  </entry>
+</feed>

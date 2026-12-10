@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>Post-Quantum BIP-86 Recovery via zk-STARK Proof of BIP-32 Seed Knowledge</title>
+  <updated>2026-12-10T15:16:23.350314+00:00</updated>
+  <author>
+    <name>FLORN</name>
+  </author>
+  <timestamp>2026-12-07 15:22:00+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>Post-Quantum BIP-86 Recovery via zk-STARK Proof of BIP-32 Seed Knowledge</title>
+    <updated>2026-12-10T15:16:23.350352+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/CAO3Pvs_PciUi+zBrCps3acO14sgeHVUANx9w6TVwUf_AYcd_qQ@mail.gmail.com/T/#m7c3f20f63a45e55cda4e8df5afd0f4bbaac3483a" rel="alternate"/>
+    <summary>A recent development involves the enhancement of a proof system for Bitcoin, which now includes a commitment to the spending transaction ID (txid). The updated journal for version 1 claims not only preserves the original details such as the version, BIP-86 flag, output key, and path commitment but also incorporates the txid of the transaction used for spending as a public input. This adjustment ensures that the proof system remains consistent with previously published test vectors from prototype implementations.
+
+The receipt for this proof is carried within the annex, effectively binding the proof to the txid rather than to the BIP-341 sighash, which itself commits to the annex. Verification has been integrated into a patched ConnectBlock function, which checks the receipt against a predetermined image ID and an explicit list of covered outpoints. The verification process confirms that the journal’s key matches the spent output’s key and that the journal’s txid corresponds to the actual spending txid. Importantly, the key-path Schnorr signature continues to be a required component of validation.
+
+Comprehensive testing was conducted prior to implementation, covering ten scenarios, all of which were successfully matched by the system. The proof mechanism correctly accepts bound spends while rejecting altered destinations, different payment or change splits with identical totals, missing proofs, flipped seal bits, mismatched keys, and replays of the same proof on a second output sharing the same key. Notably, when such a replay occurs, the second output remains spendable if accompanied by its own valid proof. Additional studies have shown that eleven types of out-of-scope spends remain unblocked, confirming the system's targeted precision.
+
+Performance measurements indicate that each succinct receipt requires approximately 223 KB of data. Proof generation, in the absence of elliptic-curve precompiles, takes about 24 CPU minutes, whereas block validation involving a single proof has a median processing time of 12.9 milliseconds. The codebase, recorded blocks, and a replay kit are available at [https://github.com/FLORN-AI/taproot-recovery-regtest](https://github.com/FLORN-AI/taproot-recovery-regtest), and a comprehensive write-up can be found at [https://florn.ai/results/taproot-recovery](https://florn.ai/results/taproot-recovery).
+
+A key design question remains: whether to retain the txid as the binding target for proofs carried in the annex, or to adopt a BIP-341-style digest approach that excludes the annex while committing to spent amounts and scripts. This question gains importance when a spend operation involves multiple inputs, raising considerations about the optimal method for binding proofs to transactions. More information about the project can be accessed at [https://florn.ai](https://florn.ai).</summary>
+    <published>2026-12-07T15:22:00+00:00</published>
+  </entry>
+</feed>
