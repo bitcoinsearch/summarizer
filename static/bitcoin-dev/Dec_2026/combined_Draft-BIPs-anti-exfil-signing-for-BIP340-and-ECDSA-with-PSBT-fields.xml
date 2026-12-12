@@ -1,0 +1,44 @@
+<?xml version="1.0" ?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>2</id>
+  <title>Combined summary - Draft BIPs: anti-exfil signing for BIP340 and ECDSA, with PSBT fields</title>
+  <updated>2026-12-12T15:26:27.708515+00:00</updated>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <thread>
+    <message id="msg_1" depth="0" position="0">
+      <author>Connor Avila</author>
+      <timestamp>2026-11-05 21:08:00+00:00</timestamp>
+    </message>
+    <message id="msg_2" depth="1" position="1" reply_to="Connor Avila" parent_id="mailing-list-2026-11-m97c8fd52f592b62d97d1e82ac0c6ab44a94e5b04">
+      <author>Sjors Provoost</author>
+      <timestamp>2026-11-30 16:07:00+00:00</timestamp>
+    </message>
+    <message id="msg_3" depth="2" position="2" reply_to="Sjors Provoost" parent_id="mailing-list-2026-12-m4e9b760f162ec227804eeed8311ba5e14dbdaa5c" anchor="m4c9d83acf564cb11c3d68b91dfc1f1feae89426e">
+      <author>Connor Avila</author>
+      <timestamp>2026-12-11 13:37:00+00:00</timestamp>
+    </message>
+    <message id="msg_4" depth="3" position="3" reply_to="Connor Avila" parent_id="mailing-list-2026-12-m4c9d83acf564cb11c3d68b91dfc1f1feae89426e" anchor="m404a6ebe8952d6da0b87fd4a0d6625053c35dad0">
+      <author>Sjors Provoost</author>
+      <timestamp>2026-12-11 14:14:00+00:00</timestamp>
+    </message>
+  </thread>
+  <link href="bitcoin-dev/Nov_2026/m97c8fd52f592b62d97d1e82ac0c6ab44a94e5b04_Draft-BIPs-anti-exfil-signing-for-BIP340-and-ECDSA-with-PSBT-fields.xml" rel="alternate"/>
+  <link href="bitcoin-dev/Nov_2026/m4e9b760f162ec227804eeed8311ba5e14dbdaa5c_Draft-BIPs-anti-exfil-signing-for-BIP340-and-ECDSA-with-PSBT-fields.xml" rel="alternate"/>
+  <link href="bitcoin-dev/Dec_2026/m4c9d83acf564cb11c3d68b91dfc1f1feae89426e_Draft-BIPs-anti-exfil-signing-for-BIP340-and-ECDSA-with-PSBT-fields.xml" rel="alternate"/>
+  <link href="bitcoin-dev/Dec_2026/m404a6ebe8952d6da0b87fd4a0d6625053c35dad0_Draft-BIPs-anti-exfil-signing-for-BIP340-and-ECDSA-with-PSBT-fields.xml" rel="alternate"/>
+  <entry>
+    <id>2</id>
+    <title>Combined summary - Draft BIPs: anti-exfil signing for BIP340 and ECDSA, with PSBT fields</title>
+    <updated>2026-12-12T15:26:27.708724+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/0AFC0E53-1EB8-4A88-B360-B2E6D0FFC310@sprovoost.nl/T/#m404a6ebe8952d6da0b87fd4a0d6625053c35dad0" rel="alternate"/>
+    <published>2026-11-05 21:08:00+00:00</published>
+    <summary>A novel methodology has been introduced to address the critical security risk associated with signing devices potentially leaking their internal seed through manipulated nonce selection during digital signature creation. Unlike traditional workflows, where each signature uses a device-generated random nonce, this new approach enlists the host computer as an active participant in nonce generation and verification. By doing so, the protocol substantially reduces the possibility for compromised or malicious devices to stealthily exfiltrate sensitive information such as private seeds via the signature process.
+Though certain hardware wallets have independently implemented their own anti-exfiltration mechanisms, there is currently no universally adopted standard or a dedicated field within the Partially Signed Bitcoin Transaction (PSBT) format to support this functionality. To address this gap, two draft Bitcoin Improvement Proposals (BIPs) have been prepared. The first BIP outlines a protocol compatible with both BIP340 (Schnorr signatures used in Taproot) and ECDSA, specifying explicit roles for the host system, especially when a device fails to comply with the protocol. The second BIP proposes three additional PSBT input fields tailored to facilitate anti-exfiltration. This design draws inspiration from Pieter Wuille’s 2020 Scheme 6, incorporating sign-to-contract tweaks to further strengthen security.
+Implementation progress includes an experimental specification by Sjors Provoost targeting single-signer Taproot key-path signing, alongside practical deployments across hardware wallet interfaces and multiple devices. These implementations are gradually being harmonized with the evolving specifications. Supporting resources available to developers include comprehensive test vectors, a Python reference implementation, a C module for libsecp256k1, and patches for Jade’s signing functions. However, these tools have yet to be validated on actual hardware devices, and most verification checks are automated through scripts.
+It is important to recognize that this protocol remains unaudited from a formal cryptographic perspective. Known limitations and incomplete testing areas are thoroughly documented, and peer review as well as expert feedback are actively encouraged to refine the security model. Extensive documentation and related repositories can be accessed at [https://github.com/AvilaLabs/anti-exfil](https://github.com/AvilaLabs/anti-exfil) and [https://anti-exfil.avilalabs.org](https://anti-exfil.avilalabs.org).
+Recent efforts have focused on reconciling the specification with its various implementations, leading to necessary updates across BIP text, Bitcoin Core, HWI (and alternatives), and device firmware. A transparent log of these changes, including detailed pull requests and their descriptions, is publicly available for review at [this link](https://git.sprovoost.nl/bips/prs/0bcca94b). Within the updated specification, ECDSA support is allowed but remains optional, with no current development activity directed toward it. Other modifications are considered minor and should be evaluated carefully for their impact.
+The specification now clarifies several technical nuances: Bluetooth counts as a direct connection only when encryption and authentication are present; for devices incapable of reading PSBT, nonce commitment comparison applies solely if the request provides one, with the primary check residing at the host’s step five; hosts must compute t*G in constant time before adding R0—although existing implementations like zkp and PR 1140 use variable-time tweaks; and ownership checks must precede any prompt, requiring keys to be derived first. Furthermore, drivers should verify device support for anti-exfiltration and warn users if a previously compliant device withdraws support. The failure limit for attempts is now mandatory, and rules have been refined for drivers executing both verification passes in a single call.
+Repository mirroring has been implemented to broaden developer access and collaboration, with resources like Bitcoin Core readily available for cloning via `git clone https://git.sprovoost.nl/npub1v25jqj332n630klwtqeqxgyrjl4alw4phmluhu2x6lcxzwy9m03suqexw3/bitcoin.git`. This streamlines workflow for contributors without imposing extra tooling requirements.
+Despite ongoing discussions regarding the long-term relevance of these measures in light of potential quantum computing threats, hardware wallets continue to play a crucial role in securely signing transactions using secp256k1. Consequently, reducing reliance on trusting hardware wallets for correct nonce generation remains a valuable security enhancement. Peer review and engagement from the broader community are strongly encouraged to drive further improvements and adoption of these protocols.</summary>
+  </entry>
+</feed>
