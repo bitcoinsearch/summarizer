@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>0</id>
+  <title>Exact coin selection vs Bitcoin Core: fee-optimal loses 9 of 9 runs, waste-optimal wins 8 of 9</title>
+  <updated>2026-12-13T14:14:12.046125+00:00</updated>
+  <author>
+    <name>Antonio Ventilii</name>
+  </author>
+  <timestamp>2026-12-10 23:54:00+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>0</id>
+    <title>Exact coin selection vs Bitcoin Core: fee-optimal loses 9 of 9 runs, waste-optimal wins 8 of 9</title>
+    <updated>2026-12-13T14:14:12.046158+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/CACiBb=7e4+GdvyjSvXNzTDGXXRRi1B6a8RG+q4MV3r6_+4SNCQ@mail.gmail.com/T/#u#m05176c3364343708cb21f96b2c363889fcd2b403" rel="alternate"/>
+    <summary>A new approach to Bitcoin coin selection has been implemented as a Mixed-Integer Linear Program (MILP), aiming to provide provably optimal solutions for choosing unspent transaction outputs (UTXOs) in wallet operations. The implementation, available as [bitcoin-utxo-lp](https://github.com/AntonioVentilii/bitcoin-utxo-lp) on PyPI, utilizes the CBC solver through PuLP and introduces several innovations beyond standard subset-sum techniques. Wallet-exact rounding is handled within the model, ensuring that transaction sizes and fees reflect the precise amounts a real wallet would pay, including complications from fractional fee rates. Two objective functions are available: one minimizes the immediate payment fee and always creates change, while the other targets minimization of Bitcoin Core's waste metric. The latter considers both the immediate fee and the long-term cost of leftover UTXOs, solving both changeless and with-change scenarios to identify the lower overall waste.
+
+To validate this approach, rigorous benchmarking was conducted by simulating wallet activity against a Python recreation of Bitcoin Core v29’s selection algorithms over three years of historical block fee rates sourced from [mempool.space](https://mempool.space/api/v1/mining/blocks/fee-rates/3y). Three synthetic usage scenarios were designed—balanced, merchant, and payouts—each run with three different random seeds, resulting in a comprehensive set of nine test cases. All wallets used consistent parameters, such as P2WPKH addresses and standardized fee calculations, to ensure fair comparisons. The evaluation metric combined total fees paid with the future cost of spending any UTXOs left in the wallet at the end of the simulation, using a default rate of 10 sat/vB, reflecting Bitcoin Core's long-term perspective on coin management.
+
+Analysis revealed that minimizing the immediate fee for each transaction, though theoretically optimal per payment, leads to suboptimal long-term results. This strategy fails to consolidate small coins, causing the wallet to accumulate UTXOs that later incur higher fees when eventually spent, especially evident in merchant-like scenarios. The MILP’s waste-minimizing mode, which aligns with Bitcoin Core’s own objective function, consistently outperformed the standard Core wallet in eight out of nine tests, achieving fee and waste reductions ranging from 1% to 5.6%. The two models achieved these results through distinct strategies: the waste model consolidated more frequently and allowed changeless transactions only within specific conditions, whereas Core’s heuristics permitted changeless spends more liberally, sometimes dropping change below minimum thresholds into fees.
+
+The sensitivity of results to the valuation of leftover UTXOs was also examined. When the assumed cost for leftovers was reduced to 4 sat/vB or less, Bitcoin Core’s heuristics became preferable in merchant scenarios. In contrast, balanced and payout scenarios favored the waste-optimal model across a broad range of leftover rates.
+
+Several caveats remain. The use of synthetic data rather than real transaction histories is a notable limitation, prompting requests for access to open-licensed scenario files such as those referenced in [achow101/coin-selection-simulation](https://github.com/achow101/coin-selection-simulation). While the Python implementation closely follows Core v29, some simplifications are present, especially regarding output grouping and handling unconfirmed coins. Additionally, the MILP remains myopic, optimizing only for the current payment without considering future wallet states, and operates at speeds suitable for offline benchmarking rather than live wallet integration.
+
+Reproducibility is emphasized, with all code and fee history included in the [repository](https://github.com/AntonioVentilii/bitcoin-utxo-lp). Users can reproduce simulations with a few commands, and additional resources, such as a [Colab notebook](https://colab.research.google.com/github/AntonioVentilii/bitcoin-utxo-lp/blob/main/examples/try_it.ipynb) and detailed documentation ([simulation README](https://github.com/AntonioVentilii/bitcoin-utxo-lp/blob/main/simulation/README.md)), are provided. The library is released under the Business Source License 1.1, permitting free non-commercial and academic use, with a transition to Apache 2.0 or GPL v2.0+ after four years, while the simulator’s Core port remains MIT-licensed.
+
+This work raises several open questions regarding access to real-world datasets, the appropriateness of the scoring metric, the potential value of quantifying heuristic gaps per transaction, and finer alignment between exact and heuristic selection models. The project demonstrates both the promise and limitations of exact optimization in practical Bitcoin wallet management, setting a foundation for further exploration and community feedback.</summary>
+    <published>2026-12-10T23:54:00+00:00</published>
+  </entry>
+</feed>

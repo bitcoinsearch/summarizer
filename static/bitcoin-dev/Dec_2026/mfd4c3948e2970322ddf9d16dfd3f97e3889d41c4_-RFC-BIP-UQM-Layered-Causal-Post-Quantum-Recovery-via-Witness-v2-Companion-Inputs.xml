@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>0</id>
+  <title>[RFC] BIP-UQM: Layered Causal Post-Quantum Recovery via Witness v2 Companion Inputs</title>
+  <updated>2026-12-13T14:13:18.223992+00:00</updated>
+  <author>
+    <name>das fda</name>
+  </author>
+  <timestamp>2026-12-06 08:35:00+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>0</id>
+    <title>[RFC] BIP-UQM: Layered Causal Post-Quantum Recovery via Witness v2 Companion Inputs</title>
+    <updated>2026-12-13T14:13:18.224021+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/1caf9ec6-47eb-4c8a-91c5-746a346f4cafn@googlegroups.com/T/#u#mfd4c3948e2970322ddf9d16dfd3f97e3889d41c4" rel="alternate"/>
+    <summary>BIP-UQM (v1.1) proposes a candidate soft-fork specification aimed at strengthening Bitcoin’s resistance against quantum attacks, particularly those that threaten elliptic-curve cryptography. The approach centers on restricting quantum-vulnerable spends from legacy outputs while preserving non-escalating recovery paths for existing unspent transaction outputs (UTXOs). A Python reference verification suite has been developed to validate the proposal and is available alongside the [repository and specification](https://github.com/DGHW/bip-uqm-draft), as well as a [reference suite run](https://github.com/DGHW/bip-uqm-draft/actions/runs/47622739220).
+
+Previous proposals, such as BIP-360 and BIP-361, introduced new output formats and high-level rescue concepts but left unresolved issues at the transaction level. Specifically, pre-2012 seedless P2PK outputs lack viable recovery paths unless coins are moved on-chain before the sunset date. Legacy input types like P2PKH, P2PK, and P2SH reject witness data, preventing the embedding of recovery credentials. Furthermore, enabling concurrent use of BIP-32 proofs and delayed preimage reveal could result in privilege escalations post-quantum, allowing certain xpub holders or Taproot script-path heirs to bypass security measures using quantum algorithms.
+
+The protocol introduces execution-trace gating and a native Witness v2 companion input mechanism. This tightening only affects legacy inputs invoking classical elliptic-curve verification, thereby exempting hashlock and HTLC branches. Each settlement transaction can include at most one native Witness v2 companion input, ensuring a bijective mapping over all constrained legacy inputs. Contextual checks, including height and maturity verifications, occur outside the standard script cache. The protocol also defines a deterministic signature message (SigMsg_v2), requiring a post-quantum SIGHASH_ALL signature that commits to the scriptSig bytes of all inputs, which prevents quantum miners from manipulating transactions by re-signing sibling inputs.
+
+For pre-cutoff scenarios, users may embed a hidden seal leaf onto any ordinary P2MR output without moving the legacy UTXO, facilitating secure migration. During Era 1, strong proofs must anchor to a master seed traversing hardened derivation edges, maintaining original multisig thresholds and timelocks. These measures ensure robust proof structures with minimal exposure to quantum attacks. Delayed recovery mechanisms are decoupled from early canary triggers, such that emergency tightening cannot prematurely enable weak recovery. Strict rules govern eligibility for delayed recovery based on script shape, with settlements requiring two transactions and a minimum OP_CSV delay.
+
+Explicit boundaries clarify the treatment of various output types. Unsealed, seedless bare P2PK outputs become unspendable by default at the effective tightening height unless additional collateralization models are adopted. Outputs that have previously disclosed their public keys or account xpubs lose exclusive spend rights after the weak boundary if not migrated beforehand. An extensive reference test suite verifies compliance across numerous scenarios, with further work required on C++ integration, post-quantum circuit parameters, and network relay benchmarks.
+
+The development of BIP-UQM utilized AI-assisted formal methods and deterministic Python modeling to ensure correctness and comprehensive testing. All scripts and byte vectors were thoroughly verified both locally and through continuous integration pipelines. The initiative remains open to peer review, particularly regarding edge cases in companion input handling, SigMsg_v2 construction, and the delineation of era boundaries.</summary>
+    <published>2026-12-06T08:35:00+00:00</published>
+  </entry>
+</feed>
