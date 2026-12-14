@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>0</id>
+  <title>Golditree: A modular, non-coercive soft-fork proposal for hardening Bitcoin cryptography (6 Draft BIPs + BIP-54)</title>
+  <updated>2026-12-14T15:24:46.853812+00:00</updated>
+  <author>
+    <name>Maxim Orlovsky</name>
+  </author>
+  <timestamp>2026-12-14 07:21:00+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>0</id>
+    <title>Golditree: A modular, non-coercive soft-fork proposal for hardening Bitcoin cryptography (6 Draft BIPs + BIP-54)</title>
+    <updated>2026-12-14T15:24:46.853845+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/42973529-dda2-4f6f-bb10-a7e1006369dbn@googlegroups.com/T/#u#mc541f4e58a18cb807d2434859afaed29348a56b3" rel="alternate"/>
+    <summary>Golditree is introduced as a comprehensive, modular soft-fork proposal aimed at enhancing Bitcoin’s cryptography and simplifying Taproot’s architecture. This initiative consolidates multiple long-standing consensus improvements into a single, minimal deployment by proposing six new Draft BIPs for public evaluation. The Golditree suite addresses both cryptographic hardening and consensus rule cleanup, with supporting wallet standards for seamless user adoption. A detailed technical overview, including diagrams, witness layouts, and deployment schedules, is available at [golditree.org](https://golditree.org/).
+
+The motivation behind Golditree centers on fortifying Bitcoin against foreseeable threats while avoiding hasty or coercive measures. It assumes that quantum computers capable of breaking ECC will not emerge imminently, allowing hash-based signatures to mature. Security is strengthened by moving from secp256k1 to Decaf448, pushing classical attack costs well beyond Bitcoin’s valuation. The design rejects controversial NIST curves in favor of the open Goldilocks prime, employing Decaf448 with tagged SHA-256 for robust, auditable security. The approach enables users to protect resting UTXOs using 256-bit SHA-256 Merkle roots, revealing no elliptic curve coordinates until spend time and raising ECDLP security to approximately 223 bits on spend.
+
+Golditree’s implementation strategy emphasizes non-coercion: there are no UTXO freeze heights, compulsory migrations, fee penalties, or activation tripwires. Legacy and current SegWit outputs remain perpetually valid, ensuring opt-in adoption for advanced features. The approach also prioritizes formal verification and simplicity by removing Taproot’s unnecessary annex and leaf version byte, restoring strict pre-Taproot witness size bounds, halving maximum Merkle depth, and providing precise pseudocode specifications suitable for independent review.
+
+Technically, the proposal introduces Pay-to-Script-Tree (P2ST) as a native-only SegWit v2 output type, defined by an OP_2 prefix and a 32-byte script-tree Merkle root hash, without support for P2SH wrapping. Spending from P2ST enforces strict script and witness size limits before script execution, resolving previous edge cases and retaining compatibility with existing block and transaction weight rules. LeafScript adapts Tapscript for P2ST, supporting both secp256k1 and Decaf448 keys and redefining three opcodes exclusively for 56-byte Decaf448 keys. Decaf448 keys provide a one-to-one mapping with secret scalars, requiring no parity negation and supporting advanced signature schemes like MuSig2, FROST, and adaptor signatures.
+
+In concert with these changes, Golditree atomically activates BIP-54, which implements long-requested consensus cleanups—such as fixing the timewarp bug and enforcing stricter sigops and coinbase rules—alongside the P2ST stack. Deployment utilizes a pure height-based BIP-8 mechanism with a 95% miner threshold over a six-month window and deterministic minimum activation height, eliminating chain-split risk and mandatory signaling. Approximately six months after initial activation, Stage 2 “Hashgrind” upgrades may introduce compact, hash-based signature schemes such as SLINKS and SPRINGS under existing P2ST addresses, further future-proofing the protocol without necessitating address migration or reintroducing unbounded witness sizes.
+
+Seven specifications comprise the Golditree suite, structured across consensus and application layers. The core consensus proposals include BIP-P2ST, defining SegWit v2 outputs; BIP-LeafScript, detailing script validation; and BIP-Schnorr448SF, specifying Decaf448 Schnorr signature verification. BIP-54 is included unchanged for atomic consensus cleanup. BIP-Golditree orchestrates the bundled soft-fork deployment. On the application layer, BIP-Schnorr448Util standardizes secure key and signature handling for Decaf448, while BIP-P2STAddr introduces Baid64, a novel Base64-based address format featuring visually distinct chunking and robust checksumming, reducing QR code size and improving anti-poisoning protections relative to Bech32m. Each specification is tracked in both immutable commit snapshots and live pull requests for community feedback, accessible on [GitHub](https://github.com/BP-WG/bips/tree/f0a434df688dda169b894e5f37ddb7bd65920ae7) and through the [active tracking PR](https://github.com/BP-WG/bips/pull/1).
+
+Supporting resources include comprehensive documentation, architecture diagrams, and technical FAQs on [golditree.org](https://golditree.org/), along with reference implementations and test vectors for Schnorr448, Decaf448, and Baid64 encoding. Development efforts extend to multi-client node software, dedicated testnets, wallet integrations, and hardware signer firmware, coordinated by LNP/BP Labs and associated partners. Community engagement is</summary>
+    <published>2026-12-14T07:21:00+00:00</published>
+  </entry>
+</feed>

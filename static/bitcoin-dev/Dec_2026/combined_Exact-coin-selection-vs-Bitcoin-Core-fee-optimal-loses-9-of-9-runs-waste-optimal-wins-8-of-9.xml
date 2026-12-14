@@ -1,0 +1,32 @@
+<?xml version="1.0" ?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>2</id>
+  <title>Combined summary - Exact coin selection vs Bitcoin Core: fee-optimal loses 9 of 9 runs, waste-optimal wins 8 of 9</title>
+  <updated>2026-12-14T15:23:13.094208+00:00</updated>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <thread>
+    <message id="msg_1" depth="0" position="0">
+      <author>Antonio Ventilii</author>
+      <timestamp>2026-12-10 23:54:00+00:00</timestamp>
+    </message>
+    <message id="msg_2" depth="1" position="1" reply_to="Antonio Ventilii" parent_id="mailing-list-2026-12-m05176c3364343708cb21f96b2c363889fcd2b403" anchor="m5e4888db8cfd6718796b6c030dea71db30326392">
+      <author>Antonio Ventilii</author>
+      <timestamp>2026-12-13 12:25:00+00:00</timestamp>
+    </message>
+  </thread>
+  <link href="bitcoin-dev/Dec_2026/m05176c3364343708cb21f96b2c363889fcd2b403_Exact-coin-selection-vs-Bitcoin-Core-fee-optimal-loses-9-of-9-runs-waste-optimal-wins-8-of-9.xml" rel="alternate"/>
+  <link href="bitcoin-dev/Dec_2026/m5e4888db8cfd6718796b6c030dea71db30326392_Exact-coin-selection-vs-Bitcoin-Core-fee-optimal-loses-9-of-9-runs-waste-optimal-wins-8-of-9.xml" rel="alternate"/>
+  <entry>
+    <id>2</id>
+    <title>Combined summary - Exact coin selection vs Bitcoin Core: fee-optimal loses 9 of 9 runs, waste-optimal wins 8 of 9</title>
+    <updated>2026-12-14T15:23:13.094514+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/CACiBb=7e4+GdvyjSvXNzTDGXXRRi1B6a8RG+q4MV3r6_+4SNCQ@mail.gmail.com/T/#m5e4888db8cfd6718796b6c030dea71db30326392" rel="alternate"/>
+    <published>2026-12-10 23:54:00+00:00</published>
+    <summary>A Mixed-Integer Linear Programming (MILP) approach now offers a provably optimal method for Bitcoin coin selection, enhancing the process of choosing unspent transaction outputs (UTXOs) in wallet operations. This implementation, available as [bitcoin-utxo-lp](https://github.com/AntonioVentilii/bitcoin-utxo-lp) on PyPI, leverages the CBC solver via PuLP and incorporates innovations that surpass traditional subset-sum methods. By integrating wallet-exact rounding within the model, it accurately reflects transaction sizes and fees, including nuances introduced by fractional fee rates. Two objective functions are provided: one that minimizes immediate payment fees—always producing change—and another that seeks to minimize the waste metric defined by Bitcoin Core, accounting for both current fees and the long-term cost associated with leftover UTXOs. The waste-minimizing function evaluates both changeless and with-change possibilities to determine the scenario with the lowest overall waste.
+Empirical results illustrate that prioritizing minimal fees for individual transactions does not necessarily optimize outcomes over time. Such an approach fails to consolidate smaller coins, resulting in wallets accumulating numerous UTXOs which, when eventually spent, impose greater fees—a problem particularly evident in merchant-like usage patterns. In contrast, the waste-minimizing mode, mirroring Bitcoin Core’s own objective function, consistently demonstrated superior performance compared to the standard Core wallet. Across nine scenarios tested, this model achieved reductions in fees and waste ranging from 1% to 5.6% in eight cases. The models employed distinct tactics: the waste model performed more frequent consolidations and permitted changeless transactions under stricter conditions, while Core’s heuristics allowed such spends more freely, sometimes inadvertently increasing fees by dropping sub-threshold change into them.
+The analysis also considered the impact of varying assumptions about the cost of leftover UTXOs. When the projected cost was set at or below 4 sat/vB, Core’s heuristic approach proved advantageous in merchant contexts. However, in balanced and payout scenarios, the waste-optimal model maintained its superiority across a broad range of leftover rates. These findings affirm the importance of strategic consolidation in minimizing total costs.
+While these advances are noteworthy, several limitations persist. The study relied on synthetic data rather than authentic transaction histories, underscoring the need for open-access scenario files like those referenced in [achow101/coin-selection-simulation](https://github.com/achow101/coin-selection-simulation). Moreover, the Python implementation, though closely following Core v29, introduces certain simplifications, especially in output grouping and the handling of unconfirmed coins. The MILP’s optimization remains myopic, focusing solely on the immediate transaction without regard for future wallet states, and its computational speed currently suits offline benchmarking as opposed to real-time wallet deployment.
+Reproducibility is a central focus, with all code and fee histories included in the [repository](https://github.com/AntonioVentilii/bitcoin-utxo-lp). Users can easily replicate simulation results using straightforward commands, and supplementary materials such as a [Colab notebook](https://colab.research.google.com/github/AntonioVentilii/bitcoin-utxo-lp/blob/main/examples/try_it.ipynb) and detailed [simulation README](https://github.com/AntonioVentilii/bitcoin-utxo-lp/blob/main/simulation/README.md) provide further guidance. The project is distributed under the Business Source License 1.1, allowing free non-commercial and academic use, with provisions for automatic relicensing to Apache 2.0 or GPL v2.0+ after four years. The simulator’s Core port remains available under the MIT license.
+Several open questions remain, including access to real-world datasets, appropriate metrics for evaluation, quantifying the performance gap between heuristic and exact solutions on a per-transaction basis, and achieving better alignment between precise and heuristic selection methodologies. Collectively, this work highlights both the potential and current constraints of applying exact optimization methods to Bitcoin wallet management, paving the way for future improvements and inviting further community engagement.</summary>
+  </entry>
+</feed>

@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>Draft BIP: SegWit v3 512-bit Curve Upgrade — "The Big Beautiful Curve" (Finney-512)</title>
+  <updated>2026-12-14T15:23:51.067803+00:00</updated>
+  <author>
+    <name>Justin ShockNet</name>
+  </author>
+  <timestamp>2026-12-11 19:13:00+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>Draft BIP: SegWit v3 512-bit Curve Upgrade — "The Big Beautiful Curve" (Finney-512)</title>
+    <updated>2026-12-14T15:23:51.067839+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/CANJiN3+DEwd3jD+h5x92wOGDwLGdG0G=5AYGjt=NpfafKC=Urg@mail.gmail.com/T/#m98018bbfffb399855fba171eaaff7c81f3be3973" rel="alternate"/>
+    <summary>A new Bitcoin Improvement Proposal (BIP), informally titled "The Big Beautiful Curve," introduces a focused approach to enhancing the cryptographic security of Bitcoin by proposing a direct upgrade of its underlying elliptic curve. This initiative targets an increase in classical bit security, aiming to protect against hypothetical advances in the discrete logarithm problem (DLP) that could reduce effective security from N/2 bits to N/3 bits for N-bit curves. While there is no public algorithm currently threatening this reduction, proactive measures are considered prudent. Notably, the proposal deliberately avoids entangling post-quantum cryptographic features, new scripting languages, or MAST protocols in the same update, reserving those discussions for separate BIPs.
+
+Central to the proposal is the adoption of the Finney-512 curve, defined as y² = x³ + 7 over the prime field p = 2^512 - 314258493 with cofactor 1 and supporting GLV endomorphism. This candidate curve, which has yet to undergo external cryptographic review, is drawn from Olaoluwa Osuntokun’s finneycurves repository and is selected to preserve approximately 170 bits of security even under pessimistic N/3 scaling. In comparison, a 384-bit curve would only achieve 128 bits of security, leaving little margin. The technical implementation involves adding a native SegWit v3 output with a 32-byte script-hash, which does not affect the existing SegWit v2 reserved for BIP 360. Single-key spending scripts utilize a 64-byte public key combined with OP_CHECKSIG, resulting in specific witness and weight unit sizes.
+
+Script compatibility is maintained by reusing BIP 342 Tapscript, allowing established operations such as CLTV, CSV, OP_CHECKSIGADD, MINIMALIF, and OP_SUCCESSx, now adapted for larger keys and Schnorr signatures. To prevent accidental misuse, keys sized at 32, 33, or 65 bytes are rejected during execution. For message hashing, the proposal retains BIP 341’s SHA-256-based SigMsg format, ensuring continued compatibility with current wallet test vectors, while limiting the use of SHA-512 to Schnorr nonces and challenges. Tagging follows the pattern ‘Finney512/’, further distinguishing transactions utilizing the new curve.
+
+Performance measurements on an AMD Ryzen 9 7945HX under Linux reveal that signature verification and public key parsing for Finney-512, implemented in pure Go, require 157.2 microseconds—about 5.8 times slower than the C/assembly libsecp256k1 library used for the current curve. The proposal addresses this computational difference by setting the sigop budget per block to 190, theoretically permitting around 21,050 checks per block within acceptable timeframes and ensuring normal scripts cannot exceed this limit due to their associated size overheads.
+
+Key areas highlighted for further feedback include evaluating whether any aspects of the draft can be streamlined without compromising essential functionalities like timelocks, HTLCs, and Lightning support. There is also an open question regarding the independence of this upgrade from quantum-resistant proposals such as BIP 360, specifically whether it should remain as a standalone SegWit v3 feature or be integrated as a key type within broader upgrades. Additionally, scrutiny is encouraged regarding the reuse of BIP 342 and BIP 341 components, the exclusion of certain key sizes, and the adequacy of the proposed sigop limits to avoid consensus vulnerabilities.
+
+For in-depth details and to contribute to the ongoing discussion, the relevant links are provided: [Draft](https://github.com/shocknet-justin/bips/blob/bip-big-beautiful-curve/bip-big-beautiful-curve.md), [Code](https://github.com/shocknet-justin/bips/tree/bip-big-beautiful-curve/bip-big-beautiful-curve), and [Curve Candidate](https://github.com/Roasbeef/finneycurves/blob/41a059df945280752bc9578a394bfcdfa5e3d534/docs/wiki/curves/secp512k1-candidate.md).</summary>
+    <published>2026-12-11T19:13:00+00:00</published>
+  </entry>
+</feed>

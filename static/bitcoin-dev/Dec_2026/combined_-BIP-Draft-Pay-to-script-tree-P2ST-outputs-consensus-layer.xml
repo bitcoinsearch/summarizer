@@ -1,0 +1,31 @@
+<?xml version="1.0" ?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>2</id>
+  <title>Combined summary - [BIP Draft] Pay-to-script tree (P2ST) outputs: consensus layer</title>
+  <updated>2026-12-14T15:23:39.823917+00:00</updated>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <thread>
+    <message id="msg_1" depth="0" position="0" anchor="m2f7c194278d98c6f698fe55ab76bf65896b61b6a">
+      <author>Maxim Orlovsky</author>
+      <timestamp>2026-12-11 17:58:00+00:00</timestamp>
+    </message>
+    <message id="msg_2" depth="1" position="1" reply_to="Maxim Orlovsky" parent_id="mailing-list-2026-12-m2f7c194278d98c6f698fe55ab76bf65896b61b6a" anchor="m09b7198d0c31d1834ac3f61d167d87d6dc8e40c2">
+      <author>Edil Guimarães de Medeiros</author>
+      <timestamp>2026-12-13 20:25:00+00:00</timestamp>
+    </message>
+  </thread>
+  <link href="bitcoin-dev/Dec_2026/m2f7c194278d98c6f698fe55ab76bf65896b61b6a_-BIP-Draft-Pay-to-script-tree-P2ST-outputs-consensus-layer.xml" rel="alternate"/>
+  <link href="bitcoin-dev/Dec_2026/m09b7198d0c31d1834ac3f61d167d87d6dc8e40c2_-BIP-Draft-Pay-to-script-tree-P2ST-outputs-consensus-layer.xml" rel="alternate"/>
+  <entry>
+    <id>2</id>
+    <title>Combined summary - [BIP Draft] Pay-to-script tree (P2ST) outputs: consensus layer</title>
+    <updated>2026-12-14T15:23:39.824407+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/CANJiN3K0WiJ8sQ_E_YseJwefJTCpmU9OG-s1EqCd8RrNAYdCiA@mail.gmail.com/T/#m09b7198d0c31d1834ac3f61d167d87d6dc8e40c2" rel="alternate"/>
+    <published>2026-12-11 17:58:00+00:00</published>
+    <summary>A new proposal, known as Pay-to-Script Tree (P2ST), introduces a transaction output format for Bitcoin with the aim of streamlining consensus layer rules and providing a modular foundation for future cryptographic improvements. This approach is designed to address several limitations found in existing formats such as Taproot and P2MR, notably by minimizing on-chain data exposure, reducing unnecessary complexity, and enhancing composability for new cryptographic primitives without compromising security or performance.
+A central motivation behind P2ST lies in the growing demand for stronger cryptographic assurances within the Bitcoin ecosystem. While there is no concrete evidence of vulnerabilities in current 256-bit elliptic curve cryptography, there is clear interest in adopting advanced schemes that avoid unnecessary public key exposure at the script output level. Existing mechanisms, like those based on Taproot, retain features—such as annex and leaf version bytes—that complicate integration with novel signature schemes, unnecessarily inflate block space usage, and fail to resolve certain outstanding issues. P2ST seeks to protect sensitive information by encapsulating public keys behind hashes, while simultaneously rectifying Taproot's complexities and inefficiencies.
+The architecture of P2ST leverages SegWit version 2 outputs and enforces a newly structured witness format for spending conditions. The design eliminates support for the annex field, reinstates pre-Taproot limits on script and witness element sizes but raises the maximum per-element size to accommodate larger hash-based signatures, and replaces control blocks with straightforward Merkle path proofs. Additionally, it removes the leaf version byte, arguing that upgradability and optionality can be managed via opcodes such as OP_SUCCESSx, thereby simplifying both implementation and formal verification. Specifics of leaf script versions and non-consensus aspects like address derivation are delegated to separate proposals, ensuring a clean separation between consensus-critical elements and auxiliary features.
+From a technical perspective, the proposed scriptPubKey for P2ST outputs adopts the structure: `OP_2 OP_PUSHBYTES_32 &lt;STHash&gt;`, where `OP_2` designates SegWit version 3 and `&lt;STHash&gt;` is the 32-byte root of a tagged Merkle script tree. The validation algorithm rigorously checks the witness stack's structure and enforces boundary conditions, computes a scriptleaf hash, traverses the provided Merkle path, and ultimately verifies that the computed root matches the committed STHash before executing the script according to standards to be defined in BIP-LeafScript. A detailed pseudocode outlines each validation step, prioritizing clarity and precision to ensure unambiguous implementation.
+This proposal is backward compatible as a soft fork, introducing new rules to previously anyone-can-spend SegWit v2 outputs. By splitting consensus and non-consensus changes into distinct BIPs, the standard emphasizes modularity, ease of review, and adaptability for future enhancements. Further details and ongoing work can be referenced at the [SHRINCS BIPs GitHub repository](https://github.com/SHRINCS/bips/blob/7bfbd444c4dd8b3899413509b4c0fec5a5c3a1de/bip-XXXX.mdoverview).</summary>
+  </entry>
+</feed>

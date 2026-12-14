@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>[BIP Draft] Pay-to-script tree (P2ST) outputs: consensus layer</title>
+  <updated>2026-12-14T15:23:22.721527+00:00</updated>
+  <author>
+    <name>Maxim Orlovsky</name>
+  </author>
+  <timestamp>2026-12-11 17:58:00+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>[BIP Draft] Pay-to-script tree (P2ST) outputs: consensus layer</title>
+    <updated>2026-12-14T15:23:22.721565+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/CANJiN3K0WiJ8sQ_E_YseJwefJTCpmU9OG-s1EqCd8RrNAYdCiA@mail.gmail.com/T/#m2f7c194278d98c6f698fe55ab76bf65896b61b6a" rel="alternate"/>
+    <summary>A new proposal introduces the Pay-to-Script Tree (P2ST) output format for Bitcoin transactions. This standard aims to improve upon existing mechanisms by offering a modular and simplified structure, targeting enhanced security and greater adaptability to emerging cryptographic techniques. Unlike previous models such as Taproot and P2MR, P2ST removes or revises certain features that have been identified as unnecessary or problematic, thereby reducing on-chain data requirements and implementation complexity.
+
+The motivation behind this initiative is rooted in growing concerns over the potential vulnerabilities of 256-bit elliptic curve cryptography, despite the current lack of concrete evidence indicating any practical compromise. There is a discernible market demand for outputs that conceal public key information until the point of spending, thus maintaining privacy and forward compatibility with more advanced cryptographic primitives. Existing proposals like [BIP-360](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki) are considered suboptimal due to their retention of redundant Taproot features, inefficient use of block space, and unresolved issues related to script limits.
+
+Key design changes include the introduction of a new scriptPubkey utilizing SegWit version 2, alongside a revised witness structure that eliminates the annex—a component from Taproot that added complexity without clear benefits. Legacy constraints on script and witness element sizes are reinstated but adjusted to accommodate larger signatures, such as those based on hash functions. The control block used in Taproot is replaced with a simpler Merkle path proof, and the previously required leaf version byte is omitted to streamline both protocol logic and auditing processes. Specifics regarding script versions and non-consensus elements, including address formatting and BIP32 derivation, will be delineated in separate standards to support modular upgrades and foster composability.
+
+Eliminating the annex simplifies validation rules and increases compatibility with novel signing schemes, such as SHRINCS. The restoration of pre-Taproot size limitations addresses the absence of practical use cases for extended script lengths while permitting sufficiently large witness elements for future cryptographic needs. Removing the dedicated leaf version byte further reduces code complexity and leverages existing opcode mechanisms for signaling future upgrades, saving valuable on-chain space.
+
+The specification outlines the structure and validation process for P2ST outputs. A compliant scriptPubkey consists of an OP_2 opcode (indicating SegWit version 3) followed by a 32-byte Merkle root. Validation requires at least two witness stack elements, each no larger than 10,000 bytes. The stack's top element is interpreted as the script, the next as the Merkle path, which must be composed of 32-byte segments. The validation algorithm computes a hash through the Merkle tree and compares it against the committed root; if discrepancies arise at any stage, validation fails. Formal pseudocode is provided to ensure precise interpretation and precedence over informal narrative descriptions.
+
+These changes are proposed as a soft fork, modifying consensus rules for SegWit v2 outputs without disrupting existing transaction mechanisms. Separating consensus-critical elements from ancillary parameters ensures clarity, facilitates rigorous review, and mitigates unnecessary debate over non-essential details. Further information and ongoing development can be found in the proposal’s [reference document](https://github.com/SHRINCS/bips/blob/7bfbd444c4dd8b3899413509b4c0fec5a5c3a1de/bip-XXXX.mdoverview).
+
+This approach reflects a commitment to enhancing Bitcoin’s cryptographic resilience, optimizing resource usage, and enabling future-proof modular improvements through well-structured, community-vetted standards.</summary>
+    <published>2026-12-11T17:58:00+00:00</published>
+  </entry>
+</feed>

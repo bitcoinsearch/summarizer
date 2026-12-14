@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>CISA for PQ: Scoped Authorization Delegation</title>
+  <updated>2026-12-14T15:22:44.462708+00:00</updated>
+  <author>
+    <name>sadiq Ismail</name>
+  </author>
+  <timestamp>2026-12-11 18:05:00+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>CISA for PQ: Scoped Authorization Delegation</title>
+    <updated>2026-12-14T15:22:44.462757+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/CAHR1cdXMENdNZxMeb6+rtHEt60yZ-t3+_V91ZYzc8nB1f-So6g@mail.gmail.com/T/#m1d72affef05a45bb6aa7015dd447f5672f3eb368" rel="alternate"/>
+    <summary>Revealing a branch in a basic two-leaf Taproot construction, specifically of the form `TapBranch(B, Delegate(00))`, can compromise privacy. Once the script path `B` is disclosed during any spend, the associated delegation leaf `TapLeaf(V_DELEGATION, 0x00)` becomes a predictable constant. This predictability enables outside observers to reconstruct the original two-leaf structure and scan the UTXO set for other unspent outputs sharing this unsalted arrangement. As a result, these outputs are exposed even prior to being spent, allowing for linkage across transactions that utilize distinct outer roots but share solo spends of the same `B`. This scenario presents privacy risks similar to those associated with address reuse.
+
+When using one-time keys, such as Winternitz One-Time Signatures (WOTS), attempting to sweep only a subset of outputs that share the same `B` results in stranding any leftover outputs. Delegation cannot span multiple transactions, and once `B` is revealed, it is effectively retired from further use. 
+
+The specification already permits ignored trailing bytes after the `0x00` marker. Wallets can mitigate both exposure and linkage by introducing a unique random salt per UTXO. By structuring the Taproot tree so that delegation is pushed down one level alongside a fresh per-UTXO public key (`PK_i`) and a 32-byte nonce, privacy is preserved. The subtree for each output becomes `TapBranch(B, TapLeaf(V_DELEGATION, 0x00 || Nonce_i))`, and the root is `TapBranch(TapLeaf(PK_i CHECKSIG), Subtree_i)`. With this approach, unspent roots remain unscannable even after `B` is revealed. Solo spends or remaining WOTS outputs remain unlinkable due to the unique `PK_i` at depth one, which only exposes the corresponding `Subtree_i` upon spending. Consolidations continue to delegate securely at a deeper level, maintaining both privacy and flexibility within the protocol.</summary>
+    <published>2026-12-11T18:05:00+00:00</published>
+  </entry>
+</feed>
