@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>0</id>
+  <title>Re: Binding post-quantum keys to existing Bitcoin keys, with both signatures required on every spend (draft for review)</title>
+  <updated>2026-12-15T20:07:35.485076+00:00</updated>
+  <author>
+    <name>Shane Schreck</name>
+  </author>
+  <timestamp>2026-12-13 18:55:00+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>0</id>
+    <title>Re: Binding post-quantum keys to existing Bitcoin keys, with both signatures required on every spend (draft for review)</title>
+    <updated>2026-12-15T20:07:35.485107+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/CAFdBqFF9brx2PVUY6Q0Rv6xSH2BF0ApDrYh1k+616mhTfeqcZQ@mail.gmail.com/T/#u#me69d40e793360c4af92f7f48f889b77d2502892f" rel="alternate"/>
+    <summary>Draft 0.4 introduces significant refinements to the process of binding post-quantum cryptographic keys to Bitcoin transactions, focusing on both security and efficiency. The rule stipulates that both signatures associated with a bound key must commit to the entirety of the transaction, effectively narrowing what constitutes a valid spend. Taproot outputs are now required to include the post-quantum leg for script-path spends, while carrier outputs must be spent via their key path. Annex parsing is strictly defined down to the last byte, ensuring clear implementation. These tightened requirements have been tested against unmodified Bitcoin Core 32.1 nodes, and Lean’s kernel has formally verified several theorems concerning the validity of these spend rules.
+
+The design supports lighter weight operations, as detailed in sections 7.2 through 7.5. Four configuration options are evaluated under the same core rule, all subjected to the same node compatibility and attack scenarios. For instance, a single input and one Taproot output using ML-DSA-44 incurs a base weight of 4,193 units; optimizing by carrying the key once and removing length fields reduces this to 2,875 units, while switching to Falcon-512 brings it down further to 1,121 units. When managing multiple coins in a wallet, the system enables substantial aggregation: signing each coin individually with ML-DSA-44 costs 39,923 weight units, but aggregating to one signature for the entire wallet lowers this to 4,945 units. Additionally, a single commitment of 484 weight units can efficiently cover 1,000 future bindings, with each revealed at the appropriate time.
+
+Section 7.6 details an efficient proof system for block validation using hash-based proofs. This system ensures that every post-quantum signature required for a block’s transactions is present and valid, without altering the appearance of blocks for unmodified Bitcoin nodes since the signatures reside in annexes. The public inputs for validation include the witness root, spent outputs, previous bindings, transaction legs, genesis hash, block height, and count parameters. The mechanism prevents omitting necessary signatures or falsely declaring bound keys as unbound. In practical performance metrics, a full test block weighing 3,992,317 units containing 1,500 ML-DSA-44 signatures requires 3,630,000 bytes for the signatures and 223,580 bytes for the proof (the latter remains constant for varying signature counts). Verification takes just 0.013 seconds, compared to 0.106 seconds when checking signatures individually, and generating the proof requires approximately 1,407 seconds on eight H100 GPUs using RISC Zero 3.1.0.
+
+For further technical exploration, related discussions can be found in threads titled “Post Quantum Signatures and Scaling Bitcoin,” “Benchmarking SLH-DSA STARK Aggregation,” and Delving Bitcoin topic 2875. Section 10 of the draft outlines specific differences unique to this design. Peer review is particularly requested for the formal statement proved in section 7.6 and the signature reveal protocols described in section 7.5.
+
+This design and its innovations are documented in two U.S. provisional patent applications (No. 64/215,045 and No. 64/218,680) and are accompanied by a free, irrevocable license for use with Bitcoin and its test networks. Full documentation, including the paper, vectors, and scripts, is available at [https://aleeth.com/publications/binding-post-quantum-keys-to-bitcoin/](https://aleeth.com/publications/binding-post-quantum-keys-to-bitcoin/).</summary>
+    <published>2026-12-13T18:55:00+00:00</published>
+  </entry>
+</feed>
