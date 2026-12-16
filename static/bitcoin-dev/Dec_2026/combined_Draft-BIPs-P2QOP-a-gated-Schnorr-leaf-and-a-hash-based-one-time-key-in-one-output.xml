@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>2</id>
+  <title>Combined summary - Draft BIPs: P2QOP, a gated Schnorr leaf and a hash-based one-time key in one output</title>
+  <updated>2026-12-16T12:17:46.785486+00:00</updated>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <thread>
+    <message id="msg_1" depth="0" position="0" anchor="m9d4937ccc6132303978180217b997bf6be4d6ca4">
+      <author>Connor Avila</author>
+      <timestamp>2026-12-14 04:34:00+00:00</timestamp>
+    </message>
+    <message id="msg_2" depth="1" position="1" reply_to="Connor Avila" parent_id="mailing-list-2026-12-m9d4937ccc6132303978180217b997bf6be4d6ca4" anchor="m24bff826b968a6bb38ac8c7523c1d678fef75c91">
+      <author>hunterinvariants</author>
+      <timestamp>2026-12-16 00:16:00+00:00</timestamp>
+    </message>
+    <message id="msg_3" depth="2" position="2" reply_to="hunterinvariants" parent_id="mailing-list-2026-12-m24bff826b968a6bb38ac8c7523c1d678fef75c91" anchor="m7d12b0f58a7f76ddbb00453472bfc9c4d3a6936a">
+      <author>Connor Avila</author>
+      <timestamp>2026-12-16 02:19:00+00:00</timestamp>
+    </message>
+  </thread>
+  <link href="bitcoin-dev/Dec_2026/m9d4937ccc6132303978180217b997bf6be4d6ca4_Draft-BIPs-P2QOP-a-gated-Schnorr-leaf-and-a-hash-based-one-time-key-in-one-output.xml" rel="alternate"/>
+  <link href="bitcoin-dev/Dec_2026/m24bff826b968a6bb38ac8c7523c1d678fef75c91_Draft-BIPs-P2QOP-a-gated-Schnorr-leaf-and-a-hash-based-one-time-key-in-one-output.xml" rel="alternate"/>
+  <link href="bitcoin-dev/Dec_2026/m7d12b0f58a7f76ddbb00453472bfc9c4d3a6936a_Draft-BIPs-P2QOP-a-gated-Schnorr-leaf-and-a-hash-based-one-time-key-in-one-output.xml" rel="alternate"/>
+  <entry>
+    <id>2</id>
+    <title>Combined summary - Draft BIPs: P2QOP, a gated Schnorr leaf and a hash-based one-time key in one output</title>
+    <updated>2026-12-16T12:17:46.786038+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/CAOuFX62aUQOYAk6FgQ-KkKqxterDMXVGNB-D43feToprdp2PhA@mail.gmail.com/T/#m7d12b0f58a7f76ddbb00453472bfc9c4d3a6936a" rel="alternate"/>
+    <published>2026-12-14 04:34:00+00:00</published>
+    <summary>A recent discussion within the Bitcoin development community centers around enhancing output security in anticipation of quantum computing threats, specifically through a new design called Quantum Occluded Pair (QOP). QOP introduces a novel output type, P2QOP, utilizing witness version 3 as a placeholder. Each P2QOP program commits to two distinct keys: E, a conventional secp256k1 Schnorr key designed for everyday transactions, and W, a hash-based one-time signature scheme (WOTS+C at 128 bits) that remains independent of elliptic curve assumptions. The public key for E is not stored on chain but is instead recovered from the signature, in line with [starius's proposal](https://delvingbitcoin.org/t/2603), enabling compact witnesses. Importantly, each E leaf also binds a 16-byte secret known as the gate, derived from the W seed, which must be disclosed to spend coins via E. This mechanism ensures that even if a public key leaks through various wallet features, an attacker would still require the gate to claim the funds, making brute-force attacks computationally infeasible.
+When coins are spent through E, the gate is revealed and wallets retire that address permanently, preventing further exposure. For heightened resilience, every default address also encapsulates several W keys organized in a small tree structure—three for typical spends and a certificate key used for controlled recovery scenarios. These hash-based keys only appear on-chain upon use, offering both forward secrecy and post-quantum protection. In cases where secp256k1 is compromised, users can transition to spending through W without any forced migrations or consensus deadlines, unlike previous designs that required switching off vulnerable leaves. This flexibility extends to immediate use of W for those who prefer not to rely on E at all.
+The QOP approach has been carefully benchmarked. Spending costs, measured in virtual bytes (vB), are competitive: an E spend takes 66 vB, while a W spend requires 126.25 vB for a default address. Restoring a wallet after a break incurs a higher, one-time cost due to the need to traverse the key tree and establish new certificates. Notably, QOP does not impose a Tripwire or forced switch-off rule; coins secured by E remain protected as long as the gate remains unknown. If an address’s W leaves have been exhausted, subsequent coins are moved using a dated key, ensuring that all funds remain recoverable under future protocol changes.
+State management is integral to QOP’s resilience. Since W uses one-time signatures, signing devices must track used keys to prevent reuse, emulating the stateful approach seen in SHRINCS. However, backup and restoration are stateless; users need only the seed, and restoring a wallet involves moving funds to fresh addresses. A time-based structure organizes keys into eras and days, tying spendability to block heights and limiting double-spend risks after device loss. The protocol ensures that restored wallets cannot inadvertently sign twice with the same key, provided the date is accurately restored from the blockchain or host system.
+Handling multiple coins at a single address presents further technical refinements. Since a one-time key cannot sign for each input individually, QOP introduces hash type 0x04, allowing one signature to authorize an entire transaction when multiple inputs share the same scriptPubKey. This optimization modestly increases overall block space usage compared to Taproot, estimated at around 3.4% for typical traffic, but delivers significant security advantages.
+Device security and signature determinism also play a vital role. The randomness used for W signatures is fixed at the consensus level, eliminating covert channels for exfiltration. E keys, being standard Schnorr, continue to benefit from established anti-exfil protocols. Multisignature and Lightning applications leverage a dedicated opcode, OP_CHECKSIGQOP, subject to separate review and activation processes, supporting efficient multi-party authorizations.
+Operational considerations include the absence of xpubs, enhancing privacy and reducing attack surfaces. Address roots exported by devices enable watch-only wallets and multisig coordination without exposing derivation paths. The protocol mitigates rollback attacks by requiring devices to validate their own nodes before signing. Post-quantum resilience is balanced against practical trade-offs in fee structure, state management, and performance, such as compatibility with batch verification.
+The QOP specification acknowledges prior contributions and aligns with ongoing research in post-quantum cryptography, referencing work from Ethan Heilman, conduition, Javier Mateos, Espresso Systems, billymcbip, Anthony Towns, Mikhail Kudinov, and Jonas Nick, among others. Comprehensive resources are available, including three draft BIPs, Python and Rust reference implementations, a specialized Bitcoin Core branch, test vectors, and formal security arguments. Further materials and discussions can be accessed at the [Delving Bitcoin thread](https://delvingbitcoin.org/t/3650), [repository](https://github.com/AvilaLabs/qop), [</summary>
+  </entry>
+</feed>

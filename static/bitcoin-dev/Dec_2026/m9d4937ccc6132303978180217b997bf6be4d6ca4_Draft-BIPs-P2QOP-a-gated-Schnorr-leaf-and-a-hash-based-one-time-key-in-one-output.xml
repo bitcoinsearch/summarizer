@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>Draft BIPs: P2QOP, a gated Schnorr leaf and a hash-based one-time key in one output</title>
+  <updated>2026-12-16T12:17:23.666922+00:00</updated>
+  <author>
+    <name>Connor Avila</name>
+  </author>
+  <timestamp>2026-12-14 04:34:00+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>Draft BIPs: P2QOP, a gated Schnorr leaf and a hash-based one-time key in one output</title>
+    <updated>2026-12-16T12:17:23.666965+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/CAOuFX62aUQOYAk6FgQ-KkKqxterDMXVGNB-D43feToprdp2PhA@mail.gmail.com/T/#m9d4937ccc6132303978180217b997bf6be4d6ca4" rel="alternate"/>
+    <summary>QOP (Quantum Occluded Pair) is a proposed output type for Bitcoin that aims to address concerns related to public key exposure and the threat posed by quantum computing. QOP introduces a new output type, P2QOP, on witness version 3, designed as a forward-compatible placeholder. Each P2QOP program commits to two keys: E, a standard secp256k1 Schnorr key used for everyday transactions, and W, a set of hash-based one-time keys (WOTS+C) at 128 bits, which are independent of elliptic curve assumptions.
+
+The E key operates in a manner where its public key is recoverable from the signature, minimizing witness data and following starius’s proposal ([discussion](https://delvingbitcoin.org/t/2603)). In addition to the public key, E’s leaf also commits to a 16-byte secret called the gate, derived from W’s seed. Spending via E requires both the signature and the gate, meaning that even if a public key is leaked, an attacker would still need to discover the gate—posing a computational challenge of 2^128 operations (or 2^64 with Grover's algorithm). After a spend through E, the gate becomes public, prompting wallets to retire the address to avoid future vulnerability. The W key system is composed of several one-time keys structured in a small tree, enabling spends that remain secure even if secp256k1 is compromised. Coins can be moved through W without reliance on elliptic curve security, ensuring continuity in the face of cryptographic breaks.
+
+QOP avoids switch-off rules or tripwire mechanisms present in other proposals. Instead, it ensures that coins protected by the gate cannot be spent with only a leaked public key; only after an E spend (when the gate is revealed) does an address become exposed. Every address also holds W keys, so should E ever require deprecation, all coins can still be spent via W, circumventing forced migrations or consensus-imposed deadlines. This structure allows users the flexibility to migrate coins at their convenience or immediately utilize W for heightened post-quantum security.
+
+In terms of efficiency, QOP's default address size metrics show moderate increases over Taproot, with everyday spends through E costing 66 vB and spends through W at 126.25 vB. Additional coins sent to the same address incur lower incremental costs. The largest transaction form, the dated key used for wallet restores after a break, reaches 375.25 vB. These figures were benchmarked using a custom Bitcoin Core branch.
+
+State management in QOP leverages W’s stateful nature. The signing device tracks which one-time keys have been used, while backups remain stateless, requiring only the seed for recovery. Upon restoration, a wallet never signs with previously used keys; instead, it transfers coins once per address using either E (before a break) or a dated key (after a break). The certificate key within each address delegates authority to era keys, which in turn manage day keys. Consensus rules enforce a maturity window, allowing day keys to spend coins created at least 100 blocks before their valid day, mitigating risks associated with reorgs and key reuse. Accurate date retrieval is essential for safe wallet restoration, achieved by referencing the latest block or host-provided time.
+
+QOP addresses scenarios involving multiple coins at a single address by introducing hash type 0x04, permitting a single signature to cover all inputs from the same program within a transaction. This reduces redundancy and enhances efficiency, demonstrated by analysis of mainnet activity, where approximately 21.5% of inputs share scriptPubKeys within the same transaction. With this optimization, QOP incurs only about 3.4% more block space than all-Taproot chains for comparable traffic.
+
+Security considerations extend to signing devices. W signatures are deterministic, fully specified by the key and message, precluding random seed leaks through firmware—a concern raised in prior discussions ([Antoine's thread](https://delvingbitcoin.org/t/3338/206)). E, being a conventional Schnorr key, retains the need for anti-exfiltration protocols. For post-quantum multisig and Lightning Network applications, QOP introduces OP_CHECKSIGQOP, an opcode with a standalone draft for separate review or activation. For example, a 2-of-3 multisig spend weighs 225 vB, and a channel commitment spend clocks in at 244.25 vB.
+
+QOP’s design eliminates xpubs, preventing public key derivation from public data. Watch-only wallets and multisig coordinators operate from exported address roots, which can be validated independently by secondary devices. State retention for W is crucial, as a key reused for two messages could be forged after roughly 2^29 hashes. Wallets safeguard against rollback attacks by self-checking nodes before signing. E requires no state, while W enforces stricter operational discipline.
+
+Restoration protocols emphasize accuracy</summary>
+    <published>2026-12-14T04:34:00+00:00</published>
+  </entry>
+</feed>
