@@ -2,28 +2,33 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>2</id>
   <title>Combined summary - [BIP Proposal] PSBT Fields for BIP 445 FROST Signing</title>
-  <updated>2026-12-16T12:17:59.577740+00:00</updated>
+  <updated>2026-12-17T06:57:29.356564+00:00</updated>
   <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
   <thread>
     <message id="msg_1" depth="0" position="0">
       <author>Jean Pablo</author>
       <timestamp>2026-12-15 17:09:00+00:00</timestamp>
     </message>
-    <message id="msg_2" depth="1" position="1" reply_to="Jean Pablo" parent_id="mailing-list-2026-12-m1ca8a45001332e2f7592e15d74db8e8ce8990a6a" anchor="m8478fb3f5ee5feadcbadb47dc1e96517625dcdf8">
+    <message id="msg_2" depth="1" position="1" reply_to="Jean Pablo" parent_id="mailing-list-2026-12-m1ca8a45001332e2f7592e15d74db8e8ce8990a6a">
       <author>hunterinvariants</author>
       <timestamp>2026-12-15 23:58:00+00:00</timestamp>
+    </message>
+    <message id="msg_3" depth="2" position="2" reply_to="hunterinvariants" parent_id="mailing-list-2026-12-m8478fb3f5ee5feadcbadb47dc1e96517625dcdf8" anchor="m56659c937162f60f2cf8e701302a50a4034d5ab1">
+      <author>Jean Pablo</author>
+      <timestamp>2026-12-16 14:01:00+00:00</timestamp>
     </message>
   </thread>
   <link href="bitcoin-dev/Dec_2026/m1ca8a45001332e2f7592e15d74db8e8ce8990a6a_-BIP-Proposal-PSBT-Fields-for-BIP-445-FROST-Signing.xml" rel="alternate"/>
   <link href="bitcoin-dev/Dec_2026/m8478fb3f5ee5feadcbadb47dc1e96517625dcdf8_-BIP-Proposal-PSBT-Fields-for-BIP-445-FROST-Signing.xml" rel="alternate"/>
+  <link href="bitcoin-dev/Dec_2026/m56659c937162f60f2cf8e701302a50a4034d5ab1_-BIP-Proposal-PSBT-Fields-for-BIP-445-FROST-Signing.xml" rel="alternate"/>
   <entry>
     <id>2</id>
     <title>Combined summary - [BIP Proposal] PSBT Fields for BIP 445 FROST Signing</title>
-    <updated>2026-12-16T12:17:59.578202+00:00</updated>
-    <link href="https://gnusha.org/pi/bitcoindev/CADdN2+ScEWD=DVJfKn70h_SEpweJxRghGRD0nc9i0Y+W8=D3Ew@mail.gmail.com/T/#m8478fb3f5ee5feadcbadb47dc1e96517625dcdf8" rel="alternate"/>
+    <updated>2026-12-17T06:57:29.356796+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/cf6b0cdb-37f9-452d-a83c-5565670565f2n@googlegroups.com/T/#m56659c937162f60f2cf8e701302a50a4034d5ab1" rel="alternate"/>
     <published>2026-12-15 17:09:00+00:00</published>
-    <summary>A new draft proposal has emerged to define Partially Signed Bitcoin Transaction (PSBT) fields tailored for FROST signing, addressing an absence in the original BIP 445 specification. This development introduces specific PSBT fields necessary for FROST operations, aligning with the standards set by BIP 373 regarding public nonces and partial signature management. The addition of a field that explicitly records the set of signers chosen by the updater offers enhanced transparency and operational flexibility during the multi-party signing process. This initial scope is concentrated on the key path, catering to advanced cryptographic workflows that benefit from such structuring.
-Testing has validated that transactions produced using the reference implementation conform to Bitcoin Core’s requirements on the regtest network, confirming that the proposed changes do not disrupt compatibility and are suitable for practical experimentation. The community is invited to review the proposal, which can be accessed at [this GitHub link](https://github.com/jeanpablojp/bips/blob/frost-psbt/bip-frost-psbt.mediawiki), and provide constructive feedback to refine the approach further.
-Discussion has also arisen around the semantics of merging PSBT_GLOBAL_TX_MODIFIABLE flags when combining PSBTs in FROST contexts. The current reference implementation intersects the Inputs/Outputs Modifiable flags and unions Has SIGHASH_SINGLE, a behavior described under Test Vectors in the draft. There is a suggestion to formalize this merge behavior as normative for FROST-aware combiners to prevent scenarios where modifications disabled under BIP 370 could inadvertently be re-enabled when combining PSBTs containing FROST partial signatures. Including comprehensive test vectors that explore combining PSBT copies in multiple orders would further clarify intended outcomes and bolster interoperability. Community input is sought on whether these behaviors should be strictly defined or left as implementation-specific decisions.</summary>
+    <summary>A new draft proposal seeks to enhance the functionality of Partially Signed Bitcoin Transactions (PSBT) by introducing fields specifically designed for FROST signing. This development addresses a notable omission in BIP 445, which did not previously define such fields for FROST. The full draft can be reviewed at [this GitHub link](https://github.com/jeanpablojp/bips/blob/frost-psbt/bip-frost-psbt.mediawiki). Aligning with the standards established in BIP 373 regarding public nonces and partial signatures, the proposal ensures consistency across different cryptographic protocols. Furthermore, the addition of a field to specify the set of signers selected by the updater adds clarity and flexibility, particularly important during collaborative signing processes. The current scope is confined to the key path, making it especially relevant for advanced signing workflows. Preliminary testing demonstrates that transactions using the reference implementation are successfully validated by a Bitcoin Core node operating in regtest mode, underscoring the proposal’s compatibility and readiness for broader review and refinement.
+The draft also emphasizes the need for clear semantics when merging PSBT_GLOBAL_TX_MODIFIABLE flags within the Combiner section. Presently, the reference implementation manages these flags through intersection while applying a union operation for Has SIGHASH_SINGLE, a behavior detailed under Test Vectors in the specification. However, this leaves significant discretion to implementers, potentially resulting in ambiguity—particularly if a PSBT containing a FROST partial signature is merged with an earlier version. Such scenarios risk inadvertently re-enabling inputs or outputs modification permissions that were previously disabled by a signer, as highlighted in BIP 370. By adopting and formalizing the current merge approach as normative for FROST-aware combiners, predictable and secure transaction handling is promoted. This is critical in multi-party signing workflows where explicit constraints must be maintained. To facilitate correct implementation and improve interoperability, the inclusion of a test vector illustrating the outcome of combining two transaction copies in both possible orders has been proposed.
+Discussion extends to whether the community should retain implementation-defined merge behaviors or move towards standardization for greater security and reliability. Reference materials now include three vectors that are combined in both orders, as shown in the Combiner section at [this updated draft location](https://github.com/jeanpablojp/bips/blob/frost-psbt/bip-frost-psbt.mediawikicombiner). Since BIP 370 currently lacks explicit rules on this aspect, a parallel proposal has been submitted at [this pull request](https://github.com/bitcoin/bips/pull/2425). If the rule is adopted in BIP 370, it will be removed from the FROST-PSBT draft, as the more general standard would then apply. These enhancements collectively aim to support robust, secure usage of PSBTs as the ecosystem evolves to include sophisticated signing protocols like FROST.</summary>
   </entry>
 </feed>
