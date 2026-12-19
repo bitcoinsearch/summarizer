@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>Re: [Proposal] P2MR ML-DSA-65 Transaction Authorization</title>
+  <updated>2026-12-19T06:04:31.868142+00:00</updated>
+  <author>
+    <name>Louise Bishop</name>
+  </author>
+  <timestamp>2026-12-07 11:20:00+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>Re: [Proposal] P2MR ML-DSA-65 Transaction Authorization</title>
+    <updated>2026-12-19T06:04:31.868171+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/179756304011.46640.16139985104275233944@gmail.com/T/#u#mbfe431c2a8f7ab466a2134101858bce5e241d2ed" rel="alternate"/>
+    <summary>Selecting a leaf version within P2MR is preferable to introducing a new witness version, especially given the scarcity and one-way nature of witness versions. Utilizing leaves allows for multiple signature schemes—such as ML-DSA, SLH-DSA, or hybrids—to coexist within a single tree structure. This design grants wallets the flexibility to choose an appropriate scheme for each spending event, thereby retaining future extensibility and adaptability.
+
+When considering transaction digests and the ALL-only sighash mode, Bitcoin's current practice involves signing 32-byte SHA-256 digests, which provide a 128-bit collision resistance. Unless there are unique threat models specific to ML-DSA-65 that necessitate stronger guarantees, this level of security remains consistent with existing standards. However, restricting signatures to ALL-only mode eliminates the ability for users to bump transaction fees on pre-signed transactions, a crucial feature for inheritance and recovery scenarios where pre-signed transactions may be held for extended periods. In such cases, ensuring an anchor output for Child Pays For Parent (CPFP) becomes necessary to prevent transactions from getting stuck due to outdated feerates. Future improvements could include specifying these considerations in the technical specification or planning additional sighash modes like SINGLE|ANYONECANPAY.
+
+Verification cost is another important factor. If the transcript encompasses all transaction inputs and outputs and is fully hashed for every input, overall hashing complexity increases quadratically with the number of inputs and the size of the transaction. This quadratic hashing issue was previously addressed in BIP 143 and BIP 341 by precomputing shared transaction components—such as prevouts, amounts, sequences, and outputs—which significantly reduced computational overhead. Adopting similar optimizations in new designs would help avoid imposing strict per-block data caps, such as the 16 MiB limit.
+
+Addressing recovery-path requirements, particularly from the perspective of inheritance, involves three primary considerations: implementing a delay so the recovery leaf activates only after a relative timelock, providing a mechanism for the owner to halt the process (typically by spending before the timelock expires or periodically refreshing the timelock), and restricting payouts to a designated beneficiary if required. The large size of ML-DSA-65 signatures, at over 3 KB each plus nearly 2 KB per key, makes frequent refreshes costly in terms of witness data—around 5.3 KB or 1,300 vbytes per refresh. While manageable for infrequent use, this overhead poses challenges for more responsive dead-man’s switch implementations. Clarification is needed regarding whether the proposed specification includes support for recovery leaves with CheckSequenceVerify (CSV) conditions, or if reference test vectors exist for such scenarios. Further resources and ongoing discussions can be found in the draft proposal at [this GitHub link](https://github.com/strangerschool/bips/blob/bip-pq-succession/bip-pq-succession.md) and the related forum thread at [Delving Bitcoin](https://delvingbitcoin.org/t/post-quantum-succession-for-outputs-that-cannot-migrate-heirs-delegates-and-the-bip-361-cutoff/3261).</summary>
+    <published>2026-12-07T11:20:00+00:00</published>
+  </entry>
+</feed>

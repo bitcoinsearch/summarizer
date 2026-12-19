@@ -1,0 +1,32 @@
+<?xml version="1.0" ?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>2</id>
+  <title>Combined summary - [BIP draft] Post-Quantum Signature Opcode for P2MR (v1: ML-DSA-44)</title>
+  <updated>2026-12-19T06:05:05.752126+00:00</updated>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <thread>
+    <message id="msg_1" depth="0" position="0">
+      <author>everest</author>
+      <timestamp>2026-12-12 07:24:00+00:00</timestamp>
+    </message>
+    <message id="msg_2" depth="1" position="1" reply_to="everest9812" parent_id="mailing-list-2026-12-m10c7032f36f0f4ced7cf7c2605090fd5bd1d19be" anchor="m99452ce2b7b78916d0c82328568bb37123ac8cfc">
+      <author>everest9812</author>
+      <timestamp>2026-12-18 03:05:00+00:00</timestamp>
+    </message>
+  </thread>
+  <link href="bitcoin-dev/Dec_2026/m10c7032f36f0f4ced7cf7c2605090fd5bd1d19be_-BIP-draft-Post-Quantum-Signature-Opcode-for-P2MR-v1-ML-DSA-44-.xml" rel="alternate"/>
+  <link href="bitcoin-dev/Dec_2026/m99452ce2b7b78916d0c82328568bb37123ac8cfc_-BIP-draft-Post-Quantum-Signature-Opcode-for-P2MR-v1-ML-DSA-44-.xml" rel="alternate"/>
+  <entry>
+    <id>2</id>
+    <title>Combined summary - [BIP draft] Post-Quantum Signature Opcode for P2MR (v1: ML-DSA-44)</title>
+    <updated>2026-12-19T06:05:05.752361+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/6b1cf69f.70c5917f.1ee939.9d55@mx.google.com/T/#m99452ce2b7b78916d0c82328568bb37123ac8cfc" rel="alternate"/>
+    <published>2026-12-12 07:24:00+00:00</published>
+    <summary>BIP-360, also referred to as P2MR, brings forward a significant advancement in Bitcoin output security by removing the Taproot key path. This modification ensures that outputs are committed solely to a script-tree root, thereby enhancing long-term key confidentiality and preventing accidental or malicious exposure of keys while funds remain unspent. While BIP-360 does not directly address the challenge posed by quantum computers, it sets the groundwork for future-proofing Bitcoin's security model.
+A draft proposal builds on this foundation by introducing OP_CHECKSIGPQ, a new tapscript opcode dedicated to quantum-resistant signature verification. This opcode is designed to validate ML-DSA-44 signatures, which comply with FIPS 204 standards and utilize the established BIP-342 sighash construction. The implementation strategy commits only to the hash of the public key within the P2MR script tree. Upon spending, the associated ML-DSA public key and its matching signature are revealed in the witness, limiting the window of key exposure and mitigating potential attack vectors such as mempool-based exploits. Importantly, this approach achieves post-quantum security at the point of spending without the need to introduce a new output type. Activation leverages an existing OP_SUCCESS opcode, allowing integration via a soft fork, which preserves backward compatibility across the network.
+The technical documentation and reference materials are made openly accessible for community review and testing. The full draft can be reviewed on GitHub at [bip-post-quantum-signature.mediawiki](https://github.com/everest-an/bips/blob/bip-p2mr-pq-signature/bip-post-quantum-signature.mediawiki). For practical experimentation, a non-normative Python reference implementation, along with eight Known Answer Test (KAT) vectors—each re-verified with an independent Rust implementation—are available at [bip-p2mr-pq-signature-refimpl](https://github.com/everest-an/bips/tree/bip-p2mr-pq-signature-refimpl). Ongoing development and feedback are tracked through the draft pull request found at [bitcoin/bips/pull/2381](https://github.com/bitcoin/bips/pull/2381).
+Several critical areas require careful consideration in refining this proposal. ML-DSA-44 has been selected as the initial candidate due to its finalized standardization, simplicity of audit, and avoidance of floating-point operations. In contrast, Falcon-512, though offering smaller signatures, presents complications including pending FIPS approval and susceptibility to floating-point side-channel vulnerabilities. SLH-DSA is mentioned as a conservative yet less practical alternative given its notably larger signature size of approximately 7.9 KB. Additional design questions revolve around the optimal method of protocol integration—such as choosing between adding a new opcode, employing a new leaf version, or defining a distinct output type—and selecting the default security level between NIST category 2 (ML-DSA-44) and category 3 (ML-DSA-65), the latter providing stronger cryptographic assurances. Network performance and safety are also addressed, as each input verification using these schemes is estimated to require roughly 21 microseconds, a factor in assessing denial-of-service risk and overall scalability.
+Collaborative development is emphasized, as recent prototypes and proposals, including Darky's P2MR + PQ opcode regtest and Song's P2MR ML-DSA-65, share considerable overlap with this draft. Efforts are underway to consolidate useful elements from each initiative, particularly focusing on rigorous test coverage. Notably, comprehensive test suites have been developed, comprising eight ML-DSA-44 KAT vectors, each accompanied by nine negative test cases addressing a variety of tampering and error scenarios. These resources support robust regression testing and are available in the [reference implementation repository](https://github.com/everest-an/bips/tree/bip-p2mr-pq-signature-refimpl). Feedback remains vital, especially regarding the choice between ML-DSA-44 and ML-DSA-65, and the preferred method for protocol extension, as these decisions will shape the pathway toward Bitcoin’s transition to post-quantum security.
+Final migration strategies and deprecation timelines will be governed separately under BIP-361, allowing clear delineation between the responsibilities of each proposal and ensuring a structured progression toward enhanced cryptographic resilience.</summary>
+  </entry>
+</feed>

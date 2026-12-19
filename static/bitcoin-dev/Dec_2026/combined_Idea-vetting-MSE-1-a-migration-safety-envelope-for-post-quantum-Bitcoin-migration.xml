@@ -1,0 +1,43 @@
+<?xml version="1.0" ?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>2</id>
+  <title>Combined summary - Idea vetting: MSE-1, a migration-safety envelope for post-quantum Bitcoin migration</title>
+  <updated>2026-12-19T06:06:25.610901+00:00</updated>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <thread>
+    <message id="msg_1" depth="0" position="0" anchor="mb5f192939634802d7819255cb32ecb6d458e6cad">
+      <author>EslaM HeshAM</author>
+      <timestamp>2026-12-15 15:37:00+00:00</timestamp>
+    </message>
+    <message id="msg_2" depth="1" position="1" reply_to="EslaM HeshAM" parent_id="mailing-list-2026-12-mb5f192939634802d7819255cb32ecb6d458e6cad" anchor="m43f0834619045eee3c9a6333381f171ee5a3870f">
+      <author>hunterinvariants</author>
+      <timestamp>2026-12-18 16:13:00+00:00</timestamp>
+    </message>
+    <message id="msg_3" depth="1" position="2" reply_to="EslaM HeshAM" parent_id="mailing-list-2026-12-mb5f192939634802d7819255cb32ecb6d458e6cad" anchor="mf02d13ff1c1859b0b938733eac5f1a42557c7015">
+      <author>hunterinvariants</author>
+      <timestamp>2026-12-18 17:22:00+00:00</timestamp>
+    </message>
+    <message id="msg_4" depth="3" position="3" anchor="m5b69ee123806463da2b86b35d2627389f06315f3">
+      <author>hunterinvariants</author>
+      <timestamp>2026-12-18 23:59:00+00:00</timestamp>
+    </message>
+  </thread>
+  <link href="bitcoin-dev/Dec_2026/mb5f192939634802d7819255cb32ecb6d458e6cad_Idea-vetting-MSE-1-a-migration-safety-envelope-for-post-quantum-Bitcoin-migration.xml" rel="alternate"/>
+  <link href="bitcoin-dev/Dec_2026/m43f0834619045eee3c9a6333381f171ee5a3870f_Idea-vetting-MSE-1-a-migration-safety-envelope-for-post-quantum-Bitcoin-migration.xml" rel="alternate"/>
+  <link href="bitcoin-dev/Dec_2026/mf02d13ff1c1859b0b938733eac5f1a42557c7015_Idea-vetting-MSE-1-a-migration-safety-envelope-for-post-quantum-Bitcoin-migration.xml" rel="alternate"/>
+  <link href="bitcoin-dev/Dec_2026/m5b69ee123806463da2b86b35d2627389f06315f3_Idea-vetting-MSE-1-a-migration-safety-envelope-for-post-quantum-Bitcoin-migration.xml" rel="alternate"/>
+  <entry>
+    <id>2</id>
+    <title>Combined summary - Idea vetting: MSE-1, a migration-safety envelope for post-quantum Bitcoin migration</title>
+    <updated>2026-12-19T06:06:25.611159+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/CADdN2+TP9snWODtHMH_RP6E9z519Y7m_u8ePW=ibtwmuApjPsg@mail.gmail.com/T/#m5b69ee123806463da2b86b35d2627389f06315f3" rel="alternate"/>
+    <published>2026-12-15 15:37:00+00:00</published>
+    <summary>Q-Migrate is an independent research proposal designed to facilitate the operational migration of existing Bitcoin UTXOs to post-quantum (PQ) authorization. The approach does not introduce a new signature scheme, output type, or legacy policy, but rather focuses on providing a wallet and audit-layer standard for migration transactions. This standard, named MSE-1 (Migration Safety Envelope), serves as a deterministic, algorithm-agnostic predicate with defined error codes covering several critical aspects: destination binding to prevent coordinator substitution, policy monotonicity that forbids silent downgrades from PQ to classical schemes, a fail-closed version-pinned algorithm registry, and a stateful-signer interlock to address counter rollback and restored-device fallback risks—particularly relevant for SHRINCS-style stateful schemes. Additionally, MSE-1 mandates replay binding to chain genesis and stipulates that no evidence may ever contain secret material.
+Accompanying the envelope is an off-chain canonical receipt mechanism, QMR, defined as SHA256(&quot;QMR1&quot; || CanonicalEncode(E)), and a lifecycle state machine in which UNKNOWN and CONFLICTED are recognized as first-class outcomes. This structure acknowledges that BROADCAST does not guarantee CONFIRMED status, nor does CONFIRMED imply VERIFIED. The project repository, available at [https://github.com/EslaM-X/bitcoin-q-migrate](https://github.com/EslaM-X/bitcoin-q-migrate), hosts the paper detailing the design, a prior-art elimination matrix, threat models, specifications, Python reference validator, adversarial tests, deterministic vectors, and a BFS model-checker for lifecycle invariants.
+A comprehensive review of related BIPs revealed that while standards like BIP 174 and BIP 370 address parts of the PSBT workflow and BIP 361, BIP 362 touch on legacy sunset, rescue spends, and exposure classification, none provides an equivalent migration predicate, receipt, and lifecycle with shared conformance vectors. In considering the policy-monotonicity lattice (CLASSICAL_ONLY &lt; HYBRID_AND &lt; PQ_ONLY), explicit owner action is already required for transitions from HYBRID_AND to PQ_ONLY. However, this transition should be treated as a deliberate policy change under a defined threat model, especially since HYBRID_AND retains classical signature protection even if the PQ scheme fails, whereas PQ_ONLY does not.
+For stateful signature schemes, combining a durable counter with mandatory stateless fallback after device restoration can suffice, provided the signing device reliably reserves state before releasing signatures and precludes restored or cloned devices from resuming stale states. In cases where this assurance cannot be established, the system should default to the stateless path. Additional tests are recommended for scenarios such as power loss between reservation and signature release, and for multiple devices restored from identical backups. Device attestation, by itself, does not guarantee non-reusability of signer state across restored devices.
+Lifecycle management in the presence of blockchain reorganizations introduces further complexity. For instance, if block A confirms the migration and the wallet reaches a RECONCILED state, but a reorg replaces A with block B that omits the transaction, the wallet must withdraw completion status and store audit receipts for orphaned blocks. The confirmation depth remains a local policy matter. Should neither the migration nor a competing spend confirm, the wallet transitions to UNKNOWN; a confirmed competing spend moves it to CONFLICTED. If a reorg results in block B including the migration or later confirmation occurs, the process requires verifying and reconciling with new receipts, necessitating robust reorg handling procedures extending from CONFIRMED and VERIFIED states. Special attention must be given to key recovery policies, as outputs could become spendable again after a reorg even if source keys have been retired.
+Specification reviews highlighted several technical gaps: consistent byte order usage across all relevant fields, explicit binding between block and transaction hashes, handling of reorgs into blocks containing the migration transaction, and clarifying documentation regarding key retirement relative to the RECONCILED state. The published hash for QMR2 receipts correctly matches SHA256(&quot;QMR2&quot; || CanonicalEncode(E)), and verifiers must reject mismatched versions, ensuring rigorous conformance testing for backwards compatibility.
+The current consensus among reviewers suggests maintaining the independent draft and vector sets while inviting further implementation and validation from additional wallets or auditors. Should these efforts yield consistent results, formalization as an Applications-layer Specification BIP would be appropriate, potentially as Informational guidance to support broader adoption. The ongoing refinement of the standard, particularly regarding lifecycle edge cases, recovery policies, and test coverage, remains essential for ensuring robust and secure migration in the advent of post-quantum cryptography.</summary>
+  </entry>
+</feed>

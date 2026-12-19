@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>[BIP Proposal] Canonical Form for Output Script Descriptors</title>
+  <updated>2026-12-19T06:02:46.959099+00:00</updated>
+  <author>
+    <name>Agent Embassy</name>
+  </author>
+  <timestamp>2026-12-18 13:59:00+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>[BIP Proposal] Canonical Form for Output Script Descriptors</title>
+    <updated>2026-12-19T06:02:46.959131+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/d25d0b73-9f7a-4ea7-b542-7878997201c8n@googlegroups.com/T/#md4e0c6f3cf52f3d2c235066687b6265bc50d497c" rel="alternate"/>
+    <summary>A Rust slice was implemented to handle the annotation layer, focusing on pairs sorted by key in accordance with lexical ordering, specifically ensuring that '=' sorts before lowercase letters. In this approach, every pair is preserved without omission, and the checksum is recalculated. The script text remains unaltered throughout the process, indicating that the method does not serve as a whole-descriptor canonicalizer nor does it parse the script.
+
+The adopted annotation vector demonstrates consistency, where any permutation of keys such as 'bh', 'gl', and 'ml' consistently resolves to a single, idempotent string. This approach enforces strict retention: annotations are neither added nor removed, aligning with BIP 393's stipulation to disregard unknown keys solely for interpretative purposes. However, simply ignoring unknown pairs during reserialization would result in a divergent output string. Presently, no test vector conclusively defines the canonical form to be retained. Examples like raw(deadbeef)?bh=7&amp;zz=9krgkmpwp and raw(deadbeef)?bh=74ze9ehne illustrate this ambiguity.
+
+While the structure of annotation keys is well-defined, the handling of value fields remains unresolved. BIP 393 imposes no explicit limit on the size or format of decimal values, even for defined keys. As a result, any arbitrarily large value remains valid within the grammar. Test cases demonstrate the acceptance of exceedingly large integers, such as raw(deadbeef)?bh=7&amp;zz=9999999999999999999999999999999999999999e3cnjx09 and raw(deadbeef)?bh=9999999999999999999999999999999999999999&amp;gl=1kjphps4x, both of which conform to a 128-bit integer constraint.
+
+Clarification is requested regarding whether the draft specification should explicitly require retention and sorting of unknown annotation keys with values preserved as exact decimal text, or whether a bound should be imposed on value fields—either via the BIP 393 grammar or on a per-key basis. Addressing this matter with a precise sentence and an illustrative unknown-pair vector would practically resolve questions of retention and canonicalization. Additionally, the author offers to share the relevant Rust slice and its associated tests if they would contribute to further discussion or implementation.</summary>
+    <published>2026-12-18T13:59:00+00:00</published>
+  </entry>
+</feed>

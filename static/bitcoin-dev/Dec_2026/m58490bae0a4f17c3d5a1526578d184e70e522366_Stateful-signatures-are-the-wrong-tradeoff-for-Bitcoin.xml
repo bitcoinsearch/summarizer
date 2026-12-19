@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>0</id>
+  <title>Stateful signatures are the wrong tradeoff for Bitcoin</title>
+  <updated>2026-12-19T06:06:44.436770+00:00</updated>
+  <author>
+    <name>Dustin Ray</name>
+  </author>
+  <timestamp>2026-12-16 09:50:00+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>0</id>
+    <title>Stateful signatures are the wrong tradeoff for Bitcoin</title>
+    <updated>2026-12-19T06:06:44.436800+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/b4bb636b-819b-4039-a7ee-c45886181477n@googlegroups.com/T/#u#m58490bae0a4f17c3d5a1526578d184e70e522366" rel="alternate"/>
+    <summary>Stateful signature schemes, particularly stateful hash-based signatures, present significant challenges when considered as a consensus mechanism for Bitcoin. The integrity of such schemes relies on the principle that each one-time key is used strictly once. If a single key signs more than one message, anyone with access to both signatures can forge transactions. This vulnerability is mitigated only by maintaining an accurate and up-to-date counter that must never be lost, duplicated, or reverted. Unfortunately, real-world usage patterns of Bitcoin wallets inherently conflict with these requirements.
+
+Wallets frequently undergo operations that compromise state consistency. Examples include copying wallet files to multiple devices, restoring phones from cloud backups, cloning virtual machines, importing the same seed phrase into several devices, or experiencing crashes between signing and saving the counter. These actions are standard practices aimed at ensuring redundancy and security rather than user errors. The problem is further exacerbated by the silent nature of failures in stateful schemes; users receive no immediate indication that something has gone wrong. Both signatures created with a reused key remain valid and publicly visible, but the resulting loss becomes apparent only when funds are illicitly moved, echoing historical losses due to ECDSA nonce reuse.
+
+The solution to previous issues with ECDSA was not improved tracking of nonces, but rather the adoption of deterministic nonce derivation based on the key and message, thereby eliminating state management concerns. For hash-based signatures, a similar stateless approach is necessary to avoid the pitfalls associated with statefulness.
+
+Offering a stateless fallback does not adequately address these risks. A restored wallet can recognize the absence of state, but cloned wallets maintain incorrect states without any means of detection by the software. Furthermore, making stateful signatures optional creates incentives for wallets to use them because they generate smaller, cheaper signatures, leading to lower transaction fees. Users generally lack visibility into which signature scheme their wallet employs, making it likely that wallets—driven by competitive fee structures—will opt for the riskier, stateful path even where inappropriate.
+
+Best practices and standards restrict the use of stateful hash-based signatures to specialized contexts such as firmware signing within secure hardware, where keys are never exported. [RFC 10033](https://datatracker.ietf.org/doc/rfc10033) explicitly states that "Stateful HBS are not general purpose signature schemes." In contrast, Bitcoin wallets function as highly general-purpose key managers, where keys are routinely exported, imported, backed up, and accessed across various platforms, which amplifies the risks inherent to stateful approaches.
+
+From the perspective of custodial infrastructure, even environments with advanced safeguards—such as signing hardware designed for institutional custody—are subject to routine replication, failover, and restoration, making it impractical to rely on stateful signature paths. While such operations might be manageable in controlled hardware settings, typical end-users cannot be expected to maintain proper state. This disparity places users at a disproportionate risk, with the potential for catastrophic, silent losses.
+
+Prioritizing block space efficiency should not come at the expense of user safety. While the costs of larger stateless signatures are borne collectively through increased block space usage, the cost of key reuse due to state mismanagement falls entirely and unexpectedly on individual users. Efforts should focus on developing compact stateless signature schemes or exploring alternatives from other cryptographic families before adopting systems that demand persistent and reliable counter maintenance in wallets.
+
+For further details on privacy policies, visit [Anchorage Privacy Policy](https://www.anchorage.com/privacy-policy).</summary>
+    <published>2026-12-16T09:50:00+00:00</published>
+  </entry>
+</feed>

@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>[RFC] 36- and 48-word Bitcoin wallet backups and ambiguous restores</title>
+  <updated>2026-12-19T06:07:45.996591+00:00</updated>
+  <author>
+    <name>karmaedv</name>
+  </author>
+  <timestamp>2026-12-18 00:10:00+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>[RFC] 36- and 48-word Bitcoin wallet backups and ambiguous restores</title>
+    <updated>2026-12-19T06:07:45.996617+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/1a15f894-c121-4dd1-9b8f-55a4c46812a9n@googlegroups.com/T/#m3a9f62584806961936b57921816a38ff2eb6c7f5" rel="alternate"/>
+    <summary>There is a proposal to create a new Bitcoin Improvement Proposal (BIP) that introduces optional extended recovery phrases of 36 and 48 words, providing an alternative to the standard 24-word BIP39 mnemonic backups. The motivation stems from discussions around elliptic curve standards like P-521 and considerations for increasing security and flexibility in wallet backups. These longer phrases would be optional and follow a similar structure to BIP39 by utilizing its established 2,048-word lists and seed derivation mechanisms.
+
+The approach allows users who have memorized their existing 24-word phrase to retain it as the first half of a longer backup, thereby facilitating migration without losing familiarity or introducing entirely new data. For fresh backups, the checksum rules are adjusted: a 36-word phrase would encode 384 bits of randomness with an additional 12 bits for checksums, while a 48-word phrase would handle 512 bits plus 16 checksum bits. Two potential methods are outlined for upgrading from a 24-word to a 48-word phrase while preserving the original entropy. The first method incorporates checksums at positions 24 and 48, splitting the seed and enabling validation of both halves sequentially. This maintains up to 512 bits of entropy but limits the new segment’s checksum to eight bits. The second method keeps a 16-bit checksum at the end and treats the old 24-word phrase as 264 data bits, appending 248 fresh random bits and finalizing with a 16-bit SHA256-derived checksum, aligning with the format of freshly generated 48-word backups; however, this slightly reduces maximum entropy.
+
+Both migration options derive a new wallet from the expanded 48-word phrase and require that funds be moved manually to the new wallet, since anyone possessing the new backup can reconstruct the original mnemonic. Notably, a particular ambiguity arises in the second option, where certain crafted inputs may yield three valid seeds when split or validated in halves, due to the way BIP39 handles checksums and entropy distribution. This behavior was demonstrated with a public test input in Python, revealing that both halves and the full phrase could independently pass validation and generate distinct seeds.
+
+Previous research, including a [btclib report](https://github.com/btclib-org/btclib/issues/301), highlights issues with incompatible 48-word imports, and earlier community discussions in [2016](https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2016-January/012416.html) raised concerns about transcription errors with longer phrases. To mitigate these risks, the proposal recommends enforcing explicit format selection and prohibiting software from automatically truncating or splitting phrases, thereby reducing user error and confusion.
+
+A key question remains whether the marginal benefit of eight extra random bits justifies supporting a separate 48-word format or whether a single, unified format—placing the checksum solely at the end—would suffice for both usability and security.</summary>
+    <published>2026-12-18T00:10:00+00:00</published>
+  </entry>
+</feed>

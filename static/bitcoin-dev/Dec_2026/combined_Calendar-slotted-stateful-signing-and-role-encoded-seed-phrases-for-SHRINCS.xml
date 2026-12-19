@@ -1,0 +1,53 @@
+<?xml version="1.0" ?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>2</id>
+  <title>Combined summary - Calendar-slotted stateful signing and role-encoded seed phrases for SHRINCS</title>
+  <updated>2026-12-19T06:07:28.699469+00:00</updated>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <thread>
+    <message id="msg_1" depth="0" position="0">
+      <author>Brian Goss</author>
+      <timestamp>2026-12-17 02:55:00+00:00</timestamp>
+    </message>
+    <message id="msg_2" depth="1" position="1" reply_to="Brian Goss" parent_id="mailing-list-2026-12-md6539884c736054b96a12561160ce6a1de2d2c6d" anchor="m23827f69892ff83eedd7080744ff952f09a943fa">
+      <author>Connor Avila</author>
+      <timestamp>2026-12-17 04:31:00+00:00</timestamp>
+    </message>
+    <message id="msg_3" depth="2" position="2" reply_to="Connor Avila" parent_id="mailing-list-2026-12-m23827f69892ff83eedd7080744ff952f09a943fa" anchor="m2177d23451e641aa73c6a8648c8a2abe4b355b49">
+      <author>Brian Goss</author>
+      <timestamp>2026-12-18 01:28:00+00:00</timestamp>
+    </message>
+    <message id="msg_4" depth="3" position="3" reply_to="Brian Goss" parent_id="mailing-list-2026-12-m2177d23451e641aa73c6a8648c8a2abe4b355b49" anchor="m1624fa692f2e61c8ed7e57badfff8283705b24d3">
+      <author>Connor Avila</author>
+      <timestamp>2026-12-18 02:11:00+00:00</timestamp>
+    </message>
+    <message id="msg_5" depth="1" position="4" reply_to="Brian Goss" parent_id="mailing-list-2026-12-md6539884c736054b96a12561160ce6a1de2d2c6d" anchor="m076e49761c021b022e0f1864b11bc0612243c94b">
+      <author>everest9812</author>
+      <timestamp>2026-12-18 03:52:00+00:00</timestamp>
+    </message>
+    <message id="msg_6" depth="2" position="5" reply_to="everest9812" parent_id="mailing-list-2026-12-m076e49761c021b022e0f1864b11bc0612243c94b" anchor="m1700f9c5dbbda13a84d7df1adc286af17261351a">
+      <author>Brian Goss</author>
+      <timestamp>2026-12-18 22:27:00+00:00</timestamp>
+    </message>
+  </thread>
+  <link href="bitcoin-dev/Dec_2026/md6539884c736054b96a12561160ce6a1de2d2c6d_Calendar-slotted-stateful-signing-and-role-encoded-seed-phrases-for-SHRINCS.xml" rel="alternate"/>
+  <link href="bitcoin-dev/Dec_2026/m23827f69892ff83eedd7080744ff952f09a943fa_Calendar-slotted-stateful-signing-and-role-encoded-seed-phrases-for-SHRINCS.xml" rel="alternate"/>
+  <link href="bitcoin-dev/Dec_2026/m2177d23451e641aa73c6a8648c8a2abe4b355b49_Calendar-slotted-stateful-signing-and-role-encoded-seed-phrases-for-SHRINCS.xml" rel="alternate"/>
+  <link href="bitcoin-dev/Dec_2026/m1624fa692f2e61c8ed7e57badfff8283705b24d3_Calendar-slotted-stateful-signing-and-role-encoded-seed-phrases-for-SHRINCS.xml" rel="alternate"/>
+  <link href="bitcoin-dev/Dec_2026/m076e49761c021b022e0f1864b11bc0612243c94b_Calendar-slotted-stateful-signing-and-role-encoded-seed-phrases-for-SHRINCS.xml" rel="alternate"/>
+  <link href="bitcoin-dev/Dec_2026/m1700f9c5dbbda13a84d7df1adc286af17261351a_Calendar-slotted-stateful-signing-and-role-encoded-seed-phrases-for-SHRINCS.xml" rel="alternate"/>
+  <entry>
+    <id>2</id>
+    <title>Combined summary - Calendar-slotted stateful signing and role-encoded seed phrases for SHRINCS</title>
+    <updated>2026-12-19T06:07:28.699746+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/CAOuFX63jpsXsJ=+Fi2vK83y3jCre5CwFQ9h5GwuU5_vU+HVksQ@mail.gmail.com/T/#m1700f9c5dbbda13a84d7df1adc286af17261351a" rel="alternate"/>
+    <published>2026-12-17 02:55:00+00:00</published>
+    <summary>A new method has been proposed for managing SHRINCS (BIP 363) signing state in Bitcoin wallets, with the goal of allowing a wallet restored from a seed phrase to retain compact signature capabilities while avoiding the risk of reusing signature slots. This approach introduces a pseudo-stateful recovery mechanism that combines aspects of both stateful and stateless signing. When a device loses its counter position, rather than defaulting exclusively to large stateless signatures, it instead abandons possibly-used slots and resumes stateful signing by unlocking fresh slots determined sequentially by Bitcoin’s block height—a parameter anchored in proof-of-work verified block headers. This method ensures that smaller, efficient signatures can still be generated after a loss of state, provided the number of devices accessing the seed is known. However, if there is any ambiguity about how many devices have accessed the seed, stateless signing becomes necessary.
+The system leverages Bitcoin’s blockchain as a decentralized time reference, with the signing device independently validating chains of block headers up to a target period to confirm their proof-of-work legitimacy. Only after successful validation are the corresponding signature slots unlocked for use. Each slot is tied to a specific time window and device, accumulating if unused over time. This mechanism draws inspiration from the BLT scheme, which links key usage to external timestamps, but adapts it by relying on Bitcoin's immutable block history for trustless synchronization. To mitigate risks from lost counters, a secure cutoff point is established beyond all potentially-used slots. Signing resumes only with slots unlocked post-cutoff, which is defined using saved block heights or, failing that, through queries to a local node checked for freshness against the user's current date and time.
+Usage profiles allow customization of slot release schedules and device support according to differing transaction patterns. These profiles determine how frequently new slots become available, the total supported device count, and expected key lifespans. Identified solely by derivation paths, these parameters are fixed at wallet creation, with the enabled set documented in wallet policy backups. The design also accommodates multiple devices safely by ensuring each receives a disjoint slot set, thus preventing overlap and enabling mutual hardware wallet backups. Essential metadata, such as device roles and approximate wallet birthdays, can optionally be encoded into a 24-word seed phrase format. Unlike standard BIP 39 mnemonics, this role-encoded form assigns distinct initial words for device roles and incorporates extra bits for a wallet's birthday, aiding pseudo-stateful recovery and reducing confusion between device copies in restorations. Both formats, however, require the wallet policy file for full functionality, and misuse or duplication of device phrases still poses a risk for slot reuse.
+Signature slots are divided into two pools: one indexed by a monotonic counter for intact state, and another scheduled by block height for post-recovery scenarios. Each slot supports a single signature, and to avoid double-signing, marking occurs prior to signing even if interrupted by device failure. Current SHRINCS development areas include support for leaf selection, multi-signer configurations across disjoint slots, and enhanced stateful signing after safe cutoffs. Four main spending profiles illustrate trade-offs between signature size, device count, and operational longevity—for example, a saver profile provides minimal slot unlocks suitable for infrequent spenders, while a service profile accommodates high-frequency operations at the expense of larger signatures and shorter key lifetimes. Key generation times scale with the complexity and frequency of intended wallet use.
+Feedback on this proposal underscores the importance of flexible calendar horizons and practical usability in real-world recovery situations. For instance, increasing the number of periods in saver profiles significantly extends the utility horizon without causing undue signature bloat or computational delay, suggesting that careful parameterization can address concerns about long-term cold storage and typical wallet restoration timelines. Suggestions include embedding backup copy numbers within seed phrases to differentiate devices, though challenges remain if users restore the same phrase multiple times across devices—potentially leading to duplicate slot usage and security vulnerabilities. Proposals to cap which coins a calendar slot may spend or to use nLockTime for recording restore heights have been raised as potential mitigations.
+Key technical questions focus on handling partial record loss, bounding timestamp tolerances when hosts supply block headers, and enforcing uniqueness in role-encoded seed phrases. Solutions discussed involve waiting for safety, leveraging blockchain logs, using binary ratchet counters tied to one-time-programmable memory, and embedding device numbers in seeds. Security considerations acknowledge that well-funded Sybil attacks could challenge header verification, but the economic cost of sustained attacks remains prohibitive under normal network conditions. Recommendations advocate for at least 236 bits of entropy in seed phrases, consider encoding device counts within mnemonics, and emphasize the need for robust wallet policy backups to enable efficient recovery.
+Further elaborations, reference implementations, and additional discussions are available at [this GitHub repository](https://github.com/bg002h/bitcoin-wallet-epochs/blob/calendar-draft/bip-calendar-slotted-signing.md) and in related conversations on [Claude AI](</summary>
+  </entry>
+</feed>

@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>Draft BIPs: P2QOP, a gated Schnorr leaf and a hash-based one-time key in one output</title>
+  <updated>2026-12-19T06:05:35.295547+00:00</updated>
+  <author>
+    <name>Connor Avila</name>
+  </author>
+  <timestamp>2026-12-18 18:20:00+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>Draft BIPs: P2QOP, a gated Schnorr leaf and a hash-based one-time key in one output</title>
+    <updated>2026-12-19T06:05:35.295574+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/CAOuFX62aUQOYAk6FgQ-KkKqxterDMXVGNB-D43feToprdp2PhA@mail.gmail.com/T/#me2edf724d63abbc705c40c473a98eb2346a4aa6b" rel="alternate"/>
+    <summary>Evaluating the security of a 16-byte hash in cryptographic protocols, the effective resistance against quantum attacks is considered sufficient given current technology and attack models. Before an initial signature reveal, attackers would need to guess the full 16 bytes of the leaf hash, resulting in a brute-force space of 2^256 possibilities, or 2^128 using Grover’s algorithm for quantum computers. Once the public key is exposed after a spend, the effective search space diminishes, but even then, the computational requirements remain prohibitively high. For instance, running Grover's algorithm at a microsecond per step would still require approximately 580,000 years to exhaust 2^64 possibilities. Scaling across a million quantum machines only reduces this to roughly 580 years, due to the square root speedup offered by parallelization. Increasing the gate size to 32 bytes would incrementally raise transaction size without providing additional practical security benefits, as other components of the address structure share the same hash length.
+
+Wallet management rules are also crucial in securing post-quantum addresses. The process of retiring addresses after a spend is strictly enforced by the wallet software rather than by protocol-level guarantees. If funds are sent to an address that has already spent through its exposed path (denoted 'E'), neither the alternate hash-based paths ('W') nor dated keys can protect these coins once a compromise occurs, because an attacker could simply replicate the original spend. Thus, such an address becomes as vulnerable as any standard Taproot address, and wallets must vigilantly monitor and rapidly sweep any late-arriving funds from retired addresses. Payers can further mitigate risk by checking for prior spends before transferring funds, and best practices dictate that addresses intended for ongoing publication should avoid spending through the exposed path altogether.
+
+The so-called 'sibling problem' arises when a secp256k1 leaf is included alongside hash-based leaves in a Merkle tree. Adopting a pure ML-DSA (Multi-Level Digital Signature Algorithm) tree eliminates this issue but increases transaction size significantly; for example, an ML-DSA-44 spend with one sibling may be nearly 985 vB, compared to much smaller sizes for alternative approaches—126.25 vB for 'W' and 66 vB for 'E'. Introducing a Schnorr leaf for frequent transactions reintroduces the sibling problem; mitigating it with a salt node slightly increases the spend size but provides structural resilience. ML-DSA keys offer the advantage of unlimited signing capability, obviating the need for one-time-use records or complex restore protocols. Implementation complexity differs as well: ML-DSA verification times are comparable to Schnorr's on hardware with SHA instructions, but would otherwise see higher costs, whereas 'W' signatures rely solely on the widely adopted SHA-256 hash function. Introducing lattice-based cryptography into consensus, as required by ML-DSA, remains contentious given the unproven threat level from quantum or AI adversaries and Bitcoin's historical conservatism around novel primitives. Early prototypes have demonstrated ML-DSA-44 spends operating successfully on regtest, but reliance on SHA-256 was preferred to simplify the post-quantum transition.
+
+Flexibility remains a design priority. The proposed approach does not require exclusive adoption of a single method. With P2QOP, traditional tapscript leaves remain compatible, allowing for future extensibility via soft forks and new opcodes. Test vectors currently encompass WOTS+C and Schnorr, which do not align with alternative Key Agreement Tests (KATs). Handling the 520-byte stack limit of tapscript emerges as a technical hurdle, as some signature schemes produce outputs exceeding this constraint. Prototyping has necessitated raising this limit to accommodate larger signatures.
+
+A conceptual analogy likens the QOP proposal to an organism equipped with dual respiratory systems: one optimized for efficiency under normal conditions and another, fundamentally different, that activates only when the primary system is compromised. This design philosophy aims to preserve familiar user workflows while embedding robust quantum-safe fallback mechanisms. Day-to-day operations continue with Schnorr signatures and conventional seed backups, but a hash-based key remains available for heightened security whenever needed. Nevertheless, certain limitations persist—for example, extended public keys (xpubs) are not fully supported, as each address uniquely commits to a W key and a non-derivable gate, complicating watch-only wallet functionality and multisig coordination. These operational constraints stem from the necessity for addresses and corresponding data to be directly exported from the secure device itself.
+
+For readers seeking further details or wishing to review foundational materials, resources are available at [Avilalabs.org](https://avilalabs.org).</summary>
+    <published>2026-12-18T18:20:00+00:00</published>
+  </entry>
+</feed>
