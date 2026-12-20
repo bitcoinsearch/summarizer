@@ -2,28 +2,35 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>2</id>
   <title>Combined summary - CISA for PQ: Scoped Authorization Delegation</title>
-  <updated>2026-12-14T15:22:54.622421+00:00</updated>
+  <updated>2026-12-20T06:06:03.977979+00:00</updated>
   <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
   <thread>
     <message id="msg_1" depth="0" position="0">
       <author>jeremy</author>
       <timestamp>2026-12-09 06:48:00+00:00</timestamp>
     </message>
-    <message id="msg_2" depth="1" position="1" reply_to="jeremy" parent_id="mailing-list-2026-12-m6b4f2ff0eb77df514f693c0892d18894f29b1e88" anchor="m1d72affef05a45bb6aa7015dd447f5672f3eb368">
+    <message id="msg_2" depth="1" position="1" reply_to="jeremy" parent_id="mailing-list-2026-12-m6b4f2ff0eb77df514f693c0892d18894f29b1e88">
       <author>sadiq Ismail</author>
       <timestamp>2026-12-11 18:05:00+00:00</timestamp>
+    </message>
+    <message id="msg_3" depth="2" position="2" reply_to="sadiq Ismail" parent_id="mailing-list-2026-12-m1d72affef05a45bb6aa7015dd447f5672f3eb368" anchor="mc0e0634e0b59284214c401d5bbbe2d0dde960235">
+      <author>jeremy</author>
+      <timestamp>2026-12-19 18:10:00+00:00</timestamp>
     </message>
   </thread>
   <link href="bitcoin-dev/Dec_2026/m6b4f2ff0eb77df514f693c0892d18894f29b1e88_CISA-for-PQ-Scoped-Authorization-Delegation.xml" rel="alternate"/>
   <link href="bitcoin-dev/Dec_2026/m1d72affef05a45bb6aa7015dd447f5672f3eb368_CISA-for-PQ-Scoped-Authorization-Delegation.xml" rel="alternate"/>
+  <link href="bitcoin-dev/Dec_2026/mc0e0634e0b59284214c401d5bbbe2d0dde960235_CISA-for-PQ-Scoped-Authorization-Delegation.xml" rel="alternate"/>
   <entry>
     <id>2</id>
     <title>Combined summary - CISA for PQ: Scoped Authorization Delegation</title>
-    <updated>2026-12-14T15:22:54.622788+00:00</updated>
-    <link href="https://gnusha.org/pi/bitcoindev/CAHR1cdXMENdNZxMeb6+rtHEt60yZ-t3+_V91ZYzc8nB1f-So6g@mail.gmail.com/T/#m1d72affef05a45bb6aa7015dd447f5672f3eb368" rel="alternate"/>
+    <updated>2026-12-20T06:06:03.978565+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/d521cf77-2408-4165-b4be-21085153af87n@googlegroups.com/T/#mc0e0634e0b59284214c401d5bbbe2d0dde960235" rel="alternate"/>
     <published>2026-12-09 06:48:00+00:00</published>
-    <summary>A recent design proposal introduces advanced mechanisms for optimizing post-quantum cryptographic outputs, particularly focusing on hash-based post-quantum signatures. These signatures are characterized by their large size and, in some cases, one-time use limitations, which escalate the number of necessary signatures per transaction. To address this inefficiency, the proposed system enables delegation of spend authorization within a transaction, specifically allowing a P2MR output to delegate its authority to a preceding input validated through a particular Merkle subtree. This structure permits a single signature to authorize multiple inputs from different P2MR roots within the same transaction, achieving efficient multi-input authorization without relying on signature aggregation techniques. The solution is designed with modularity in mind, making it applicable beyond its initial context and providing comprehensive technical details, rationale, and reference implementation in [this guide](https://jeremyrubin.github.io/regscript/guide/text/scoped-authorization-delegation.html).
-The privacy implications of this approach are notable, especially when considering two-leaf forms like TapBranch(B, Delegate(00)). When B is revealed in any spend, the corresponding TapLeaf(V_DELEGATION, 0x00) becomes a predictable constant. This predictability allows observers to compute TapBranch(B, DelLeaf) and scan the UTXO set for other outputs using the same unsalted two-leaf form, potentially exposing these outputs prior to their actual spending. Such exposure links otherwise distinct transactions and falls into issues similar to address reuse.
-To mitigate this privacy risk, especially in systems using pure one-time keys such as Winternitz One-Time Signatures (WOTS), a modification is suggested. By incorporating a random salt at the delegation level—specifically, pushing delegation down one hierarchy level adjacent to a unique per-UTXO public key (PK_i) with a 32-byte nonce—each output maintains unlinkability even after B is disclosed. This is achieved by structuring each subtree as TapBranch(B, TapLeaf(V_DELEGATION, 0x00 || Nonce_i)) and setting the root as TapBranch(TapLeaf(PK_i CHECKSIG), Subtree_i). As a result, unspent roots remain non-scannable following the revelation of B, solo spends or leftover WOTS outputs remain unlinked due to PK_i’s placement at depth one, and consolidations can still utilize delegation at depth two. This enhancement ensures robust privacy while retaining the efficiency benefits of the delegation mechanism.</summary>
+    <summary>A novel design proposal has been introduced to enhance post-quantum cryptographic protocols, specifically by addressing the inefficiencies of hash-based signature schemes. These schemes often generate large signatures and, in some cases, restrict each key to a single use, leading to an increased number of required signatures for multi-input transactions. The proposed mechanism reduces this overhead by enabling spend authorization delegation within a transaction. This is achieved by allowing a P2MR (Pay-to-Merkle-Root) output to delegate its authorization to a prior input within the same transaction, provided that input has already validated its spending rights through a specific Merkle subtree. As a result, a single signature can authorize multiple inputs—even when those inputs originate from different roots—without relying on cryptographic signature aggregation. This solution stands independently of any particular scripting language and may provide benefits across various applications. Detailed technical specifications, rationale, and a reference implementation are available at [this link](https://jeremyrubin.github.io/regscript/guide/text/scoped-authorization-delegation.html).
+The privacy implications of this delegation approach are particularly significant in Taproot constructions featuring two-leaf branches, such as `TapBranch(B, Delegate(00))`. When the script path `B` is revealed during a spend, it exposes the corresponding delegation leaf, which acts as a constant and allows observers to identify other outputs structured with the same unsalted configuration. This predictability leads to potential linkage and exposure of unspent outputs, akin to the risks associated with address reuse. In scenarios involving one-time keys like Winternitz One-Time Signatures, partial sweeping of outputs sharing the same script path results in stranded, unspendable coins, since delegation cannot extend beyond the initial transaction and script path revelation effectively retires the shared key.
+To counteract these privacy concerns, a mitigation strategy involves introducing a unique random salt for each UTXO. By adjusting the Taproot tree construction so that each output’s delegation is accompanied by a fresh public key and a 32-byte nonce, every output maintains privacy even after partial script disclosure. Each output's subtree is structured as `TapBranch(B, TapLeaf(V_DELEGATION, 0x00 || Nonce_i))`, with the root composed as `TapBranch(TapLeaf(PK_i CHECKSIG), Subtree_i)`. This design ensures that unspent outputs remain indistinguishable and unlinkable, and consolidations or solo spends do not compromise the privacy of remaining outputs.
+Feedback from peer reviewers highlights the practicality and elegance of the proposal. The mechanism achieves most of the intended CISA-like benefits without introducing new cryptographic primitives. However, delegation is most effective when several outputs share the same script path, inherently grouping coins under a collective authorization key. The trade-off is that if the shared path leaks, all associated outputs become vulnerable—a consequence considered natural to the scheme rather than a critical flaw. 
+This comprehensive approach balances efficiency, security, and privacy in post-quantum transaction authorization, while also providing adaptable technical solutions for mitigating inherent risks in advanced cryptographic constructs.</summary>
   </entry>
 </feed>

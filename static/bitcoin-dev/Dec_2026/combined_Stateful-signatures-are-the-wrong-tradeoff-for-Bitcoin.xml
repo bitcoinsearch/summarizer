@@ -1,0 +1,32 @@
+<?xml version="1.0" ?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>2</id>
+  <title>Combined summary - Stateful signatures are the wrong tradeoff for Bitcoin</title>
+  <updated>2026-12-20T06:06:41.351655+00:00</updated>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <thread>
+    <message id="msg_1" depth="0" position="0">
+      <author>Dustin Ray</author>
+      <timestamp>2026-12-16 09:50:00+00:00</timestamp>
+    </message>
+    <message id="msg_2" depth="1" position="1" reply_to="Dustin Ray" parent_id="mailing-list-2026-12-m58490bae0a4f17c3d5a1526578d184e70e522366" anchor="m6627c84cf87a050ea36ba9ad2b7fc24f2fb186ea">
+      <author>Jonas Nick</author>
+      <timestamp>2026-12-19 10:24:00+00:00</timestamp>
+    </message>
+  </thread>
+  <link href="bitcoin-dev/Dec_2026/m58490bae0a4f17c3d5a1526578d184e70e522366_Stateful-signatures-are-the-wrong-tradeoff-for-Bitcoin.xml" rel="alternate"/>
+  <link href="bitcoin-dev/Dec_2026/m6627c84cf87a050ea36ba9ad2b7fc24f2fb186ea_Stateful-signatures-are-the-wrong-tradeoff-for-Bitcoin.xml" rel="alternate"/>
+  <entry>
+    <id>2</id>
+    <title>Combined summary - Stateful signatures are the wrong tradeoff for Bitcoin</title>
+    <updated>2026-12-20T06:06:41.352119+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/ecbdfdd7-c660-4193-a638-ea846734c4ee@gmail.com/T/#m6627c84cf87a050ea36ba9ad2b7fc24f2fb186ea" rel="alternate"/>
+    <published>2026-12-16 09:50:00+00:00</published>
+    <summary>Stateful signature schemes, especially stateful hash-based signatures, introduce significant risks when considered for use in Bitcoin’s consensus mechanisms. The core security guarantee of these schemes depends on ensuring that each one-time key is used exactly once; any deviation exposes users to the possibility of transaction forgery if two messages are signed with the same key. In order to prevent this, maintaining a precise and reliable counter is essential, as losing, duplicating, or reverting this state can compromise the scheme. However, common wallet practices—such as cloning wallet files across devices, restoring from cloud backups, importing seeds into multiple wallets, or experiencing device crashes—often result in inconsistent state management. These are not operational errors but standard methods for enhancing redundancy and user safety. An additional concern is that failures in stateful systems tend to be silent: there is no immediate warning when a key is reused, and the catastrophic consequences only become apparent after funds are irretrievably lost.
+The issue of silent and undetectable state mismanagement echoes historical vulnerabilities seen with ECDSA nonce reuse, which were mitigated through deterministic nonce derivation rather than state tracking. For hash-based signatures, a comparable stateless mechanism is necessary to eliminate reliance on state, as statelessness obviates the problems associated with persistent counter management. Defaulting to a stateless fallback is insufficient, because cloned or restored wallets may still operate with stale or incorrect states without detection, further amplifying risk. Moreover, allowing optional use of stateful signatures creates fee-driven incentives for wallet developers to adopt them, since they offer smaller and thus cheaper signatures. Typical users have little insight into the underlying signature scheme employed by their wallets, making it likely that the riskier stateful approach will proliferate, driven by economic competition rather than security best practices.
+Industry standards and best practices strictly limit the deployment of stateful hash-based signatures to controlled environments such as hardware firmware signing, where keys remain protected and are never exported. This is explicitly stated in [RFC 10033](https://datatracker.ietf.org/doc/rfc10033), which notes that stateful hash-based signatures are unsuitable as general-purpose signature schemes. By contrast, Bitcoin wallets serve as general-purpose key managers, frequently moving keys between platforms and devices, which is incompatible with the strict requirements of stateful operation. Even institutional custodial setups employing sophisticated hardware are subject to processes like replication and failover that can disrupt state integrity, rendering stateful signatures impractical for both end-users and professionals alike.
+The trade-off between block space efficiency and user safety remains at the heart of the debate. Stateless post-quantum signature schemes, while safer, produce larger signatures, thereby increasing the cost of transactions due to higher block space consumption. For example, recent developments such as the SHRINCS prototype for the Great Script Restoration (GSR) proposal demonstrate the stark difference: a single-input, single-output transaction using a stateful signature occupies 362 vB, whereas its stateless counterpart requires 1,562 vB—even with optimized scripting support. Such disparities create strong financial incentives for adopting stateful schemes despite the risks, similar to how block space fees have shaped adoption of protocols like Lightning and hybrid channel models that use stateful operations to reduce costs.
+While higher block space usage is a collective cost distributed among all network participants, the consequences of key reuse due to improper state management fall solely and unexpectedly on the individual user. Security measures themselves are influenced by block space economics; high fees may force users to abandon multisig or cede control to custodians, potentially undermining the decentralized ethos of Bitcoin. Therefore, the path forward should prioritize research and development of compact, stateless signature schemes or alternative cryptographic approaches before considering widespread integration of stateful solutions that demand flawless counter management within wallets.
+For additional privacy information, refer to the [Anchorage Privacy Policy](https://www.anchorage.com/privacy-policy). Further context on related discussions and references can be found in [RFC 10033](https://datatracker.ietf.org/doc/rfc10033).</summary>
+  </entry>
+</feed>

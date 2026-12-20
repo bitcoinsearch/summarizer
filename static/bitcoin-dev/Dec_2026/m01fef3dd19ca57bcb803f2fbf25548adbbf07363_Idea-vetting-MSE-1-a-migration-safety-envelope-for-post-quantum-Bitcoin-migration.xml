@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>Idea vetting: MSE-1, a migration-safety envelope for post-quantum Bitcoin migration</title>
+  <updated>2026-12-20T06:06:12.279362+00:00</updated>
+  <author>
+    <name>EslaM “Mr_X” HeshAM</name>
+  </author>
+  <timestamp>2026-12-19 13:35:00+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>Idea vetting: MSE-1, a migration-safety envelope for post-quantum Bitcoin migration</title>
+    <updated>2026-12-20T06:06:12.279401+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/a96016a7-d5ed-4021-97b9-edb448f8729dn@googlegroups.com/T/#m01fef3dd19ca57bcb803f2fbf25548adbbf07363" rel="alternate"/>
+    <summary>The handling of byte order within QMR hash fields has been standardized, with all relevant fields (0x02, 0x03, 0x09, 0x0B) now consistently using internal byte order. Previously, the vector stored the genesis hash in the order displayed by RPC, but it now aligns with internal storage conventions and provides the RPC display form as a reference. The specification clarifies that hexadecimal representations shown by getblockhash or getrawtransaction must be reversed at the byte level before encoding or verification, ensuring accuracy across different interfaces. The published QMRHash value is therefore updated, and corresponding tests confirm this change.
+
+Auditing processes are strengthened through explicit binding requirements. The specification mandates that field 0x0B must represent the block at height 0x0A from the observed chain and that this block must include transaction 0x09. Auditors are required to verify both the membership of the block in the active chain and the inclusion of the specified transaction, emphasizing that verifying block height alone is not sufficient for validation.
+
+Procedures for reorganizations involving replacement blocks containing migrations are now clearly defined. The protocol introduces the reorg_replaced_with_tx event, which transitions states from CONFIRMED, VERIFIED, and RECONCILED to UNKNOWN when such a reorganization occurs. Once field 0x0B changes, any receipt for the previous block becomes obsolete, prompting the wallet to initiate a fresh verification and reconciliation process tied to the new block. These behaviors have been incorporated into lifecycle tests and validated against model-checker invariants.
+
+Section 8 of the paper has been revised to state that old-key retirement is governed by an explicit recovery-policy decision and local confirmation-depth policy, rather than being inferred from a RECONCILED status alone. Additional recommendations have been implemented: the automatic HYBRID_AND to PQ_ONLY transition in the monotonic table has been removed, making this a deliberate policy shift requiring explicit owner action and a clear threat model (MSE-ERR-POL-03), with thorough testing included. For stateful interlock mechanisms, a reserve-before-release rule is enforced (MSE-ERR-STF-04), ensuring safety during power loss after reservation and forbidding release without prior reservation. If a sibling device is restored from the same backup, a stateless fallback is triggered (MSE-ERR-STF-05), and these scenarios are comprehensively tested. The specification details the scope of coordinator verification per signature, while noting that device attestation alone does not guarantee cross-device state uniqueness.
+
+Prior art, including BIP 174/370/361/362, has been reviewed and documented in the matrix, with the novelty assessment unchanged. The approach to standardization remains cautious, maintaining a separate draft and test vectors, with plans to propose an Applications-layer Specification BIP following the development of a second implementation.
+
+Testing coverage now includes 33 adversarial tests, all successfully passing, and the lifecycle model-check thoroughly investigates reorganization variants, confirming invariants across 26,322 paths. The latest suite and supporting materials are available at [https://github.com/EslaM-X/bitcoin-q-migrate](https://github.com/EslaM-X/bitcoin-q-migrate).</summary>
+    <published>2026-12-19T13:35:00+00:00</published>
+  </entry>
+</feed>
