@@ -1,0 +1,31 @@
+<?xml version="1.0" ?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>2</id>
+  <title>Combined summary - [BIP Proposal] Witness Transaction Inclusion Proofs</title>
+  <updated>2026-12-22T07:27:41.688116+00:00</updated>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <thread>
+    <message id="msg_1" depth="0" position="0">
+      <author>Jean Pablo</author>
+      <timestamp>2026-11-22 23:43:00+00:00</timestamp>
+    </message>
+    <message id="msg_2" depth="1" position="1" reply_to="Jean Pablo" parent_id="mailing-list-2026-12-meb2b2f0670b30c170d2e4099b87537be5c558448" anchor="md1f35ece3187b0fbdd731a307ebff5685859d9af">
+      <author>Jean Pablo</author>
+      <timestamp>2026-12-21 15:18:00+00:00</timestamp>
+    </message>
+  </thread>
+  <link href="bitcoin-dev/Nov_2026/meb2b2f0670b30c170d2e4099b87537be5c558448_-BIP-Proposal-Witness-Transaction-Inclusion-Proofs.xml" rel="alternate"/>
+  <link href="bitcoin-dev/Dec_2026/md1f35ece3187b0fbdd731a307ebff5685859d9af_-BIP-Proposal-Witness-Transaction-Inclusion-Proofs.xml" rel="alternate"/>
+  <entry>
+    <id>2</id>
+    <title>Combined summary - [BIP Proposal] Witness Transaction Inclusion Proofs</title>
+    <updated>2026-12-22T07:27:41.688532+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/C899B11E-4971-4AAF-8BA3-81EBAFBF7739@jeanpablo.jp/T/#md1f35ece3187b0fbdd731a307ebff5685859d9af" rel="alternate"/>
+    <published>2026-11-22 23:43:00+00:00</published>
+    <summary>A new draft proposal aims to introduce a standardized Bitcoin Improvement Proposal (BIP) for proving transaction inclusion in a block using the transaction’s wtxid. This initiative addresses inconsistencies resulting from multiple, independently developed formats and verification logics found in projects such as Knots, early sketches by Sjors, Electrum protocol drafts, and electrs pull requests. The draft brings together these disparate approaches by providing explicit documentation of the necessary validation checks. It includes a Python reference implementation and a comprehensive set of test vectors—31 that must be accepted and 62 that must be rejected—and cross-validates Merkle branch calculations across various blocks, highlighting differences in historical treatments, with particular focus on cases like block 481823.
+Historical examination reveals that miners began placing commitment outputs in coinbase transactions prior to SegWit activation, but without accompanying witnesses. Existing methods, such as Sjors’s sketch, process each proof within the witness tree of block 481823 but only validate the coinbase’s proof. To ensure reliable verification, the draft specifies &quot;segwit is active for this block&quot; as a required input parameter, since neither the presence nor absence of a witness in the coinbase transaction reliably indicates SegWit activation. This prevents provers from manipulating witness data to affect txids undetectably.
+The draft examines complexities in Merkle branch verification, notably cases where branches can verify at positions exceeding the actual transaction count, an issue observed in block 481823. While full nodes can validate the position against the known number of transactions, lightweight clients relying solely on block headers lack this ability. As a safeguard, the proposal dictates that proofs should be rejected if a right-hand Merkle node matches its left sibling, in line with Core’s partial Merkle tree implementation. 
+Two distinct proof formats are described. The first format offers a direct branch per transaction and aligns with the approach used by Sjors and Electrum. The second implements the BIP 37 partial Merkle tree format, which is compatible with Core’s CPartialMerkleTree and utilized in Knots, as suggested by AJ. Comparative data from block 481823 shows that format 1 requires 4,523 bytes to prove ten transactions, while format 2 requires only 3,325 bytes. The choice between supporting both formats or consolidating to a single one remains open, as does the question regarding mandatory zero padding for the unused bits in the final flag byte—a detail not specified by BIP 37 nor enforced by Core. The draft currently ignores padding bits in accordance with Core’s behavior.
+Further discussion is ongoing regarding format consolidation. A thread has been started on Delving [Witness Transaction Inclusion Proofs: Keeping One Format](https://delvingbitcoin.org/t/witness-transaction-inclusion-proofs-keeping-one-format/3886), comparing the two formats’ proof sizes over 996 mainnet blocks. Recent updates to the draft include dropping the JSON form and modifying format 2 so that, when a witness commitment is present, the coinbase transaction uses a plain branch and proven transactions use a partial tree of the witness tree, as proposed by AJ. Community feedback is welcomed to refine the design and promote interoperability for transaction inclusion proofs using wtxid across diverse Bitcoin applications and clients. The draft and related materials can be reviewed at [this GitHub link](https://github.com/jeanpablojp/bips/blob/witness-inclusion-proofs/bip-witness-inclusion-proofs.md).</summary>
+  </entry>
+</feed>
