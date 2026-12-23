@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>Hashstone - SHRINCS + P521 signatures in P2MR and P2TR</title>
+  <updated>2026-12-23T07:05:24.943856+00:00</updated>
+  <author>
+    <name>Brandon Black</name>
+  </author>
+  <timestamp>2026-12-23 00:36:00+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>Hashstone - SHRINCS + P521 signatures in P2MR and P2TR</title>
+    <updated>2026-12-23T07:05:24.943889+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/aysYYsp8lbY3By9P@console/T/#mb03613b6bd77d52543b2787a47e6394e56610fee" rel="alternate"/>
+    <summary>The Hashstone working group, including contributors such as James O'Beirne, Eric Voskuil, and Brandon Black, has introduced a comprehensive proposal aimed at enhancing Bitcoin's signature verification capabilities. The central focus of this initiative is the integration of SHRINCS and P521 signature schemes into Bitcoin, expanding its cryptographic flexibility and future-proofing its protocol. This approach seeks to allow users and developers to leverage advanced signing methods without making assumptions about the probability of specific future developments.
+
+Hashstone introduces several key modifications to Bitcoin’s transaction validation process. BIP360 establishes P2MR outputs that mirror the design of existing BIP341 P2TR outputs but omit an exposed secp256k1 key and its corresponding spending path. BIP363 incorporates hybrid SHRINCS signatures, combining XMSS with specialized SLH-DSA signatures, while also supporting Schnorr signatures over the secp521r1 (P521) curve. Additionally, tapscript 0xc2 is added for both P2TR and P2MR input validation, which closely resembles BIP342 tapscript 0xc0 with two significant changes: the stack item size limit is increased from 520 bytes to 6000 bytes, and signature validation is differentiated by key length—48-byte keys trigger SHRINCS verification with distinct sigops budget deductions for stateful (160) and stateless (750) signatures, while 66-byte keys activate P521 verification with a budget deduction of 201.
+
+Resource management receives careful attention in this proposal, recognizing that the new 6000-byte stack item size can materially increase block validation costs unless data management practices are updated. These adjustments have already been implemented in libbitcoin and rbitcoin, and equivalent support exists in the reference implementation for bitcoin core. SHRINCS stateful signature verification exhibits variable cost depending on depth but remains within manageable limits due to the allocated budget. P521 verification, while approximately five times more computationally expensive than secp256k1, only marginally increases byte consumption. Scripts utilizing hashed keys may face realistic scenarios where the sigops budget becomes a constraint. With a budget set at 201, worst-case block validation time could rise between 20% and 50%, subject to hardware and compiler variations.
+
+Detailed drafts for the new BIPs are publicly available for review: [BIP for P521 Schnorr](https://github.com/bitcoin-hashstone/bips/blob/hashstone/bip-p521-schnorr.md) and [BIP for Tapscript 0xc2](https://github.com/bitcoin-hashstone/bips/blob/hashstone/bip-tapscript-c2.md). The corresponding reference implementation for bitcoin core can be found at [this pull request](https://github.com/bitcoin-hashstone/bitcoin/pull/7), while rbitcoin and libbitcoin offer configurable test network implementations.
+
+Progress across the different components varies. The P2MR proposal has been accepted, merged, and implemented in several straightforward instances. SHRINCS is nearing completion, with multiple reviewed implementations. For secp521r1 Schnorr signatures, draft proposals are underway, and several implementations based on these drafts are available, though details remain subject to change. The current Hashstone implementation references the specification outlined in the aforementioned BIP draft and leverages the rbitcoin-org/libsecp521r1 fork of libsecp256k1 for compatibility. Tapscript 0xc2 has undergone drafting and revision incorporating internal and community feedback and is now presented for broader review before formal BIP consideration.</summary>
+    <published>2026-12-23T00:36:00+00:00</published>
+  </entry>
+</feed>

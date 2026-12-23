@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>2</id>
+  <title>Combined summary - [BIP draft] Trifold hash-based one-time signatures — request for discussion</title>
+  <updated>2026-12-23T07:05:08.956412+00:00</updated>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <thread>
+    <message id="msg_1" depth="0" position="0" anchor="m0f781e03956baa258a5fa594efe7fdc2fb83f4c0">
+      <author>sphinxqasi</author>
+      <timestamp>2026-12-19 16:33:00+00:00</timestamp>
+    </message>
+    <message id="msg_2" depth="1" position="1" reply_to="sphinxqasi" parent_id="mailing-list-2026-12-m0f781e03956baa258a5fa594efe7fdc2fb83f4c0" anchor="m2a9bdd352ba09ffa5003587172d4366c79af8fbd">
+      <author>Travis</author>
+      <timestamp>2026-12-22 19:46:00+00:00</timestamp>
+    </message>
+    <message id="msg_3" depth="1" position="2" reply_to="sphinxqasi" parent_id="mailing-list-2026-12-m0f781e03956baa258a5fa594efe7fdc2fb83f4c0" anchor="m56f4c73ec6e8bcb372616cfe02acd385aac4fac8">
+      <author>Travis</author>
+      <timestamp>2026-12-22 20:47:00+00:00</timestamp>
+    </message>
+  </thread>
+  <link href="bitcoin-dev/Dec_2026/m0f781e03956baa258a5fa594efe7fdc2fb83f4c0_-BIP-draft-Trifold-hash-based-one-time-signatures-request-for-discussion.xml" rel="alternate"/>
+  <link href="bitcoin-dev/Dec_2026/m2a9bdd352ba09ffa5003587172d4366c79af8fbd_-BIP-draft-Trifold-hash-based-one-time-signatures-request-for-discussion.xml" rel="alternate"/>
+  <link href="bitcoin-dev/Dec_2026/m56f4c73ec6e8bcb372616cfe02acd385aac4fac8_-BIP-draft-Trifold-hash-based-one-time-signatures-request-for-discussion.xml" rel="alternate"/>
+  <entry>
+    <id>2</id>
+    <title>Combined summary - [BIP draft] Trifold hash-based one-time signatures — request for discussion</title>
+    <updated>2026-12-23T07:05:08.956739+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/CAGCuQBiffL4FhjqkbxPhHL=oeOB44BPFQ6Jkk-NDC1bS85C9uQ@mail.gmail.com/T/#m56f4c73ec6e8bcb372616cfe02acd385aac4fac8" rel="alternate"/>
+    <published>2026-12-19 16:33:00+00:00</published>
+    <summary>A comprehensive proposal has been put forward to specify Trifold, a hash-based one-time signature scheme designed for use in opcode-free hash locks. Trifold employs a ternary hash tree structure with heights ranging from 1 to 15, where each of the 3^height leaves consists of Lamport one-time keys over a 256-bit message digest. The public key is derived as a 32-byte root of this tree. Each signature reveals a single leaf’s Lamport signature, the full one-time public key for that leaf, and the ternary authentication path. The scheme relies solely on SHA-256 preimage resistance, eliminating any dependence on elliptic curve arithmetic and thereby sidestepping vulnerabilities related to quantum attacks such as Shor’s algorithm. However, it remains susceptible to square-root speedups offered by Grover’s algorithm.
+Signature sizes are notably large; at a tree height of 6 (729 leaves), a single signature amounts to 24,996 bytes. This substantial size is an explicit tradeoff for the simplicity and minimalism the mechanism offers. Unlike Winternitz or XMSS signatures, Trifold utilizes only a single hash function, avoids multiple parameter sets, and introduces no new standardization dependencies. Verification is straightforward enough to be auditable line by line. However, Trifold is inherently stateful: each leaf can sign only once. Reusing a leaf risks secret leakage, leading to practical forgery after approximately four to six reuses. To mitigate this, EXCAL enforces leaf uniqueness using a consensus spent-pair registry. For Bitcoin, global state is not proposed; instead, wallets would enforce reuse prevention through reserve-before-emit protocols, similar to nonce management.
+Several open technical questions remain. One issue concerns the root commitment strategy: EXCAL commits to hash160(root), providing an 80-bit Grover cap, but using the entire 32-byte root could enhance security at the cost of an additional 12 bytes. Another matter is whether to retain a public PATTERN constant in seed expansion for compatibility, or to remove it for cleaner domain separation. Additionally, compressing public keys or adopting a Winternitz variant could significantly reduce signature sizes but would require changes to all encodings. While key generation currently supports tree heights up to 10, the encoding can represent heights up to 15. A draft in BIP-3 format, along with 13 verified test vectors and verification code, is available for review at [https://github.com/Holedozer1229/excalibur-chain/tree/master/bip-drafts](https://github.com/Holedozer1229/excalibur-chain/tree/master/bip-drafts).
+As part of ongoing development, there is interest in exploring a recovery mechanism inspired by Jonas Nick’s SHRINCS proposal. This would involve extending Trifold to support two authorization paths for new outputs: the existing stateful Trifold signature for normal operations and a stateless signature for recovery purposes. In scenarios where a wallet is restored from a stale or incomplete backup, the system would prevent use of the old stateful signing path unless reconciliation occurs. If an output does not commit to a recovery path, the signer will refuse to assume one exists. This approach borrows architectural patterns from SHRINCS but does not adopt its encoding, size characteristics, or specific security guarantees. The corresponding SHRINCS discussion and technical details are accessible at [https://delvingbitcoin.org/t/shrincs-324-byte-stateful-post-quantum-signatures-with-static-backups/2158](https://delvingbitcoin.org/t/shrincs-324-byte-stateful-post-quantum-signatures-with-static-backups/2158). Initial tests focus on ensuring that a stale restore never leads to unauthorized signing, with planned comparisons of witness size, verification cost, and backup requirements against both SHRINCS and stateless-only baselines.
+Recent clarifications have been made regarding earlier claims about Trifold’s security. It was previously asserted that SHA-256 preimage resistance alone suffices to prove the scheme's security, providing concrete numerical estimates and thresholds for practical forgery following leaf reuse. These assertions have now been withdrawn due to lack of formal proof. It is imperative that each leaf be treated as consumed immediately upon reservation to avoid accidental reuse. Regarding test coverage, there are twelve conformance cases and one leaf-reuse example, covering various valid and invalid scenarios. At height 6, the cited 24,996-byte figure pertains solely to the Trifold payload, while the proposed Bitcoin integration limits tree height to 10, despite the standalone encoding supporting up to 15. New tests using mock signers confirm that stale or incomplete restores do not enable signing, though they do not establish rollback resistance or evaluate stateless fallbacks. The latest draft and offline tests can be found at [https://github.com/Holedozer1229/excalibur-chain/tree/cc54a446be4dd3784149b8f802df</summary>
+  </entry>
+</feed>

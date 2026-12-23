@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>[BIP Proposal] Witness Transaction Inclusion Proofs</title>
+  <updated>2026-12-23T07:01:08.603838+00:00</updated>
+  <author>
+    <name>everest9812</name>
+  </author>
+  <timestamp>2026-12-21 18:46:00+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>[BIP Proposal] Witness Transaction Inclusion Proofs</title>
+    <updated>2026-12-23T07:01:08.603871+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/C899B11E-4971-4AAF-8BA3-81EBAFBF7739@jeanpablo.jp/T/#u#m99c25891174d16fb28f4f561552227592dc78754" rel="alternate"/>
+    <summary>Retaining only format 2, which utilizes the BIP 37-style partial tree corresponding to Core's CPartialMerkleTree, streamlines the verification process. This approach reduces complexity by minimizing the number of verifier paths and results in smaller proof sizes, exemplified by a reduction from 4,523 bytes to 3,325 bytes when handling ten transactions. Omitting the JSON representation further simplifies the design, as binary proofs do not require additional encoding layers.
+
+In terms of implementation details, padding bits in the final flag byte should be ignored, aligning with the behavior of Core. Existing BIP 37 partial trees do not ensure zero padding for these bits; therefore, treating them as indicators of "no transaction" maintains compatibility and prevents unnecessary incompatibilities. The verifier must interpret these unused bits as skip signals, mirroring the logic found in CPartialMerkleTree.
+
+The issue of verifying positions beyond the transaction count is addressed by enforcing the CPartialMerkleTree soundness rule: any right-hand node that is identical to its left sibling should be rejected. This rule safeguards against proofs that could otherwise validate transactions outside the intended range. Clarification is needed on whether this measure alone is sufficient or whether additional checks—such as explicitly bounding the position by the transaction count—would provide added security, especially for full nodes.
+
+For blocks utilizing witness commitments, the coinbase transaction receives a standard Merkle branch while proven transactions are represented within a partial tree of the witness structure. A verifier should explicitly determine if Segregated Witness (SegWit) is active for the block and confirm the presence of a witness commitment in the coinbase. Additionally, validation of the commitment’s structure—including the 0xaa21a9ed header followed by the 32-byte witness root—is necessary, rather than assuming its presence without verification.
+
+An offer stands to contribute an independent verifier and conduct comprehensive cross-checks using established must-verify and must-reject vectors, as well as execute a size comparison across a sample of blocks. These actions would align with prior efforts made for ML-DSA test vectors and strengthen the robustness of the implementation through collaborative review.</summary>
+    <published>2026-12-21T18:46:00+00:00</published>
+  </entry>
+</feed>

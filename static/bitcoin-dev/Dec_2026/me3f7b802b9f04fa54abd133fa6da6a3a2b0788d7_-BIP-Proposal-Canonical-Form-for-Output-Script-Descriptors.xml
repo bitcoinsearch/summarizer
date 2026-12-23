@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>[BIP Proposal] Canonical Form for Output Script Descriptors</title>
+  <updated>2026-12-23T07:01:36.706060+00:00</updated>
+  <author>
+    <name>Alex Zhang</name>
+  </author>
+  <timestamp>2026-12-22 14:40:00+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>[BIP Proposal] Canonical Form for Output Script Descriptors</title>
+    <updated>2026-12-23T07:01:36.706092+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/CAK8NaOYNfjUecw4Q44OCsoGKuHOrbxy-KdwvwakCZuvVZMSHAw@mail.gmail.com/T/#me3f7b802b9f04fa54abd133fa6da6a3a2b0788d7" rel="alternate"/>
+    <summary>When combining two annotated descriptors into a single BIP 389 descriptor, it is essential to consider how exporters handle unknown annotations. In the provided example, the key origin and xpub, abbreviated as K from BIP 393's first test vector, are used across two branches: wpkh(K/0/*)?gl=30&amp;zz=7mgge0gzk and wpkh(K/1/*)?gl=30&amp;zz=9ec6up9r7. Notably, BIP 393 permits the zz annotation only once per descriptor. If an exporter does not recognize the zz annotation, it cannot reliably select between the two differing values, 7mgge0gzk and 9ec6up9r7. This ambiguity can silently alter one branch upon restoration, even when all derived addresses remain valid and match.
+
+To address this potential inconsistency, a round-trip testing strategy for exporters is proposed. The process involves expanding the multipath descriptor in question and canonicalizing each branch individually. If the canonical form of any resulting branch differs from that of its original descriptor, the system should maintain the exports as separate entries instead of merging them. This approach ensures that the integrity of the exported data is preserved, even when unknown or ambiguous annotations are encountered.
+
+For scenarios where annotations differ solely in order, such as with the change descriptor wpkh(K/1/*)?zz=7&amp;gl=30g5ajmcus, it is expected that consolidation into a multipath descriptor like wpkh(K/&lt;0;1&gt;/*)?gl=30&amp;zz=76y3rz7e7 would pass the round-trip test. This situation serves as a positive test case, reinforcing confidence in the exporter's ability to correctly handle annotation ordering without introducing discrepancies.
+
+Introducing these cases as export test vectors would provide practical utility by validating exporter behavior under both ambiguous and straightforward conditions. This helps ensure robust handling of annotated descriptors, particularly when merging or exporting descriptors containing unfamiliar or potentially conflicting metadata. For further details on BIP standards referenced, consult [BIP 389](https://github.com/bitcoin/bips/blob/master/bip-0389.mediawiki) and [BIP 393](https://github.com/bitcoin/bips/blob/master/bip-0393.mediawiki).</summary>
+    <published>2026-12-22T14:40:00+00:00</published>
+  </entry>
+</feed>

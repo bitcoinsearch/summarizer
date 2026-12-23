@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>[BIP draft] Trifold hash-based one-time signatures — request for discussion</title>
+  <updated>2026-12-23T07:04:47.731498+00:00</updated>
+  <author>
+    <name>sphinxqasi</name>
+  </author>
+  <timestamp>2026-12-19 16:33:00+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>[BIP draft] Trifold hash-based one-time signatures — request for discussion</title>
+    <updated>2026-12-23T07:04:47.731527+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/CAGCuQBiffL4FhjqkbxPhHL=oeOB44BPFQ6Jkk-NDC1bS85C9uQ@mail.gmail.com/T/#m0f781e03956baa258a5fa594efe7fdc2fb83f4c0" rel="alternate"/>
+    <summary>Trifold is a hash-based one-time signature scheme designed with minimalism and security in mind. It utilizes a ternary hash tree of configurable height, supporting up to 3^15 leaves, where each leaf represents a Lamport one-time key operating over a 256-bit message digest. The public key corresponds to the 32-byte root of this tree. To validate a signature, the protocol reveals a single leaf’s Lamport signature, the associated full one-time public key, and the complete ternary authentication path from the leaf to the root. This construction relies solely on the preimage resistance properties of SHA-256, eliminating all curve arithmetic and thereby removing vulnerabilities associated with quantum attacks such as Shor’s algorithm. With Grover’s algorithm, the scheme inherits the typical square-root advantage for quantum adversaries.
+
+Signature encoding follows a fixed layout, composed of the root, tree height, leaf index, one-time signature, one-time public key, and authentication path. At a tree height of six, which equates to 729 leaves, the serialized signature size reaches approximately 24,996 bytes. While this makes Trifold signatures significantly larger than those produced by Winternitz or XMSS schemes, it offers transparency about its costs and consciously opts for simplicity and auditability: only one cryptographic hash function is required, there are no adjustable parameter sets, and verification logic can be reviewed in detail without ambiguity.
+
+The system is inherently stateful; each leaf is valid for signing exactly once. Reusing a leaf risks leaking both secrets at roughly half the positions per additional use, dramatically reducing security and making forgery feasible after a small number of reuses. As a result, the scheme requires strict wallet-side management to prevent accidental reuse, akin to nonces in other cryptosystems. In EXCAL, a Bitcoin fork where Trifold is deployed for consensus rules (specifically within PQH/QHTLC locks since block height 25,212), unique leaf usage is enforced through a spent-pair registry maintained at the consensus level. For broader adoption, especially within Bitcoin, the draft recommends managing reuse prevention entirely at the wallet level through a reserve-before-emit mechanism that fails closed if state management conditions are not met.
+
+Several open questions remain for future discussion and refinement. These include whether to commit the full 32-byte root in signatures or a truncated hash160 version, the appropriateness of maintaining a public PATTERN constant for seed expansion versus opting for cleaner domain separation, possibilities for public-key compression or integrating a Winternitz variant to reduce signature sizes, and whether to expand key generation support beyond the current height limit of ten, given that the encoding format accommodates up to fifteen.
+
+Thirteen verified test vectors accompany the draft, including valid, invalid, and leakage demonstration cases, along with publicly available verification code and further documentation in BIP-3 format, accessible at [https://github.com/Holedozer1229/excalibur-chain/tree/master/bip-drafts](https://github.com/Holedozer1229/excalibur-chain/tree/master/bip-drafts). The assignment of a formal BIP number is deferred to editors pending community review and discussion.</summary>
+    <published>2026-12-19T16:33:00+00:00</published>
+  </entry>
+</feed>
