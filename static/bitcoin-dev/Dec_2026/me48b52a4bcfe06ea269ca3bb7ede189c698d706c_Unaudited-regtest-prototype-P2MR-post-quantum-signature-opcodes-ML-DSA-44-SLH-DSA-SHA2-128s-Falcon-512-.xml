@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>Unaudited regtest prototype: P2MR + post-quantum signature opcodes (ML-DSA-44, SLH-DSA-SHA2-128s, Falcon-512)</title>
+  <updated>2026-12-24T07:07:59.303385+00:00</updated>
+  <author>
+    <name>Constantin Vennekel</name>
+  </author>
+  <timestamp>2026-12-10 11:32:00+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>Unaudited regtest prototype: P2MR + post-quantum signature opcodes (ML-DSA-44, SLH-DSA-SHA2-128s, Falcon-512)</title>
+    <updated>2026-12-24T07:07:59.303417+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/39110083-FFC2-46FB-A715-BA5CA65A5BE2@gmail.com/T/#me48b52a4bcfe06ea269ca3bb7ede189c698d706c" rel="alternate"/>
+    <summary>Testing and analysis were performed on two previously untested platforms, ARM and macOS, using a prototype implementation (commit 486de72 on Core v32.1 with liboqs 0.16.0). The hardware used was an Apple M5 Max running both macOS with Apple Clang 21 and Debian 13 arm64 with GCC 14. The build process revealed that the scripts/build.sh script did not support arm64 out of the box, as it only disabled the x86 liboqs backends, resulting in liboqs enabling its aarch64 ML-DSA and Falcon backends, which are subsequently rejected by a guard in pqsig.cpp. This issue was resolved by adding four additional flags to explicitly disable ARM-specific instruction sets: -DOQS_USE_ARM_NEON_INSTRUCTIONS=OFF, -DOQS_USE_ARM_SHA2_INSTRUCTIONS=OFF, -DOQS_USE_ARM_AES_INSTRUCTIONS=OFF, and -DOQS_USE_ARM_SHA3_INSTRUCTIONS=OFF. On macOS, further adjustments were required due to the script’s reliance on dpkg/apt-get and the need to set the PQ_LIBOQS environment variable to the path of liboqs.dylib for functional tests.
+
+After applying these fixes, comprehensive testing was conducted. On macOS, all 60 unit test cases and the functional tests previously executed by Matt passed successfully. The BIP-360 vectors yielded 13 passes, no failures, and three skips. The one-input weight measurements generally aligned with previous results except for ML-DSA-44, where the value was found to be one WU lower due to an explicit SIGHASH_ALL byte appended during testing.
+
+Performance benchmarking, carried out with tools/pq_verify_bench.cpp over multiple runs per platform, compared median verification times for different signature schemes on various machines—Apple M5 macOS, M5 Linux, a Xeon 6975P-C, and an EPYC 7763 (the latter two being GitHub runners). Verification weights measured (in units) included ML-DSA-44 at 105–123, SLH-DSA-SHA2-128s at 751–1028, and Falcon-512 at 58–81. SLH-DSA was observed to closely approach its expected weight across platforms, although the worst individual runs slightly exceeded nominal values. It was noted that SLH-DSA verification cost depends on the signature itself, since the signer can optimize the signature for low verification cost by searching the randomizer R for small digits in WOTS+. This was demonstrated by generating a signature requiring significantly more SHA-256 compressions, pushing the measured cost higher on all platforms. However, the benchmarking method favored Schnorr signatures because repeated verification of the same signature is faster, whereas SLH-DSA does not benefit similarly from repetition. When benchmarks were adjusted to use distinct Schnorr signatures, the performance gap narrowed.
+
+Further analysis indicated that in practice, SLH-DSA verification would uphold the proposed budget (1100 units), though with minimal margin on certain platforms under worst-case conditions. Covering the theoretical maximum verification effort for SLH-DSA signatures (3,894 compressions) would require raising the budget to approximately 1700–1800 units, but this increase would not disadvantage honest users, as each signature provides ample verification budget.
+
+Robustness was evaluated through extensive fuzz testing: approximately 126 million inputs processed over 18 core hours under ASan and UBSan did not uncover any memory-safety issues in the PQ wrapper, the three liboqs verifiers, or P2MR validation. A known liboqs issue (issue 2644) triggered UBSan warnings on every ML-DSA-44 verification, attributable to a mismatched function pointer type; this has been addressed in liboqs version 0.17.0-rc1.
+
+All detailed findings, raw logs, relevant patches for arm64 and macOS builds (which do not affect x86_64 build commands), and benchmarking kits are available in the [bitcoin-quantum GitHub repository](https://github.com/vnnkl/bitcoin-quantum). The findings documentation, build patches, and a kit for timing SLH-DSA signatures against both liboqs and libsecp256k1 implementations can be found within the repository. The possibility of submitting the patch as a pull request remains open. Notably, AI agents (Claude, reviewed by Gemini and GPT) performed the builds, tests, and measurements, with all results manually reviewed prior to reporting.</summary>
+    <published>2026-12-10T11:32:00+00:00</published>
+  </entry>
+</feed>

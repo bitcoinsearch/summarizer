@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>Hashstone - SHRINCS + P521 signatures in P2MR and P2TR</title>
+  <updated>2026-12-24T07:09:03.143262+00:00</updated>
+  <author>
+    <name>waxwing/ AdamISZ</name>
+  </author>
+  <timestamp>2026-12-23 13:11:00+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>Hashstone - SHRINCS + P521 signatures in P2MR and P2TR</title>
+    <updated>2026-12-24T07:09:03.143292+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/aywgyIkujouk6_zl@console/T/#m3bf9697a91567800564eb9b0710d2b54fe88e918" rel="alternate"/>
+    <summary>SHAKE256 offers an efficient solution for generating hash outputs of arbitrary length, which is necessary when dealing with 66-byte outputs. Unlike concatenating multiple SHA-256 outputs—a method that is limited by collision resistance issues as demonstrated by Joux (2004)—SHAKE256 handles the requirement in a single invocation. This approach not only aligns with cryptographic best practices but also matches the security level expected when pairing with P-521 curves, as recognized in FIPS 202. The use of SHAKE256 thus raises the cost of attacks targeting signature recovery or nonce extraction while maintaining compatibility with Bitcoin's existing transaction-level collision resistance, which continues to rely on SHA-256.
+
+The consideration of alternatives such as SHA-512, particularly its application under RFC 9380 section 5, and the possibility of using SHA-256 within the same framework, highlights the complexity in choosing the appropriate hashing algorithm. While SHA-512 is established in many Bitcoin-related codebases due to its inclusion in BIP32, it is neither part of consensus protocols nor foundational to Bitcoin’s core security assumptions. SHAKE256, on the other hand, is gaining traction across internet applications, providing broader exposure and support. The debate centers not only on practicality and implementation ease but also on nuanced aspects of cryptographic strength and attack surfaces.
+
+Collision resistance, especially regarding the challenge hash in Schnorr signatures, does not directly influence the properties being utilized. In Schnorr schemes, fixed components like R and P ensure that finding hash collisions does not immediately translate into successful forgeries, unlike with ECDSA where a collision can be exploited more readily. The critical requirement is achieving “full width” output to prevent any nonce bias, a criterion that SHA-256 with RFC 9380-5 may satisfy. Such subtle distinctions underline the importance of expert scrutiny in evaluating the sufficiency and suitability of various algorithms.
+
+The discussion further addresses the trade-offs involved in introducing new hash primitives into consensus rules, which could pose cross-implementation risks—albeit minimal compared to other potential upgrade challenges. Notably, the need for a "wider hash" is not exclusive to SHAKE256; several protocols and implementations, including TLS 1.3’s use of secp521r1 with SHA-512 and certain BLS signature schemes, demonstrate alternative paths. However, SHAKE256’s increasing adoption and flexibility make it an attractive candidate, though the final decision warrants additional input from the cryptography community to fully assess its implications for nonce generation and overall protocol integrity.
+
+For reference, FROST, a threshold signature scheme, makes specific recommendations on hash functions and can be reviewed for further detail at [FROST draft specification](https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-frost), with further context available in [section 5 of RFC 9380](https://datatracker.ietf.org/doc/html/rfc9380#section-5).</summary>
+    <published>2026-12-23T13:11:00+00:00</published>
+  </entry>
+</feed>
