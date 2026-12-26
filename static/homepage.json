@@ -1,5 +1,5 @@
 {
-    "header_summary": "Efforts to advance post-quantum cryptographic efficiency have driven the development of Everbit, a recursive prover that substantially minimizes the storage overhead of signature verification for BIP-360 by consolidating all signatures for a block into a single proof. The system ensures robust security by verifying each input with both ML-DSA-87 and SLH-DSA-SHA2-256s keys, providing 178 bits of classical and 80 bits of post-quantum security per batch, though further optimization is required due to current computational and size constraints ([Everbit Labs](https://everbitlabs.com)).\n\nThe specification for Schnorr signatures over secp521r1 remains provisional, relying on initial designs by roasbeef and ongoing collaboration with experts such as Tim Ruffing. While SHAKE256 was considered for its output flexibility, the finalized approach is likely to draw on alternative hash constructions, reflecting continued evolution in cryptographic standards ([source](https://gnusha.org/pi/bitcoindev/aywgyIkujouk6_zl@console/T/#m88ed02c49a6593efe3402e61153d1cd51dbe339c)).\n\nIn the context of witness inclusion proofs, strict adherence to the written specification is recommended for verifier development to ensure accurate implementation and to surface any implicit requirements absent in code examples. The latest draft enumerates 35 proofs for successful verification and 73 for rejection, with detailed test vectors and procedural guidance available in the maintained documentation ([specification draft](https://github.com/jeanpablojp/bips/blob/witness-inclusion-proofs/bip-witness-inclusion-proofs.md)).",
+    "header_summary": "Innovative solutions have been introduced to address the significant data overhead associated with post-quantum signatures in BIP-360, notably through the development of the Everbit recursive prover atop Flock, as described in [ePrint 2026/1329](https://everbitlabs.com). Everbit consolidates multiple signature verifications into a single proof per block, offering substantial space savings and robust security by verifying each input against two cryptographic families; however, current computation times and proof sizes remain a barrier to deployment, with further optimization ongoing ([Everbit Labs](https://everbitlabs.com)).\n\nDiscussions on the evolving signing specification for secp521r1 Schnorr signatures highlight the use of SHAKE256 for testing flexibility and reference foundational work by roasbeef, with the final specification still under active development in collaboration with experts such as Tim Ruffing. Alternative hash strategies, including pairs of tagged SHA-256 hashes as seen in custom elliptic curve schemes, are being considered as the design matures.\n\nClarifications on proof verification protocols state that node duplication scenarios are explicitly rejected to ensure proof integrity, and verifiers should adhere strictly to official specifications rather than reference implementations. The current [draft specification](https://github.com/jeanpablojp/bips/blob/witness-inclusion-proofs/bip-witness-inclusion-proofs.md) outlines requirements for verifying 35 acceptance proofs and 73 rejection proofs, reflecting ongoing efforts to formalize and test witness inclusion proofs.",
     "recent_posts": [
         {
             "id": "m2d35855cbc88c7034e8c5b3cdc00c505bd1051cd",
@@ -9,7 +9,7 @@
                 "Rei Sanrin"
             ],
             "published_at": "2026-12-24T23:30:00+00:00",
-            "summary": "- Everbit, built on Flock, aggregates all block signature verifications into a single, compact proof.  - Security relies on established mathematical bounds, providing strong classical and post-quantum assurances.  - Current proof generation is slow and large, with ongoing work to improve speed and efficiency.",
+            "summary": "- Everbit consolidates block-wide signature verifications into a single proof, greatly improving space efficiency.  - Security remains robust, verified against multiple cryptographic families and grounded in rigorously established bounds.  - Current performance faces scalability challenges, with ongoing work to reduce computation times and proof sizes.",
             "n_threads": 0,
             "dev_name": "bitcoin-dev",
             "contributors": [],
@@ -24,7 +24,7 @@
                 "Brandon Black"
             ],
             "published_at": "2026-12-23T19:28:00+00:00",
-            "summary": "- The current secp521r1 Schnorr verification is primarily a placeholder for broader testing purposes.  - SHAKE256 was evaluated for output flexibility but will likely not be included in the final standard.  - Ongoing collaboration with specialists is shaping the evolving signing specification for this cryptographic approach.",
+            "summary": "- The described Schnorr verification serves as a placeholder for testing the overarching Hashstone proposal.  - Current signing specification is based on earlier discussions and remains subject to further expert refinement.  - SHAKE256 was considered but will likely be replaced by alternate hashing methods in future specifications.",
             "n_threads": 3,
             "dev_name": "bitcoin-dev",
             "contributors": [
@@ -41,7 +41,7 @@
                 "Jean Pablo"
             ],
             "published_at": "2026-12-23T15:22:00+00:00",
-            "summary": "- Positions exceeding the last transaction do not require the transaction count for the sibling rule.  - The verifier should precisely follow the specification instead of referencing existing code implementations.  - Current requirements include 35 proofs to verify and 73 to reject, as detailed in the draft.",
+            "summary": "- Positions beyond the last transaction are exempt from transaction count and duplicate node verification.  - Segwit_active enables commitment verification by analyzing the last coinbase output's scriptPubKey prefix.  - Developers are advised to follow specifications, which require verifying 35 proofs and rejecting 73 proofs.",
             "n_threads": 3,
             "dev_name": "bitcoin-dev",
             "contributors": [
@@ -60,7 +60,7 @@
                 "Phlebas"
             ],
             "published_at": "2026-12-04T19:09:00+00:00",
-            "summary": "- Recent post-quantum cryptography advances in Bitcoin highlight the importance of preparing for quantum threats.  - A collective statement published by bitcoincore.org could increase awareness and demonstrate coordinated community action.  - Regular, understandable updates are encouraged to inform the public and strengthen confidence in Bitcoin's security.",
+            "summary": "- Post-quantum cryptography developments require increased public awareness and visibility in the Bitcoin community.  - Publishing statements on bitcoincore.org by core members collectively is considered most effective and influential.  - Weekly, clear updates are advised to inform, build trust, and address concerns about Bitcoin\u2019s adaptability.",
             "n_threads": 11,
             "dev_name": "bitcoin-dev",
             "contributors": [
@@ -87,7 +87,7 @@
                 "Craig Raw"
             ],
             "published_at": "2026-12-01T08:03:00+00:00",
-            "summary": "- Canonical output descriptors unify varied representations, enabling consistent checksums and facilitating reliable wallet comparisons.  - Formatting rules enforce key order, casing, derivation notation, and component sorting for interoperability improvements.  - Canonicalization applies only to text encoding, leaving parsing and script generation unaffected in existing implementations.",
+            "summary": "- Output script descriptor variability complicates backup verification and impairs interoperability between wallet software.  - Canonicalization introduces deterministic textual rules, ensuring standardized encoding, comparison, and checksum generation.  - Implementations retain compatibility with all valid descriptors, applying canonical form only for export or display.",
             "n_threads": 6,
             "dev_name": "bitcoin-dev",
             "contributors": [
@@ -100,85 +100,86 @@
             "combined_summ_file_path": "static/bitcoin-dev/Dec_2026/combined_-BIP-Proposal-Canonical-Form-for-Output-Script-Descriptors.xml"
         },
         {
-            "id": "md6539884c736054b96a12561160ce6a1de2d2c6d",
-            "title": "Calendar-slotted stateful signing and role-encoded seed phrases for SHRINCS",
-            "link": "https://gnusha.org/pi/bitcoindev/CAOuFX63jpsXsJ=+Fi2vK83y3jCre5CwFQ9h5GwuU5_vU+HVksQ@mail.gmail.com/T/#md6539884c736054b96a12561160ce6a1de2d2c6d",
+            "id": "m366f601058d8a691b8cd62ca7ccfe69174cb3d14",
+            "title": "Flag, Don't Freeze A Market-Priced Taint for Quantum-Vulnerable Bitcoin",
+            "link": "https://gnusha.org/pi/bitcoindev/CADdN2+Tpqe4j3JzwGjz=n2bLGrSbu8juQ92CRa4ybO6dNUp-4g@mail.gmail.com/T/#m366f601058d8a691b8cd62ca7ccfe69174cb3d14",
             "authors": [
-                "Brian Goss"
+                "Jonathan Prathama"
             ],
-            "published_at": "2026-12-17T02:55:00+00:00",
-            "summary": "- A new mechanism enables safe SHRINCS signature recovery and continued compact signing after state loss.  - Signature slots are unlocked based on Bitcoin block height, with usage profiles tailoring slot release frequency.  - Device roles and wallet birthdays can be encoded in seed phrases, supporting secure multi-device synchronization.",
+            "published_at": "2026-12-14T02:51:00+00:00",
+            "summary": "- A proposal suggests flagging quantum-vulnerable Bitcoin outputs after a migration deadline, not freezing them.  - Flagged coins remain spendable, and owners can remove flags by providing quantum-safe ownership proofs.  - Feedback is requested on rule implementation, quantum-proof methods, and market pricing for flagged coins.",
             "n_threads": 5,
             "dev_name": "bitcoin-dev",
             "contributors": [
-                "Connor Avila",
-                "everest9812"
+                "Jonathan Bulkeley",
+                "draknessxx drankxu",
+                "hunterinvariants"
             ],
-            "file_path": "static/bitcoin-dev/Dec_2026/md6539884c736054b96a12561160ce6a1de2d2c6d_Calendar-slotted-stateful-signing-and-role-encoded-seed-phrases-for-SHRINCS.xml",
-            "combined_summ_file_path": "static/bitcoin-dev/Dec_2026/combined_Calendar-slotted-stateful-signing-and-role-encoded-seed-phrases-for-SHRINCS.xml"
+            "file_path": "static/bitcoin-dev/Dec_2026/m366f601058d8a691b8cd62ca7ccfe69174cb3d14_Flag-Don-t-Freeze-A-Market-Priced-Taint-for-Quantum-Vulnerable-Bitcoin.xml",
+            "combined_summ_file_path": "static/bitcoin-dev/Dec_2026/combined_Flag-Don-t-Freeze-A-Market-Priced-Taint-for-Quantum-Vulnerable-Bitcoin.xml"
         }
     ],
     "today_in_history_posts": [
         {
-            "id": "012153",
-            "title": "An implementation of BIP102 as a softfork.",
-            "link": "https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2015-December/012153.html",
+            "id": "021322",
+            "title": "Why Full-RBF Makes DoS Attacks on Multiparty Protocols Significantly More Expensive",
+            "link": "https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2023-January/021322.html",
             "authors": [
-                "joe2015"
+                "Peter Todd"
             ],
-            "published_at": "2015-12-30T05:46:01+00:00",
-            "summary": "- A BIP102 softfork implementation, named BIP102s, enables a 2MB block-size limit.  - The approach maintains compatibility for both upgraded and non-upgraded clients with minor header changes.  - Miner consensus strengthens security and adapts to other proposals, using incomplete BIP102 code as a base.",
-            "n_threads": 13,
+            "published_at": "2023-01-09T22:18:52+00:00",
+            "summary": "- Full-RBF prevents double-spending and denial-of-service attacks on multi-party Bitcoin protocols.  - Transactions involving multiple unique participants, like coinjoins or Lightning channels, especially benefit from full-RBF.  - Despite tx-pinning, full-RBF remains an important improvement, promoting progress and security in such protocols.",
+            "n_threads": 21,
             "dev_name": "bitcoin-dev",
             "contributors": [
-                "Peter Todd",
-                "Jon",
-                "Marcel Jamin",
-                "Marco Falke",
-                "Martijn Meijering",
-                "Nick ODell"
+                "alicexbt",
+                "David A. Harding",
+                "David Harding"
             ],
-            "file_path": "static/bitcoin-dev/Dec_2015/012153_An-implementation-of-BIP102-as-a-softfork-.xml",
-            "combined_summ_file_path": "static/bitcoin-dev/Dec_2015/combined_An-implementation-of-BIP102-as-a-softfork-.xml"
+            "file_path": "static/bitcoin-dev/Jan_2023/021322_Why-Full-RBF-Makes-DoS-Attacks-on-Multiparty-Protocols-Significantly-More-Expensive.xml",
+            "combined_summ_file_path": "static/bitcoin-dev/Jan_2023/combined_Why-Full-RBF-Makes-DoS-Attacks-on-Multiparty-Protocols-Significantly-More-Expensive.xml"
         },
         {
-            "id": "000418",
-            "title": "Protocol for multiple in-flight updates.",
-            "link": "https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/lightning-dev/2016-February/000418.html",
+            "id": "003810",
+            "title": "Swap-in-Potentiam: Moving Onchain Funds \"Instantly\" To Lightning",
+            "link": "https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/lightning-dev/2023-January/003810.html",
             "authors": [
-                "Rusty Russell"
+                "ZmnSCPxj"
             ],
-            "published_at": "2016-02-01T10:08:01+00:00",
-            "summary": "- Rusty requests a detailed description of Joseph and ml's HTLC negotiation protocol steps and differences.  - He outlines c-lightning's protocol flow, emphasizing revocation hash ordering in commitment exchanges.  - He suggests alternative initial steps to batch multiple changes, seeking comparison with Joseph and ml's approach.",
-            "n_threads": 9,
+            "published_at": "2023-01-03T13:57:58+00:00",
+            "summary": "- Swap-in-potentiam enables quick movement of onchain funds to Lightning, useful for mobile wallets.  - The protocol requires minimal trust, participant cooperation, and leverages LSP services for added functionality.  - Implementation details include Taproot with Schnorr signatures and reserving message IDs for protocol flexibility.",
+            "n_threads": 7,
             "dev_name": "lightning-dev",
             "contributors": [
-                "Joseph Poon"
+                "Olaoluwa Osuntokun",
+                "Anthony Towns",
+                "David Harding",
+                "Jesse Posner",
+                "Lloyd Fournier"
             ],
-            "file_path": "static/lightning-dev/Feb_2016/000418_Protocol-for-multiple-in-flight-updates-.xml",
-            "combined_summ_file_path": "static/lightning-dev/Feb_2016/combined_Protocol-for-multiple-in-flight-updates-.xml"
+            "file_path": "static/lightning-dev/Jan_2023/003810_Swap-in-Potentiam-Moving-Onchain-Funds-Instantly-To-Lightning.xml",
+            "combined_summ_file_path": "static/lightning-dev/Jan_2023/combined_Swap-in-Potentiam-Moving-Onchain-Funds-Instantly-To-Lightning.xml"
         },
         {
-            "id": "873",
-            "title": "[BUG]: spammers get Bitcoin blockspace at discounted price. Let's fix it",
-            "link": "https://delvingbitcoin.org/t/bug-spammers-get-bitcoin-blockspace-at-discounted-price-lets-fix-it/327",
+            "id": "62",
+            "title": "Thoughts on scaling and consensus changes (2023)",
+            "link": "https://delvingbitcoin.org/t/thoughts-on-scaling-and-consensus-changes-2023/32",
             "authors": [
-                "GregTonoski"
+                "jamesob"
             ],
-            "published_at": "2023-12-27T16:11:19.199000+00:00",
-            "summary": "- Blockspace pricing inconsistencies result in simple transactions sometimes costing more than complex ones.  - Current pricing causes misallocation, devalues blockspace, and may incentivize transaction centralization.  - A proposal suggests implementing uniform pricing, treating every transaction byte equally regardless of complexity.",
-            "n_threads": 26,
+            "published_at": "2023-08-16T14:53:52.896000+00:00",
+            "summary": "- Bitcoin aims to scale using around 50,000 off-chain entities like federated sidechains and Chaumian banks.  - Enhancements like Utreexo, CTV, and OP_VAULT boost security, auditability, and efficiency for off-chain solutions.  - Effective networking, compliance, and exit strategies are essential for secure and scalable Layer 2 Bitcoin infrastructure.",
+            "n_threads": 5,
             "dev_name": "delvingbitcoin",
             "contributors": [
-                "moonsettler",
-                "ProofOfKeags",
-                "DoctorBuzz1",
-                "murch",
-                "rustynail",
-                "sipa"
+                "Ajian",
+                "CubicEarth",
+                "EthnTuttle",
+                "jungly",
+                "melvincarvalho"
             ],
-            "file_path": "static/delvingbitcoin/Dec_2023/873_-BUG-spammers-get-Bitcoin-blockspace-at-discounted-price-Let-s-fix-it.xml",
-            "combined_summ_file_path": "static/delvingbitcoin/Dec_2023/combined_-BUG-spammers-get-Bitcoin-blockspace-at-discounted-price-Let-s-fix-it.xml"
+            "file_path": "static/delvingbitcoin/Aug_2023/62_Thoughts-on-scaling-and-consensus-changes-2023-.xml",
+            "combined_summ_file_path": "static/delvingbitcoin/Aug_2023/combined_Thoughts-on-scaling-and-consensus-changes-2023-.xml"
         }
     ]
 }
