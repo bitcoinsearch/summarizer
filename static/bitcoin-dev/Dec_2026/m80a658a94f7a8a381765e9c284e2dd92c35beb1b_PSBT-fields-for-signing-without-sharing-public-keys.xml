@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>1</id>
+  <title>PSBT fields for signing without sharing public keys</title>
+  <updated>2026-12-27T07:02:00.069158+00:00</updated>
+  <author>
+    <name>Joost Jager</name>
+  </author>
+  <timestamp>2026-12-26 10:49:00+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>1</id>
+    <title>PSBT fields for signing without sharing public keys</title>
+    <updated>2026-12-27T07:02:00.069191+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/ab486c0a-e397-4f9e-970a-95a39480f0a5@achow101.com/T/#m80a658a94f7a8a381765e9c284e2dd92c35beb1b" rel="alternate"/>
+    <summary>P2PKH, P2WPKH, and P2SH-P2WPKH output types in Bitcoin commit only to a hash of the public key. This design allows the actual public key to remain confidential until the output is spent, providing a layer of protection against potential future vulnerabilities in secp256k1. However, this advantage is often negated in practice, especially when hardware wallets share an extended public key (xpub) with wallet software. When an xpub is shared, all corresponding public keys become exposed, undermining the privacy benefits.
+
+A more privacy-preserving alternative involves hardware devices exporting only a list of addresses along with their derivation paths, rather than the full xpub. With this approach, wallet software can observe these addresses and construct transactions, but the public key remains within the hardware device until it is needed for signing. The trade-off is that users must reconnect the device whenever more addresses are required, as the wallet software cannot independently derive new ones. 
+
+A challenge arises with the current Partially Signed Bitcoin Transaction (PSBT) format: it requires the public key for each input and change output derivation, which contradicts the goal of keeping public keys private until necessary. Introducing a path-only PSBT field—containing just the master fingerprint and derivation path—would address this issue. The hardware device could then derive the relevant key internally and verify its correspondence with the intended script, without exposing the public key prematurely. This concept has surfaced in previous discussions, such as a vendor-specific field in a recent Ledger conversation [Ledger discussion](https://github.com/LedgerHQ/app-bitcoin/pull/262), and in shinobi's draft proposal for P2MR outputs [shinobi's draft](https://gist.github.com/benthecarman/9e59d8310ef0160a8c32f1c33b3af2fa).
+
+Formalizing this path-only PSBT field would facilitate interoperability across different wallets and hardware devices. It would be particularly beneficial for single-signature wallets and users who value increased privacy. Importantly, this solution does not require any consensus changes on the Bitcoin network and is not proposed as an alternative to post-quantum cryptographic signatures. Its utility applies to coins held in existing address types, provided those addresses have not been reused and the outputs remain unspent.
+
+There is an ongoing discussion regarding the broader question of whether public keys can remain generally secret, which is being explored further on Delving [Delving](https://delvingbitcoin.org/t/can-we-keep-public-keys-secret-in-bitcoin/408). For now, the focus remains on gathering community feedback about the proposed PSBT modification and gauging interest from developers and users alike. If sufficient support emerges, a formal BIP draft will follow to advance standardization efforts in this area.</summary>
+    <published>2026-12-26T10:49:00+00:00</published>
+  </entry>
+</feed>

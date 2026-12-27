@@ -1,0 +1,30 @@
+<?xml version="1.0" ?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>2</id>
+  <title>Combined summary - PSBT fields for signing without sharing public keys</title>
+  <updated>2026-12-27T07:02:11.503478+00:00</updated>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <thread>
+    <message id="msg_1" depth="0" position="0" anchor="m80a658a94f7a8a381765e9c284e2dd92c35beb1b">
+      <author>Joost Jager</author>
+      <timestamp>2026-12-26 10:49:00+00:00</timestamp>
+    </message>
+    <message id="msg_2" depth="1" position="1" reply_to="Joost Jager" parent_id="mailing-list-2026-12-m80a658a94f7a8a381765e9c284e2dd92c35beb1b" anchor="m7f4d5fcab08ffe82b33b8b23ad7afa4277c44f8f">
+      <author>Ava Chow</author>
+      <timestamp>2026-12-26 22:14:00+00:00</timestamp>
+    </message>
+  </thread>
+  <link href="bitcoin-dev/Dec_2026/m80a658a94f7a8a381765e9c284e2dd92c35beb1b_PSBT-fields-for-signing-without-sharing-public-keys.xml" rel="alternate"/>
+  <link href="bitcoin-dev/Dec_2026/m7f4d5fcab08ffe82b33b8b23ad7afa4277c44f8f_PSBT-fields-for-signing-without-sharing-public-keys.xml" rel="alternate"/>
+  <entry>
+    <id>2</id>
+    <title>Combined summary - PSBT fields for signing without sharing public keys</title>
+    <updated>2026-12-27T07:02:11.503753+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/ab486c0a-e397-4f9e-970a-95a39480f0a5@achow101.com/T/#m7f4d5fcab08ffe82b33b8b23ad7afa4277c44f8f" rel="alternate"/>
+    <published>2026-12-26 10:49:00+00:00</published>
+    <summary>P2PKH, P2WPKH, and P2SH-P2WPKH output types commit only to a hash of the public key, allowing the key itself to remain private until the associated output is spent. This design provides security benefits, such as mitigating risks in the event of a future compromise of the secp256k1 elliptic curve. However, current wallet practices often undermine this advantage. When hardware wallets export an extended public key (xpub) to wallet software, the public key information can become exposed immediately. An alternative approach would have the device export only address lists with their derivation paths, ensuring that public keys are revealed only when signing occurs. This method requires the hardware device for generating new addresses once the initial list is depleted.
+A significant challenge arises from the lack of a standardized mechanism for wallet software to instruct hardware devices on which derivation path to use for signing each input and change output. The existing PSBT (Partially Signed Bitcoin Transaction) format mandates inclusion of the full public key within derivation fields, making it incompatible with workflows that aim to keep public keys private until signing. Proposals have emerged, including recent discussions by Ledger and drafts related to P2MR outputs, suggesting the introduction of a PSBT field containing only the master fingerprint and derivation path. This field would allow devices to derive the relevant key themselves and verify its compatibility with the transaction script, offering a solution suitable for single-signature wallets and users seeking enhanced privacy. Adoption of this standard would require no changes to network consensus rules and could benefit current address types, provided that coins remain unspent and addresses are not reused.
+Concerns have been raised regarding this proposal. Master fingerprints and derivation paths, being relatively short, are susceptible to collisions, making them unreliable as primary identifiers. Reliance on these elements could disrupt transaction finalizers, which need access to the actual public keys to finalize transactions, since public keys must appear in the final transaction structure. Excluding public keys from the PSBT workflow would break compatibility with existing tools and processes. Even though the proposal targets single-signature wallets, there is a risk that broader adoption could lead to the creation of PSBTs that cannot be finalized without access to the original signing device, introducing fragmentation and instability into the wallet ecosystem.
+Further discussion around the general feasibility of keeping public keys secret is ongoing in other forums such as [Delving](https://delvingbitcoin.org/t/keeping-public-keys-secret/793). The focus here remains squarely on whether introducing a path-only PSBT field for select output types is both desirable and practical for users and wallet implementers. Should sufficient interest emerge within the community, a formal BIP draft may follow, aiming to standardize the approach and facilitate interoperability across hardware devices and software wallets.</summary>
+  </entry>
+</feed>
