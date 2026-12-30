@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>0</id>
+  <title>[BIP discussion] Trifold Q-Omega: dual-family, dual-quorum post-quantum authorization</title>
+  <updated>2026-12-30T07:51:48.351070+00:00</updated>
+  <author>
+    <name>Travis</name>
+  </author>
+  <timestamp>2026-12-29 08:41:00+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>0</id>
+    <title>[BIP discussion] Trifold Q-Omega: dual-family, dual-quorum post-quantum authorization</title>
+    <updated>2026-12-30T07:51:48.351103+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/CAGCuQBg=_8qtVT3fJOfLdJPPf4bgLHgDAJpLOkDQ-BuKxjcszQ@mail.gmail.com/T/#u#m6ebdf95ea5f51050ff5bd4ebb2b9990bf2140e6e" rel="alternate"/>
+    <summary>Trifold Q-Omega is presented as an opt-in post-quantum authorization policy, designed to enhance security through a multi-signature arrangement that leverages two distinct signature families. The threshold function, defined as M(a,b,c) = (a AND b) OR (a AND c) OR (b AND c), is applied to three independently controlled signing roles. For each role, L_i represents the verification of an ML-DSA-87 signature and H_i denotes the verification of an SLH-DSA-SHA2-256s signature. Authorization is granted when both M(L_1,L_2,L_3) and M(H_1,H_2,H_3) are satisfied, requiring two valid signatures from each family but not necessarily from the same roles.
+
+The scheme mandates that every transaction must be authorized using the same binding message, policy identifier, chain or domain, and role or family identifier. Public keys for each family must be generated independently and stored in separate failure domains, with mechanisms in place to authenticate the policy commitment and reject any malformed or duplicate signatures. The specific method for binding this structure within a Bitcoin transaction remains open for further specification.
+
+This approach aims to deliver defense in depth: if one signing role becomes unavailable, there remains an alternative valid path for authorization. Should one signature family be compromised or rendered insecure, the policy still requires two independent valid signatures from the remaining secure family. Such resilience is conditional upon the continued security of the cryptographic primitives, strict independence in key custody, correct signature verification, and robust transaction binding protocols. Notably, the proposal does not constitute a proof of end-to-end security.
+
+Analysis of all 64 possible Boolean combinations reveals that 16 configurations authorize transactions, and single-role-loss scenarios maintain operational continuity. These checks are intended as policy verifications rather than cryptographic test vectors. However, the cost of implementing this system is significant: two ML-DSA-87 signatures (4,627 bytes each) and two SLH-DSA-SHA2-256s signatures (29,792 bytes each) sum to 68,838 bytes per transaction, excluding keys, carrier framing, or other overhead. Although both signature schemes are based on NIST category 5 parameter sets, this does not guarantee that the composite policy or its Bitcoin implementation attains the same security level.
+
+Given the substantial size overhead, Trifold Q-Omega is positioned as a potential solution for low-frequency, high-value vault policies rather than routine payment authorizations, without claiming superiority over existing schemes like SHRINCS for ordinary use cases. The stateful Trifold construction remains an independent research track. This policy introduces no modifications to legacy Bitcoin systems or EXCAL wallet operations, imposes no forced migrations, and does not provide recovery paths for outputs previously committed under different rules.
+
+The central question is whether this two-of-three-per-family policy justifies a dedicated application specification and performance benchmarking against conventional post-quantum multisignature policies, or if its operational advantages are outweighed by its computational and bandwidth costs. Further information can be found in these references: [NIST FIPS 204](https://csrc.nist.gov/pubs/fips/204/final), [NIST FIPS 205](https://csrc.nist.gov/pubs/fips/205/final), and the original discussion on the [Bitcoin Development Mailing List](https://mirror.b10c.me/lists/bitcoindev/CAGCuQBiffL4FhjqkbxPhHL%3DoeOB44BPFQ6Jkk-NDC1bS85C9uQ%40mail.gmail.com/).</summary>
+    <published>2026-12-29T08:41:00+00:00</published>
+  </entry>
+</feed>
