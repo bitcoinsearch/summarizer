@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>0</id>
+  <title>[BIP draft] CHECKSIGMUX, a framework for multi signature scheme scripts</title>
+  <updated>2026-12-31T07:48:41.380635+00:00</updated>
+  <author>
+    <name>notmike</name>
+  </author>
+  <timestamp>2026-12-30 23:15:00+00:00</timestamp>
+  <generator uri="https://lkiesow.github.io/python-feedgen" version="0.9.0">python-feedgen</generator>
+  <entry>
+    <id>0</id>
+    <title>[BIP draft] CHECKSIGMUX, a framework for multi signature scheme scripts</title>
+    <updated>2026-12-31T07:48:41.380666+00:00</updated>
+    <link href="https://gnusha.org/pi/bitcoindev/018c3337-398a-40d6-8ccc-4f86a7461372n@googlegroups.com/T/#u#me2845e5f24157df2ea285d67e970f22177f3c6d0" rel="alternate"/>
+    <summary>A new draft proposal outlines the CHECKSIG Multiplexer (CHECKSIGMUX), a soft fork mechanism designed to enable Bitcoin scripts to support multiple digital signature schemes. This framework introduces several technical advancements, including the addition of a new Tapscript leaf version (0xc2) and the implementation of public keys marked with a one-byte identifier. This identifier specifies the signature scheme used, allowing signature verification opcodes to select the appropriate algorithm dynamically. The proposal also suggests increasing the stack element size limit to 6,000 bytes while introducing restrictions that prevent copying elements larger than 520 bytes, thus maintaining validation efficiency. Additionally, it incorporates a signature budget system, where each scheme defines its own computational cost for verification.
+
+The motivation behind this development stems from concerns over Bitcoin’s reliance on the elliptic curve discrete logarithm problem, an assumption potentially threatened by quantum computing advancements. Historically, integrating new signature schemes required significant protocol changes, such as introducing new output types or opcode modifications. CHECKSIGMUX aims to create a generalized interface, making future integrations more streamlined and reducing the need for repeated, disruptive changes.
+
+Key features of this framework include extensibility—new signature schemes can be added through their respective BIPs, flag bytes, and activation procedures without overhauling the scripting language. The design allows for different schemes to coexist within a single script tree or multisig arrangement. By embedding the flag directly in the public key, the system ensures that the chosen verification method is immutable for any given transaction, enhancing security. The increased stack element size accommodates larger post-quantum signatures, while the restriction on copying large elements helps control resource consumption during validation.
+
+However, there are notable limitations. Public keys exceeding 520 bytes cannot be secured behind a hash for later verification; they must be exposed in the script itself. The use of reserved flags could jeopardize funds if a wallet employs them before formal activation, as any non-empty signature would be accepted. Furthermore, each new signature scheme still necessitates a separate soft fork for activation.
+
+This proposal serves solely as a foundational framework and does not introduce any specific signature algorithms, such as Schnorr. It is particularly suited for Pay-to-Merkle-Root outputs ([P2MR](https://bitcoinops.org/en/topics/pay-to-merkle-root/)), as described in [BIP 360](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki), which eliminates Taproot’s key-path spend vulnerability and facilitates the adoption of post-quantum schemes. While CHECKSIGMUX may also be utilized within Taproot outputs, those remain susceptible to quantum attacks via the key path.
+
+A relevant candidate for integration is [SHRINCS](https://github.com/SHRINCS/shrincs-bip/blob/main/SHRINCS.md), a hash-based signature scheme whose signature sizes align with the expanded stack element limit. Several contributors to this proposal are active members of the SHRINCS Working Group.
+
+As the proposal remains an early draft, it has yet to receive an official BIP number and lacks both a reference implementation and test vectors. Feedback is sought regarding aspects such as the flag-byte strategy, stack size constraints, copying rules, and cost accounting mechanisms, as well as input on preferred signature schemes for future support. For further details and ongoing updates, refer to the [CHECKSIGMUX draft repository](https://github.com/pqc-workgroup/CHECKSIGMUX).</summary>
+    <published>2026-12-30T23:15:00+00:00</published>
+  </entry>
+</feed>
